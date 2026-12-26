@@ -1,0 +1,284 @@
+- link "Skip to the shop":
+  - /url: "#main"
+- text: Free delivery from UGX 250,000 Show prices in
+- combobox "Show prices in":
+  - option "UGX" [selected]
+  - option "USD"
+  - option "GBP"
+  - option "EUR"
+  - option "KES"
+  - option "TZS"
+  - option "RWF"
+  - option "AED"
+  - option "CAD"
+- banner:
+  - link "Winners Bookshop, home":
+    - /url: /
+    - img "Winners Bookshop"
+  - search:
+    - searchbox "Search the shop"
+  - button "Bag 0"
+  - navigation "Departments":
+    - link "School list":
+      - /url: /list
+    - link "Nursery":
+      - /url: /shop/nursery
+    - link "Primary":
+      - /url: /shop/primary
+    - link "Secondary, O level":
+      - /url: /shop/secondary
+    - link "A level":
+      - /url: /shop/alevel
+    - link "University and law":
+      - /url: /shop/university
+    - link "Stories and novels":
+      - /url: /shop/stories
+    - link "Dictionaries and atlases":
+      - /url: /shop/reference
+    - link "Stationery and more":
+      - /url: /shop/stationery
+    - link "Bibles and faith":
+      - /url: /shop/faith
+    - link "More finds":
+      - /url: /shop/more
+- main:
+  - heading "Winners start here." [level=1]
+  - paragraph: East Africa’s school bookshop. Over 9,400 books and supplies, delivered to your door.
+  - link "Pick your class":
+    - /url: "#class"
+  - link "Snap your school list":
+    - /url: /list
+  - text: Tap a book to see its price
+  - button "MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open": MK Junior Literacy Pupil’s Book 1 UGX 18,500 Add to bag
+  - button "MK Primary English Pupil’s Book 5, UGX 24,500. Open": MK Primary English Pupil’s Book 5 UGX 24,500 Add to bag
+  - button "Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open": Cambridge Advanced Learner’s Dictionary UGX 65,000 Add to bag
+  - heading "Which class are you buying for?" [level=2]
+  - link "Browse everything":
+    - /url: /shop
+  - link "Baby":
+    - /url: /shop/nursery?class=Baby
+  - link "Middle":
+    - /url: /shop/nursery?class=Middle
+  - link "Top":
+    - /url: /shop/nursery?class=Top
+  - link "P1":
+    - /url: /shop/primary?class=P1
+  - link "P2":
+    - /url: /shop/primary?class=P2
+  - link "P3":
+    - /url: /shop/primary?class=P3
+  - link "P4":
+    - /url: /shop/primary?class=P4
+  - link "P5":
+    - /url: /shop/primary?class=P5
+  - link "P6":
+    - /url: /shop/primary?class=P6
+  - link "P7":
+    - /url: /shop/primary?class=P7
+  - link "S1":
+    - /url: /shop/secondary?class=S1
+  - link "S2":
+    - /url: /shop/secondary?class=S2
+  - link "S3":
+    - /url: /shop/secondary?class=S3
+  - link "S4":
+    - /url: /shop/secondary?class=S4
+  - link "S5–6":
+    - /url: /shop/alevel
+  - link "Nursery":
+    - /url: /shop/nursery
+  - link "Primary":
+    - /url: /shop/primary
+  - link "Secondary, O level":
+    - /url: /shop/secondary
+  - link "A level":
+    - /url: /shop/alevel
+  - heading "Just in" [level=2]
+  - link "More stationery":
+    - /url: /shop/stationery
+  - article:
+    - link "Arrow Register Arrow Register":
+      - /url: /product-page/arrow-register
+      - img "Arrow Register"
+      - heading "Arrow Register" [level=3]
+    - text: UGX 4,000
+    - link "Choose":
+      - /url: /product-page/arrow-register
+  - article:
+    - link "Khyati A128 Dough with Squzer, drawn jacket Khyati A128 Dough with Squzer":
+      - /url: /product-page/khyati-a128-dough-with-squzer-1
+      - img "Khyati A128 Dough with Squzer, drawn jacket": Khyati A128 Dough with Squzer Khyati
+      - heading "Khyati A128 Dough with Squzer" [level=3]
+    - text: UGX 28,000
+    - button "Add Khyati A128 Dough with Squzer to bag": Add
+  - article:
+    - link "Nataraj 621 Pen - PKT (50pcs) - Black, drawn jacket Nataraj 621 Pen - PKT (50pcs) - Black":
+      - /url: /product-page/nataraj-621-pen-pkt-50pcs-black
+      - img "Nataraj 621 Pen - PKT (50pcs) - Black, drawn jacket": Nataraj 621 Pen - PKT (50pcs) - Black Nataraj
+      - heading "Nataraj 621 Pen - PKT (50pcs) - Black" [level=3]
+    - text: UGX 22,000
+    - button "Add Nataraj 621 Pen - PKT (50pcs) - Black to bag": Add
+  - article:
+    - link "Khyati S655 Dusbin Metal 11”, drawn jacket Khyati S655 Dusbin Metal 11”":
+      - /url: /product-page/khyati-s655-dusbin-metal-11-1
+      - img "Khyati S655 Dusbin Metal 11”, drawn jacket": Khyati S655 Dusbin Metal 11” Khyati
+      - heading "Khyati S655 Dusbin Metal 11”" [level=3]
+    - text: UGX 13,000
+    - button "Add Khyati S655 Dusbin Metal 11” to bag": Add
+  - article:
+    - link "Laser Manuscript Counter Book A5 – Pc – 4Q, drawn jacket Laser Manuscript Counter Book A5 – Pc – 4Q":
+      - /url: /product-page/laser-manuscript-counter-book-a5-pc-4q-1
+      - img "Laser Manuscript Counter Book A5 – Pc – 4Q, drawn jacket": Laser Manuscript Counter Book A5 – Pc – 4Q Laser
+      - heading "Laser Manuscript Counter Book A5 – Pc – 4Q" [level=3]
+    - text: UGX 7,000
+    - button "Add Laser Manuscript Counter Book A5 – Pc – 4Q to bag": Add
+  - article:
+    - link "Khyati S655 Dusbin Metal 13”, drawn jacket Khyati S655 Dusbin Metal 13”":
+      - /url: /product-page/khyati-s655-dusbin-metal-13-1
+      - img "Khyati S655 Dusbin Metal 13”, drawn jacket": Khyati S655 Dusbin Metal 13” Khyati
+      - heading "Khyati S655 Dusbin Metal 13”" [level=3]
+    - text: UGX 16,000
+    - button "Add Khyati S655 Dusbin Metal 13” to bag": Add
+  - article:
+    - link "Laser Manuscript Counter Book A5 – Pc – 2Q, drawn jacket Laser Manuscript Counter Book A5 – Pc – 2Q":
+      - /url: /product-page/laser-manuscript-counter-book-a5-pc-2q-1
+      - img "Laser Manuscript Counter Book A5 – Pc – 2Q, drawn jacket": Laser Manuscript Counter Book A5 – Pc – 2Q Laser
+      - heading "Laser Manuscript Counter Book A5 – Pc – 2Q" [level=3]
+    - text: UGX 4,000
+    - button "Add Laser Manuscript Counter Book A5 – Pc – 2Q to bag": Add
+  - article:
+    - link "Linc Zip 1 mm Ball pen Red (1x50pcs), drawn jacket Linc Zip 1 mm Ball pen Red (1x50pcs)":
+      - /url: /product-page/linc-zip-1-mm-ball-pen-red-1x50pcs
+      - img "Linc Zip 1 mm Ball pen Red (1x50pcs), drawn jacket": Linc Zip 1 mm Ball pen Red (1x50pcs) Linc
+      - heading "Linc Zip 1 mm Ball pen Red (1x50pcs)" [level=3]
+    - text: UGX 13,000
+    - button "Add Linc Zip 1 mm Ball pen Red (1x50pcs) to bag": Add
+  - article:
+    - link "Khyati S658 Pen Stand Metal Mesh Square, drawn jacket Khyati S658 Pen Stand Metal Mesh Square":
+      - /url: /product-page/khyati-s658-pen-stand-metal-mesh-square-1
+      - img "Khyati S658 Pen Stand Metal Mesh Square, drawn jacket": Khyati S658 Pen Stand Metal Mesh Square Khyati
+      - heading "Khyati S658 Pen Stand Metal Mesh Square" [level=3]
+    - text: UGX 5,000
+    - button "Add Khyati S658 Pen Stand Metal Mesh Square to bag": Add
+  - article:
+    - link "Khyati S646 Master’s Storke Duster, drawn jacket Khyati S646 Master’s Storke Duster":
+      - /url: /product-page/khyati-s646-master-s-storke-duster-1
+      - img "Khyati S646 Master’s Storke Duster, drawn jacket": Khyati S646 Master’s Storke Duster Khyati
+      - heading "Khyati S646 Master’s Storke Duster" [level=3]
+    - text: UGX 2,800
+    - button "Add Khyati S646 Master’s Storke Duster to bag": Add
+  - article:
+    - link "Khyati S280 Clip Board Laminated, drawn jacket Khyati S280 Clip Board Laminated":
+      - /url: /product-page/khyati-s280-clip-board-laminated-1
+      - img "Khyati S280 Clip Board Laminated, drawn jacket": Khyati S280 Clip Board Laminated Khyati
+      - heading "Khyati S280 Clip Board Laminated" [level=3]
+    - text: UGX 6,000
+    - button "Add Khyati S280 Clip Board Laminated to bag": Add
+  - article:
+    - link "Khyati S620 Duster Supreme, drawn jacket Khyati S620 Duster Supreme":
+      - /url: /product-page/khyati-s620-duster-supreme-1
+      - img "Khyati S620 Duster Supreme, drawn jacket": Khyati S620 Duster Supreme Khyati
+      - heading "Khyati S620 Duster Supreme" [level=3]
+    - text: UGX 2,000
+    - button "Add Khyati S620 Duster Supreme to bag": Add
+  - article:
+    - link "Khyati S619 Duster White Board, drawn jacket Khyati S619 Duster White Board":
+      - /url: /product-page/khyati-s619-duster-white-board-1
+      - img "Khyati S619 Duster White Board, drawn jacket": Khyati S619 Duster White Board Khyati
+      - heading "Khyati S619 Duster White Board" [level=3]
+    - text: UGX 2,500
+    - button "Add Khyati S619 Duster White Board to bag": Add
+  - article:
+    - link "NATARAJ Tidy UP SHARPNER (1x20pcs), drawn jacket NATARAJ Tidy UP SHARPNER (1x20pcs)":
+      - /url: /product-page/nataraj-tidy-up-sharpner-1x20pcs
+      - img "NATARAJ Tidy UP SHARPNER (1x20pcs), drawn jacket": NATARAJ Tidy UP SHARPNER (1x20pcs) Nataraj
+      - heading "NATARAJ Tidy UP SHARPNER (1x20pcs)" [level=3]
+    - text: UGX 1,500
+    - button "Add NATARAJ Tidy UP SHARPNER (1x20pcs) to bag": Add
+  - heading "One bag. The whole list." [level=2]
+  - list:
+    - listitem: The maths book
+    - listitem: The atlas
+    - listitem: The calculator
+    - listitem: The colours
+  - link "Start with your list":
+    - /url: /list
+  - heading "Walk the shelves" [level=2]
+  - link "Nursery Baby, Middle and Top Class. 667 items":
+    - /url: /shop/nursery
+  - link "Primary P1 to P7 and PLE revision. 1,038 items":
+    - /url: /shop/primary
+  - link "Secondary, O level S1 to S4 and UCE. 1,336 items":
+    - /url: /shop/secondary
+  - link "A level S5, S6 and UACE. 389 items":
+    - /url: /shop/alevel
+  - link "University and law Medicine, nursing, law and more. 751 items":
+    - /url: /shop/university
+  - link "Stories and novels Readers, novels and plays in many languages. 3,149 items":
+    - /url: /shop/stories
+  - link "Dictionaries and atlases Dictionaries, atlases, maps and globes. 323 items":
+    - /url: /shop/reference
+  - link "Stationery and more Pens, paper, art, games and office supplies. 1,526 items":
+    - /url: /shop/stationery
+  - link "Bibles and faith Bibles, Quran and hymn books. 45 items":
+    - /url: /shop/faith
+  - link "More finds Everything else on the shelves. 234 items":
+    - /url: /shop/more
+  - heading "From New Taxi Park to your door" [level=2]
+  - paragraph: UGX 5,000 delivery, and free once your bag reaches UGX 250,000. Checkout covers Uganda, Kenya, Tanzania, Rwanda and Burundi.
+  - paragraph: Further away? Send your list and we will quote shipping before you pay.
+  - link "Ask for a shipping quote":
+    - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20quote%20shipping%20to%3A%20
+  - img "Routes from Kampala to Nairobi, Dar es Salaam, Kigali and Bujumbura": Nairobi Dar es Salaam Kigali Bujumbura Kampala
+  - heading "Before you ask" [level=2]
+  - link "All help":
+    - /url: /help
+  - group: Do you deliver? +
+  - group: What if I cannot find an item? +
+  - group: Do you have revision guides and past papers? +
+  - group: Do you sell novels and African literature? +
+  - group: Can I collect from the shop? +
+- contentinfo:
+  - heading "Closed for the night" [level=2]
+  - paragraph: Open again at 10 am tomorrow. Leave your list on WhatsApp.
+  - link "WhatsApp 0701 575 379":
+    - /url: https://wa.me/256701575379
+  - link "Call 0772 575 379":
+    - /url: tel:+256772575379
+  - heading "Find the shop" [level=3]
+  - paragraph: Shop 692, Ground Floor Freeman Hyper Supermarket New Taxi Park, Namirembe Road Downtown Kampala, Uganda
+  - link "Open the map":
+    - /url: https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala
+  - heading "Opening hours" [level=3]
+  - text: Monday to Friday 9 am to 9 pm Saturday 10 am to 8 pm Sunday 10 am to 6 pm
+  - heading "Good to know" [level=3]
+  - list:
+    - listitem:
+      - link "Help and delivery":
+        - /url: /help
+    - listitem:
+      - link "Shipping and returns":
+        - /url: /shipping-returns
+    - listitem:
+      - link "About the shop":
+        - /url: /about
+    - listitem:
+      - link "Blog":
+        - /url: /blog
+    - listitem:
+      - link "Terms":
+        - /url: /terms-conditions
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy-policy
+  - text: Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide.
+  - link "Rates by Exchange Rate API":
+    - /url: https://www.exchangerate-api.com
+- link "Ask on WhatsApp":
+  - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book.
+- dialog "Your bag":
+  - heading "Your bag" [level=2]
+  - button "Close"
+  - paragraph: Nothing in here yet. Tap Add on anything and it flies in.
+  - text: Total UGX 0
+- status

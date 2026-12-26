@@ -1,0 +1,398 @@
+- link "Skip to the shop":
+  - /url: "#main"
+- text: Free delivery from UGX 250,000
+- link "Help and delivery":
+  - /url: /help
+- text: Show prices in
+- combobox "Show prices in":
+  - option "UGX" [selected]
+  - option "USD"
+  - option "GBP"
+  - option "EUR"
+  - option "KES"
+  - option "TZS"
+  - option "RWF"
+  - option "AED"
+  - option "CAD"
+- banner:
+  - link "Winners Bookshop, home":
+    - /url: /
+    - img "Winners Bookshop"
+  - search:
+    - searchbox "Search the shop"
+  - button "Bag 0"
+  - navigation "Departments":
+    - link "School list":
+      - /url: /list
+    - link "Nursery":
+      - /url: /shop/nursery
+    - link "Primary":
+      - /url: /shop/primary
+    - link "Secondary, O level":
+      - /url: /shop/secondary
+    - link "A level":
+      - /url: /shop/alevel
+    - link "University and law":
+      - /url: /shop/university
+    - link "Stories and novels":
+      - /url: /shop/stories
+    - link "Dictionaries and atlases":
+      - /url: /shop/reference
+    - link "Stationery and more":
+      - /url: /shop/stationery
+    - link "Bibles and faith":
+      - /url: /shop/faith
+    - link "More finds":
+      - /url: /shop/more
+- main:
+  - heading "Secondary, O level" [level=1]
+  - paragraph: S1 to S4 and UCE
+  - link "All classes":
+    - /url: /shop/secondary
+  - link "S1":
+    - /url: /shop/secondary?class=S1
+  - link "S2":
+    - /url: /shop/secondary?class=S2
+  - link "S3":
+    - /url: /shop/secondary?class=S3
+  - link "S4":
+    - /url: /shop/secondary?class=S4
+  - link "All subjects":
+    - /url: /shop/secondary
+  - link "English (226)":
+    - /url: /shop/secondary?subject=English
+  - link "Languages (194)":
+    - /url: /shop/secondary?subject=Languages
+  - link "Entrepreneurship (94)":
+    - /url: /shop/secondary?subject=Entrepreneurship
+  - link "Physics (90)":
+    - /url: /shop/secondary?subject=Physics
+  - link "Mathematics (90)":
+    - /url: /shop/secondary?subject=Mathematics
+  - link "Biology (81)":
+    - /url: /shop/secondary?subject=Biology
+  - link "History (81)":
+    - /url: /shop/secondary?subject=History
+  - link "Geography (73)":
+    - /url: /shop/secondary?subject=Geography
+  - link "Chemistry (71)":
+    - /url: /shop/secondary?subject=Chemistry
+  - link "Agriculture (63)":
+    - /url: /shop/secondary?subject=Agriculture
+  - link "Religious Education (57)":
+    - /url: /shop/secondary?subject=Religious+Education
+  - link "Art (21)":
+    - /url: /shop/secondary?subject=Art
+  - link "Computer Studies (16)":
+    - /url: /shop/secondary?subject=Computer+Studies
+  - link "Literature (15)":
+    - /url: /shop/secondary?subject=Literature
+  - link "Science (6)":
+    - /url: /shop/secondary?subject=Science
+  - text: 1,336 items Sort by
+  - combobox "Sort by":
+    - option "Our order" [selected]
+    - option "Lowest price"
+    - option "Highest price"
+    - option "A to Z"
+  - article:
+    - link "All About Food All About Food":
+      - /url: /product-page/all-about-food
+      - img "All About Food"
+      - heading "All About Food" [level=3]
+    - text: UGX 35,900
+    - button "Add All About Food to bag": Added
+  - article:
+    - link "MK Secondary English Student’s Book 2 (Second Edition) MK Secondary English Student’s Book 2 (Second Edition)":
+      - /url: /product-page/mk-secondary-english-student-s-book-2-second-edition
+      - img "MK Secondary English Student’s Book 2 (Second Edition)"
+      - heading "MK Secondary English Student’s Book 2 (Second Edition)" [level=3]
+    - text: UGX 35,000
+    - button "Add MK Secondary English Student’s Book 2 (Second Edition) to bag": Add
+  - article:
+    - 'link "MK Secondary Geography Student’s Book 2: North America MK Secondary Geography Student’s Book 2: North America"':
+      - /url: /product-page/mk-secondary-geography-student-s-book-2-north-america
+      - 'img "MK Secondary Geography Student’s Book 2: North America"'
+      - 'heading "MK Secondary Geography Student’s Book 2: North America" [level=3]'
+    - text: UGX 20,000
+    - 'button "Add MK Secondary Geography Student’s Book 2: North America to bag"': Add
+  - article:
+    - link "MK Secondary Biology Student’s Book 2 (Second Edition) MK Secondary Biology Student’s Book 2 (Second Edition)":
+      - /url: /product-page/mk-secondary-biology-student-s-book-2-second-edition
+      - img "MK Secondary Biology Student’s Book 2 (Second Edition)"
+      - heading "MK Secondary Biology Student’s Book 2 (Second Edition)" [level=3]
+    - text: UGX 35,000
+    - button "Add MK Secondary Biology Student’s Book 2 (Second Edition) to bag": Add
+  - article:
+    - link "MK Secondary English Student’s Book 4 (Second Edition) MK Secondary English Student’s Book 4 (Second Edition)":
+      - /url: /product-page/mk-secondary-english-student-s-book-4-second-edition
+      - img "MK Secondary English Student’s Book 4 (Second Edition)"
+      - heading "MK Secondary English Student’s Book 4 (Second Edition)" [level=3]
+    - text: UGX 35,000
+    - button "Add MK Secondary English Student’s Book 4 (Second Edition) to bag": Add
+  - article:
+    - link "MK Secondary English Student’s Book 1 (First Edition) MK Secondary English Student’s Book 1 (First Edition)":
+      - /url: /product-page/mk-secondary-english-student-s-book-1-first-edition
+      - img "MK Secondary English Student’s Book 1 (First Edition)"
+      - heading "MK Secondary English Student’s Book 1 (First Edition)" [level=3]
+    - text: UGX 30,000
+    - button "Add MK Secondary English Student’s Book 1 (First Edition) to bag": Add
+  - article:
+    - link "MK Secondary English Student’s Book 3 (Second Edition) MK Secondary English Student’s Book 3 (Second Edition)":
+      - /url: /product-page/mk-secondary-english-student-s-book-3-second-edition
+      - img "MK Secondary English Student’s Book 3 (Second Edition)"
+      - heading "MK Secondary English Student’s Book 3 (Second Edition)" [level=3]
+    - text: UGX 35,000
+    - button "Add MK Secondary English Student’s Book 3 (Second Edition) to bag": Add
+  - article:
+    - link "Passing O’ Level Geography Passing O’ Level Geography":
+      - /url: /product-page/passing-o-level-geography
+      - img "Passing O’ Level Geography"
+      - heading "Passing O’ Level Geography" [level=3]
+    - text: UGX 30,000
+    - button "Add Passing O’ Level Geography to bag": Add
+  - article:
+    - link "MK Secondary Chinese Learner’s Book 2 (Competence Based) MK Secondary Chinese Learner’s Book 2 (Competence Based)":
+      - /url: /product-page/mk-secondary-chinese-learner-s-book-2-competence-based
+      - img "MK Secondary Chinese Learner’s Book 2 (Competence Based)"
+      - heading "MK Secondary Chinese Learner’s Book 2 (Competence Based)" [level=3]
+    - text: UGX 24,000
+    - button "Add MK Secondary Chinese Learner’s Book 2 (Competence Based) to bag": Add
+  - article:
+    - link "MK Secondary Geograph Student’s Book 1 MK Secondary Geograph Student’s Book 1":
+      - /url: /product-page/mk-secondary-geograph-student-s-book-1
+      - img "MK Secondary Geograph Student’s Book 1"
+      - heading "MK Secondary Geograph Student’s Book 1" [level=3]
+    - text: UGX 20,000
+    - button "Add MK Secondary Geograph Student’s Book 1 to bag": Add
+  - article:
+    - 'link "FLYS: Never Take Chances by Nicodemus Oketcho, drawn jacket FLYS: Never Take Chances by Nicodemus Oketcho"':
+      - /url: /product-page/flys-never-take-chances-by-nicodemus-oketcho
+      - 'img "FLYS: Never Take Chances by Nicodemus Oketcho, drawn jacket"': "FLYS: Never Take Chances by Nicodemus Oketcho Fountain Publishers Ltd"
+      - 'heading "FLYS: Never Take Chances by Nicodemus Oketcho" [level=3]'
+    - text: UGX 7,000
+    - 'button "Add FLYS: Never Take Chances by Nicodemus Oketcho to bag"': Add
+  - article:
+    - link "Fundamentals of Economics by Mwesigwa, drawn jacket Fundamentals of Economics by Mwesigwa":
+      - /url: /product-page/fundamentals-of-economics-by-mwesigwa
+      - img "Fundamentals of Economics by Mwesigwa, drawn jacket": Fundamentals of Economics by Mwesigwa Winners’ Bookshop
+      - heading "Fundamentals of Economics by Mwesigwa" [level=3]
+    - text: UGX 28,000
+    - button "Add Fundamentals of Economics by Mwesigwa to bag": Add
+  - article:
+    - link "The Kind Gang by Bob Kisiki, drawn jacket The Kind Gang by Bob Kisiki":
+      - /url: /product-page/the-kind-gang-by-bob-kisiki
+      - img "The Kind Gang by Bob Kisiki, drawn jacket": The Kind Gang by Bob Kisiki Fountain Publishers Ltd
+      - heading "The Kind Gang by Bob Kisiki" [level=3]
+    - text: UGX 10,000
+    - button "Add The Kind Gang by Bob Kisiki to bag": Add
+  - article:
+    - link "Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1, drawn jacket Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1":
+      - /url: /product-page/longhorn-secondary-islamic-religious-education-teacher-s-guide-senior-1-1
+      - img "Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1, drawn jacket": Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1 1 Longhorn Publishers
+      - heading "Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1" [level=3]
+    - text: UGX 30,000
+    - button "Add Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1 to bag": Add
+  - article:
+    - link "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1, drawn jacket Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1":
+      - /url: /product-page/fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-1-1
+      - img "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1, drawn jacket": Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1 1 Fountain Publishers Ltd
+      - heading "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1" [level=3]
+    - text: UGX 25,000
+    - button "Add Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1 to bag": Add
+  - article:
+    - link "Emma, drawn jacket Emma":
+      - /url: /product-page/emma
+      - img "Emma, drawn jacket": Emma Vast Publishers
+      - heading "Emma" [level=3]
+    - text: UGX 17,000
+    - button "Add Emma to bag": Add
+  - article:
+    - link "Ebitontome ebisenekerevu, drawn jacket Ebitontome ebisenekerevu":
+      - /url: /product-page/ebitontome-ebisenekerevu
+      - img "Ebitontome ebisenekerevu, drawn jacket": Ebitontome ebisenekerevu Winners’ Bookshop
+      - heading "Ebitontome ebisenekerevu" [level=3]
+    - text: UGX 22,000
+    - button "Add Ebitontome ebisenekerevu to bag": Add
+  - article:
+    - link "MK Secondary Commerce Student’s Book 2 by Mukasa, drawn jacket MK Secondary Commerce Student’s Book 2 by Mukasa":
+      - /url: /product-page/mk-secondary-commerce-student-s-book-2-by-mukasa
+      - img "MK Secondary Commerce Student’s Book 2 by Mukasa, drawn jacket": MK Secondary Commerce Student’s Book 2 by Mukasa 2 MK Publishers
+      - heading "MK Secondary Commerce Student’s Book 2 by Mukasa" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Secondary Commerce Student’s Book 2 by Mukasa to bag": Add
+  - article:
+    - link "Active Physics S.1, drawn jacket Active Physics S.1":
+      - /url: /product-page/active-physics-s-1-1
+      - img "Active Physics S.1, drawn jacket": Active Physics S.1 1 Oxford University Press
+      - heading "Active Physics S.1" [level=3]
+    - text: UGX 25,000
+    - button "Add Active Physics S.1 to bag": Add
+  - article:
+    - link "Ordinary Level Chemistry by Okwee David, drawn jacket Ordinary Level Chemistry by Okwee David":
+      - /url: /product-page/ordinary-level-chemistry-by-okwee-david
+      - img "Ordinary Level Chemistry by Okwee David, drawn jacket": Ordinary Level Chemistry by Okwee David Jescho Publishers Limited
+      - heading "Ordinary Level Chemistry by Okwee David" [level=3]
+    - text: UGX 28,000
+    - button "Add Ordinary Level Chemistry by Okwee David to bag": Add
+  - article:
+    - link "Longhorn Secondary Physics Book 3, drawn jacket Longhorn Secondary Physics Book 3":
+      - /url: /product-page/longhorn-secondary-physics-book-3
+      - img "Longhorn Secondary Physics Book 3, drawn jacket": Longhorn Secondary Physics Book 3 3 Longhorn Publishers
+      - heading "Longhorn Secondary Physics Book 3" [level=3]
+    - text: UGX 35,000
+    - button "Add Longhorn Secondary Physics Book 3 to bag": Add
+  - article:
+    - link "Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba, drawn jacket Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba":
+      - /url: /product-page/longhorn-secondary-history-and-political-education-tg-senior-4-by-ismail-ddumba
+      - img "Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba, drawn jacket": Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba 4 Longhorn Publishers
+      - heading "Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba" [level=3]
+    - text: UGX 25,000
+    - button "Add Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba to bag": Add
+  - article:
+    - link "Mine Boy, drawn jacket Mine Boy":
+      - /url: /product-page/mine-boy-2
+      - img "Mine Boy, drawn jacket": Mine Boy Vast Publishers
+      - heading "Mine Boy" [level=3]
+    - text: UGX 15,000
+    - button "Add Mine Boy to bag": Add
+  - article:
+    - link "St Bernard History Learners book 4, drawn jacket St Bernard History Learners book 4":
+      - /url: /product-page/st-bernard-history-learners-book-4
+      - img "St Bernard History Learners book 4, drawn jacket": St Bernard History Learners book 4 4 St. Bernard Publishers
+      - heading "St Bernard History Learners book 4" [level=3]
+    - text: UGX 30,000
+    - button "Add St Bernard History Learners book 4 to bag": Add
+  - article:
+    - link "Madulo & Co, drawn jacket Madulo & Co":
+      - /url: /product-page/madulo-co
+      - img "Madulo & Co, drawn jacket": Madulo & Co Vast Publishers
+      - heading "Madulo & Co" [level=3]
+    - text: UGX 14,000
+    - button "Add Madulo & Co to bag": Add
+  - article:
+    - link "MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire, drawn jacket MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire":
+      - /url: /product-page/mk-secondary-physics-teacher-s-guide-book-2-second-edition-by-wabwire
+      - img "MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire, drawn jacket": MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire 2 MK Publishers
+      - heading "MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire to bag": Add
+  - article:
+    - link "Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1, drawn jacket Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1":
+      - /url: /product-page/fountain-islamic-religious-education-for-uganda-sec-sch-learner-s-book-1-1
+      - img "Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1, drawn jacket": Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1 1 Fountain Publishers Ltd
+      - heading "Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1" [level=3]
+    - text: UGX 20,000
+    - button "Add Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1 to bag": Add
+  - article:
+    - link "Kiu, drawn jacket Kiu":
+      - /url: /product-page/kiu
+      - img "Kiu, drawn jacket": Kiu Oxford University Press
+      - heading "Kiu" [level=3]
+    - text: UGX 12,800
+    - button "Add Kiu to bag": Add
+  - article:
+    - link "Robinson Crusoe, drawn jacket Robinson Crusoe":
+      - /url: /product-page/robinson-crusoe-1
+      - img "Robinson Crusoe, drawn jacket": Robinson Crusoe Vast Publishers
+      - heading "Robinson Crusoe" [level=3]
+    - text: UGX 17,000
+    - button "Add Robinson Crusoe to bag": Add
+  - article:
+    - link "Nzembimazze, drawn jacket Nzembimazze":
+      - /url: /product-page/nzembimazze
+      - img "Nzembimazze, drawn jacket": Nzembimazze Winners’ Bookshop
+      - heading "Nzembimazze" [level=3]
+    - text: UGX 22,000
+    - button "Add Nzembimazze to bag": Add
+  - article:
+    - link "MK Secondary CRE Learner’s Book 1 (Competence Based), drawn jacket MK Secondary CRE Learner’s Book 1 (Competence Based)":
+      - /url: /product-page/mk-secondary-cre-learner-s-book-1-competence-based
+      - img "MK Secondary CRE Learner’s Book 1 (Competence Based), drawn jacket": MK Secondary CRE Learner’s Book 1 (Competence Based) 1 Winners’ Bookshop
+      - heading "MK Secondary CRE Learner’s Book 1 (Competence Based)" [level=3]
+    - text: UGX 19,000
+    - button "Add MK Secondary CRE Learner’s Book 1 (Competence Based) to bag": Add
+  - article:
+    - link "Fountain Arabic for Uganda Secondary Schools Learner’s Book 1, drawn jacket Fountain Arabic for Uganda Secondary Schools Learner’s Book 1":
+      - /url: /product-page/fountain-arabic-for-uganda-secondary-schools-learner-s-book-1-1
+      - img "Fountain Arabic for Uganda Secondary Schools Learner’s Book 1, drawn jacket": Fountain Arabic for Uganda Secondary Schools Learner’s Book 1 1 Fountain Publishers Ltd
+      - heading "Fountain Arabic for Uganda Secondary Schools Learner’s Book 1" [level=3]
+    - text: UGX 30,000
+    - button "Add Fountain Arabic for Uganda Secondary Schools Learner’s Book 1 to bag": Add
+  - article:
+    - link "Active Biology S.3, drawn jacket Active Biology S.3":
+      - /url: /product-page/active-biology-s-3-1
+      - img "Active Biology S.3, drawn jacket": Active Biology S.3 3 Oxford University Press
+      - heading "Active Biology S.3" [level=3]
+    - text: UGX 20,000
+    - button "Add Active Biology S.3 to bag": Add
+  - article:
+    - link "Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija, drawn jacket Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija":
+      - /url: /product-page/masomo-ya-msingi-wa-kiswahili-kitabu-cha-pili-by-m-rwabushaija
+      - img "Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija, drawn jacket": Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija Brand
+      - heading "Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija" [level=3]
+    - text: UGX 12,300
+    - button "Add Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija to bag": Add
+  - article:
+    - link "Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada, drawn jacket Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada":
+      - /url: /product-page/fountain-physics-for-uganda-secondary-schools-learner-s-book-4-by-richard-oriada
+      - img "Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada, drawn jacket": Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada 4 Fountain Publishers Ltd
+      - heading "Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada" [level=3]
+    - text: UGX 35,000
+    - button "Add Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada to bag": Add
+  - article:
+    - link "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4, drawn jacket Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4":
+      - /url: /product-page/fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-4
+      - img "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4, drawn jacket": Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4 4 Fountain Publishers Ltd
+      - heading "Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4" [level=3]
+    - text: UGX 25,000
+    - button "Add Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4 to bag": Add
+  - navigation "Pages":
+    - text: Page 1 of 38
+    - link "Next":
+      - /url: /shop/secondary?page=2
+- contentinfo:
+  - heading "Closed for the night" [level=2]
+  - paragraph: Open again at 10 am tomorrow. Leave your list on WhatsApp.
+  - link "WhatsApp 0701 575 379":
+    - /url: https://wa.me/256701575379
+  - link "Call 0772 575 379":
+    - /url: tel:+256772575379
+  - heading "Find the shop" [level=3]
+  - paragraph: Shop 692, Ground Floor Freeman Hyper Supermarket New Taxi Park, Namirembe Road Downtown Kampala, Uganda
+  - link "Open the map":
+    - /url: https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala
+  - heading "Opening hours" [level=3]
+  - text: Monday to Friday 9 am to 9 pm Saturday 10 am to 8 pm Sunday 10 am to 6 pm
+  - heading "Good to know" [level=3]
+  - list:
+    - listitem:
+      - link "Help and delivery":
+        - /url: /help
+    - listitem:
+      - link "Shipping and returns":
+        - /url: /shipping-returns
+    - listitem:
+      - link "About the shop":
+        - /url: /about
+    - listitem:
+      - link "Blog":
+        - /url: /blog
+    - listitem:
+      - link "Terms":
+        - /url: /terms-conditions
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy-policy
+  - text: Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide.
+  - link "Rates by Exchange Rate API":
+    - /url: https://www.exchangerate-api.com
+- link "Ask on WhatsApp":
+  - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book.
+- dialog "Your bag":
+  - heading "Your bag" [level=2]
+  - button "Close"
+  - paragraph: Nothing in here yet. Tap Add on anything and it flies in.
+  - text: Total UGX 0
+- status
+- img "All About Food"

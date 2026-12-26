@@ -1,0 +1,88 @@
+[
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "390-shop-primary-bag"
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 9039,
+        "client": 844
+      },
+      "containers": []
+    },
+    "sections": [
+      "Primary",
+      "Closed for the night"
+    ],
+    "finalScroll": 8195
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "390-shop-primary-filled-bag"
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "390-shop-secondary-bag"
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 9039,
+        "client": 844
+      },
+      "containers": []
+    },
+    "sections": [
+      "Secondary, O level",
+      "Closed for the night"
+    ],
+    "finalScroll": 8195
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "390-shop-secondary-filled-bag"
+  }
+]

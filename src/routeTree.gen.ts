@@ -10,33 +10,80 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ListRouteImport } from './routes/list'
+import { Route as ShopNurseryRouteImport } from './routes/shop_.nursery'
+import { Route as ShopPrimaryRouteImport } from './routes/shop_.primary'
+import { Route as ShopSecondaryRouteImport } from './routes/shop_.secondary'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ListRoute = ListRouteImport.update({
+  id: '/list',
+  path: '/list',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopNurseryRoute = ShopNurseryRouteImport.update({
+  id: '/shop_/nursery',
+  path: '/shop/nursery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopPrimaryRoute = ShopPrimaryRouteImport.update({
+  id: '/shop_/primary',
+  path: '/shop/primary',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopSecondaryRoute = ShopSecondaryRouteImport.update({
+  id: '/shop_/secondary',
+  path: '/shop/secondary',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/list': typeof ListRoute
+  '/shop/nursery': typeof ShopNurseryRoute
+  '/shop/primary': typeof ShopPrimaryRoute
+  '/shop/secondary': typeof ShopSecondaryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/list': typeof ListRoute
+  '/shop/nursery': typeof ShopNurseryRoute
+  '/shop/primary': typeof ShopPrimaryRoute
+  '/shop/secondary': typeof ShopSecondaryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/list': typeof ListRoute
+  '/shop_/nursery': typeof ShopNurseryRoute
+  '/shop_/primary': typeof ShopPrimaryRoute
+  '/shop_/secondary': typeof ShopSecondaryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/list' | '/shop/nursery' | '/shop/primary' | '/shop/secondary'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/list' | '/shop/nursery' | '/shop/primary' | '/shop/secondary'
+  id:
+    | '__root__'
+    | '/'
+    | '/list'
+    | '/shop_/nursery'
+    | '/shop_/primary'
+    | '/shop_/secondary'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ListRoute: typeof ListRoute
+  ShopNurseryRoute: typeof ShopNurseryRoute
+  ShopPrimaryRoute: typeof ShopPrimaryRoute
+  ShopSecondaryRoute: typeof ShopSecondaryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +95,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/list': {
+      id: '/list'
+      path: '/list'
+      fullPath: '/list'
+      preLoaderRoute: typeof ListRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/nursery': {
+      id: '/shop_/nursery'
+      path: '/shop/nursery'
+      fullPath: '/shop/nursery'
+      preLoaderRoute: typeof ShopNurseryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/primary': {
+      id: '/shop_/primary'
+      path: '/shop/primary'
+      fullPath: '/shop/primary'
+      preLoaderRoute: typeof ShopPrimaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/secondary': {
+      id: '/shop_/secondary'
+      path: '/shop/secondary'
+      fullPath: '/shop/secondary'
+      preLoaderRoute: typeof ShopSecondaryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ListRoute: ListRoute,
+  ShopNurseryRoute: ShopNurseryRoute,
+  ShopPrimaryRoute: ShopPrimaryRoute,
+  ShopSecondaryRoute: ShopSecondaryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

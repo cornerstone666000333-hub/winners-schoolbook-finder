@@ -1,0 +1,149 @@
+- link "Skip to the shop":
+  - /url: "#main"
+- text: Free delivery from UGX 250,000 Show prices in
+- combobox "Show prices in":
+  - option "UGX" [selected]
+  - option "USD"
+  - option "GBP"
+  - option "EUR"
+  - option "KES"
+  - option "TZS"
+  - option "RWF"
+  - option "AED"
+  - option "CAD"
+- banner:
+  - link "Winners Bookshop, home":
+    - /url: /
+    - img "Winners Bookshop"
+  - search:
+    - searchbox "Search the shop"
+  - button "Bag 0"
+  - navigation "Departments":
+    - link "School list":
+      - /url: /list
+    - link "Nursery":
+      - /url: /shop/nursery
+    - link "Primary":
+      - /url: /shop/primary
+    - link "Secondary, O level":
+      - /url: /shop/secondary
+    - link "A level":
+      - /url: /shop/alevel
+    - link "University and law":
+      - /url: /shop/university
+    - link "Stories and novels":
+      - /url: /shop/stories
+    - link "Dictionaries and atlases":
+      - /url: /shop/reference
+    - link "Stationery and more":
+      - /url: /shop/stationery
+    - link "Bibles and faith":
+      - /url: /shop/faith
+    - link "More finds":
+      - /url: /shop/more
+- main:
+  - heading "Snap the school list. We tick it off." [level=1]
+  - paragraph: Take a photo of the paper from school. We read it, find what we stock and add up the price.
+  - button "Take a photo"
+  - text: Take a photo
+  - paragraph:
+    - text: Printed lists read best, laid flat in good light. The photo stays on your phone. Handwritten?
+    - link "Send the photo on WhatsApp":
+      - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20here%20is%20a%20photo%20of%20my%20school%20list.%20Please%20price%20it%20for%20me.
+    - text: and a person will price it.
+  - heading "Or type or paste it" [level=2]
+  - textbox "School list, one item on each line": MK Primary Mathematics Book 5 MK Primary English Book 5 MK Integrated Primary Science Book 5 Casio FX-991ES Poster colours Moran primary school atlas 2 x Pencil HB
+  - list:
+    - listitem:
+      - img "MK Primary Mathematics Pupil’s Book 5"
+      - link "MK Primary Mathematics Pupil’s Book 5":
+        - /url: /product-page/mk-primary-mathematics-pupil-s-book-5
+      - text: UGX 27,000
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "MK Primary English Pupil’s Book 5"
+      - link "MK Primary English Pupil’s Book 5":
+        - /url: /product-page/mk-primary-english-pupil-s-book-5
+      - text: UGX 24,500
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "MK Integrated Primary Science Pupil’s Book 5"
+      - link "MK Integrated Primary Science Pupil’s Book 5":
+        - /url: /product-page/mk-integrated-primary-science-pupil-s-book-5
+      - text: UGX 27,000
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "Casio FX-991ES Plus"
+      - link "Casio FX-991ES Plus":
+        - /url: /product-page/casio-fx-991es-plus
+      - text: UGX 90,000
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "Doms Poster Colours (12 Shades)"
+      - link "Doms Poster Colours (12 Shades)":
+        - /url: /product-page/doms-poster-colours-12-shades
+      - text: UGX 25,000
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "Moran Uganda Primary School Atlas"
+      - link "Moran Uganda Primary School Atlas":
+        - /url: /product-page/moran-uganda-primary-school-atlas
+      - text: UGX 22,000
+      - button "Not this one? Next"
+      - img "Found"
+    - listitem:
+      - img "Evolution Pencil (HB), drawn jacket": Evolution Pencil (HB) Bic
+      - link "Evolution Pencil (HB)":
+        - /url: /product-page/evolution-pencil-hb
+      - text: 2 × UGX 500
+      - button "Not this one? Next"
+      - img "Found"
+  - text: 7 of 7 found UGX 216,500
+  - button "Put them in the bag"
+- contentinfo:
+  - heading "Closed for the night" [level=2]
+  - paragraph: Open again at 10 am tomorrow. Leave your list on WhatsApp.
+  - link "WhatsApp 0701 575 379":
+    - /url: https://wa.me/256701575379
+  - link "Call 0772 575 379":
+    - /url: tel:+256772575379
+  - heading "Find the shop" [level=3]
+  - paragraph: Shop 692, Ground Floor Freeman Hyper Supermarket New Taxi Park, Namirembe Road Downtown Kampala, Uganda
+  - link "Open the map":
+    - /url: https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala
+  - heading "Opening hours" [level=3]
+  - text: Monday to Friday 9 am to 9 pm Saturday 10 am to 8 pm Sunday 10 am to 6 pm
+  - heading "Good to know" [level=3]
+  - list:
+    - listitem:
+      - link "Help and delivery":
+        - /url: /help
+    - listitem:
+      - link "Shipping and returns":
+        - /url: /shipping-returns
+    - listitem:
+      - link "About the shop":
+        - /url: /about
+    - listitem:
+      - link "Blog":
+        - /url: /blog
+    - listitem:
+      - link "Terms":
+        - /url: /terms-conditions
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy-policy
+  - text: Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide.
+  - link "Rates by Exchange Rate API":
+    - /url: https://www.exchangerate-api.com
+- dialog "Your bag":
+  - heading "Your bag" [level=2]
+  - button "Close"
+  - paragraph: Nothing in here yet. Tap Add on anything and it flies in.
+  - text: Total UGX 0
+- status

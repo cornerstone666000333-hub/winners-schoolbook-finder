@@ -1,0 +1,393 @@
+- link "Skip to the shop":
+  - /url: "#main"
+- text: Free delivery from UGX 250,000
+- link "Help and delivery":
+  - /url: /help
+- text: Show prices in
+- combobox "Show prices in":
+  - option "UGX" [selected]
+  - option "USD"
+  - option "GBP"
+  - option "EUR"
+  - option "KES"
+  - option "TZS"
+  - option "RWF"
+  - option "AED"
+  - option "CAD"
+- banner:
+  - link "Winners Bookshop, home":
+    - /url: /
+    - img "Winners Bookshop"
+  - search:
+    - searchbox "Search the shop"
+  - button "Bag 0"
+  - navigation "Departments":
+    - link "School list":
+      - /url: /list
+    - link "Nursery":
+      - /url: /shop/nursery
+    - link "Primary":
+      - /url: /shop/primary
+    - link "Secondary, O level":
+      - /url: /shop/secondary
+    - link "A level":
+      - /url: /shop/alevel
+    - link "University and law":
+      - /url: /shop/university
+    - link "Stories and novels":
+      - /url: /shop/stories
+    - link "Dictionaries and atlases":
+      - /url: /shop/reference
+    - link "Stationery and more":
+      - /url: /shop/stationery
+    - link "Bibles and faith":
+      - /url: /shop/faith
+    - link "More finds":
+      - /url: /shop/more
+- main:
+  - heading "Primary" [level=1]
+  - paragraph: P1 to P7 and PLE revision
+  - link "All classes":
+    - /url: /shop/primary
+  - link "P1":
+    - /url: /shop/primary?class=P1
+  - link "P2":
+    - /url: /shop/primary?class=P2
+  - link "P3":
+    - /url: /shop/primary?class=P3
+  - link "P4":
+    - /url: /shop/primary?class=P4
+  - link "P5":
+    - /url: /shop/primary?class=P5
+  - link "P6":
+    - /url: /shop/primary?class=P6
+  - link "P7":
+    - /url: /shop/primary?class=P7
+  - link "All subjects":
+    - /url: /shop/primary
+  - link "English (318)":
+    - /url: /shop/primary?subject=English
+  - link "Mathematics (229)":
+    - /url: /shop/primary?subject=Mathematics
+  - link "Science (148)":
+    - /url: /shop/primary?subject=Science
+  - link "Social Studies (135)":
+    - /url: /shop/primary?subject=Social+Studies
+  - link "Religious Education (126)":
+    - /url: /shop/primary?subject=Religious+Education
+  - link "Languages (17)":
+    - /url: /shop/primary?subject=Languages
+  - link "Agriculture (13)":
+    - /url: /shop/primary?subject=Agriculture
+  - link "History (7)":
+    - /url: /shop/primary?subject=History
+  - link "Art (6)":
+    - /url: /shop/primary?subject=Art
+  - link "Chemistry (4)":
+    - /url: /shop/primary?subject=Chemistry
+  - text: 1,038 items Sort by
+  - combobox "Sort by":
+    - option "Our order" [selected]
+    - option "Lowest price"
+    - option "Highest price"
+    - option "A to Z"
+  - article:
+    - link "Shine Standard Integrated Science P.7 Shine Shine Standard Integrated Science P.7 Shine":
+      - /url: /product-page/shine-standard-integrated-science-p-7-shine
+      - img "Shine Standard Integrated Science P.7 Shine"
+      - heading "Shine Standard Integrated Science P.7 Shine" [level=3]
+    - text: UGX 20,000
+    - button "Add Shine Standard Integrated Science P.7 Shine to bag": Add
+  - article:
+    - link "MK Primary Revision Mathematics 2000 MK Primary Revision Mathematics 2000":
+      - /url: /product-page/mk-primary-revision-mathematics-2000
+      - img "MK Primary Revision Mathematics 2000"
+      - heading "MK Primary Revision Mathematics 2000" [level=3]
+    - text: UGX 26,000
+    - button "Add MK Primary Revision Mathematics 2000 to bag": Add
+  - article:
+    - link "Shine Standard English P.3 Shine Shine Standard English P.3 Shine":
+      - /url: /product-page/shine-standard-english-p-3-shine-1
+      - img "Shine Standard English P.3 Shine"
+      - heading "Shine Standard English P.3 Shine" [level=3]
+    - text: UGX 20,000
+    - button "Add Shine Standard English P.3 Shine to bag": Add
+  - article:
+    - link "Kobta simplified CRE and IRE - P5 Kobta simplified CRE and IRE - P5":
+      - /url: /product-page/kobta-simplified-cre-and-ire-p5
+      - img "Kobta simplified CRE and IRE - P5"
+      - heading "Kobta simplified CRE and IRE - P5" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified CRE and IRE - P5 to bag": Add
+  - article:
+    - link "MK Integrated Primary Science Teacher’s Book 7 MK Integrated Primary Science Teacher’s Book 7":
+      - /url: /product-page/mk-integrated-primary-science-teacher-s-book-7
+      - img "MK Integrated Primary Science Teacher’s Book 7"
+      - heading "MK Integrated Primary Science Teacher’s Book 7" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Integrated Primary Science Teacher’s Book 7 to bag": Add
+  - article:
+    - link "Kobta revision workbook social studies - P5 Kobta revision workbook social studies - P5":
+      - /url: /product-page/kobta-revision-workbook-social-studies-p5
+      - img "Kobta revision workbook social studies - P5"
+      - heading "Kobta revision workbook social studies - P5" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta revision workbook social studies - P5 to bag": Add
+  - article:
+    - link "Kobta thematic stories - P1 Kobta thematic stories - P1":
+      - /url: /product-page/kobta-thematic-stories-p1-1
+      - img "Kobta thematic stories - P1"
+      - heading "Kobta thematic stories - P1" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta thematic stories - P1 to bag": Add
+  - article:
+    - link "MK Integrated Primary Science Pupil’s Book 1 MK Integrated Primary Science Pupil’s Book 1":
+      - /url: /product-page/mk-integrated-primary-science-pupil-s-book-1
+      - img "MK Integrated Primary Science Pupil’s Book 1"
+      - heading "MK Integrated Primary Science Pupil’s Book 1" [level=3]
+    - text: UGX 18,500
+    - button "Add MK Integrated Primary Science Pupil’s Book 1 to bag": Add
+  - article:
+    - link "MK Integrated Primary Science Teacher’s Book 6 by MK Primary Science Panel MK Integrated Primary Science Teacher’s Book 6 by MK Primary Science Panel":
+      - /url: /product-page/mk-integrated-primary-science-teacher-s-book-6-by-mk-primary-science-panel
+      - img "MK Integrated Primary Science Teacher’s Book 6 by MK Primary Science Panel"
+      - heading "MK Integrated Primary Science Teacher’s Book 6 by MK Primary Science Panel" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Integrated Primary Science Teacher’s Book 6 by MK Primary Science Panel to bag": Add
+  - article:
+    - link "Shine standard integrated science book 6 Shine standard integrated science book 6":
+      - /url: /product-page/shine-standard-integrated-science-book-6
+      - img "Shine standard integrated science book 6"
+      - heading "Shine standard integrated science book 6" [level=3]
+    - text: UGX 20,000
+    - button "Add Shine standard integrated science book 6 to bag": Add
+  - article:
+    - link "MK Standard Social Studies Pupil’s Book 5 MK Standard Social Studies Pupil’s Book 5":
+      - /url: /product-page/mk-standard-social-studies-pupil-s-book-5
+      - img "MK Standard Social Studies Pupil’s Book 5"
+      - heading "MK Standard Social Studies Pupil’s Book 5" [level=3]
+    - text: UGX 23,000
+    - button "Add MK Standard Social Studies Pupil’s Book 5 to bag": Add
+  - article:
+    - link "Shine standard mathematics book 1 Shine standard mathematics book 1":
+      - /url: /product-page/shine-standard-mathematics-book-1
+      - img "Shine standard mathematics book 1"
+      - heading "Shine standard mathematics book 1" [level=3]
+    - text: UGX 25,000
+    - button "Add Shine standard mathematics book 1 to bag": Add
+  - article:
+    - link "MK Thematic Mathematics Practice Pupil’s Book 1 by MK Mathematics Panel MK Thematic Mathematics Practice Pupil’s Book 1 by MK Mathematics Panel":
+      - /url: /product-page/mk-thematic-mathematics-practice-pupil-s-book-1-by-mk-mathematics-panel
+      - img "MK Thematic Mathematics Practice Pupil’s Book 1 by MK Mathematics Panel"
+      - heading "MK Thematic Mathematics Practice Pupil’s Book 1 by MK Mathematics Panel" [level=3]
+    - text: UGX 17,000
+    - button "Add MK Thematic Mathematics Practice Pupil’s Book 1 by MK Mathematics Panel to bag": Add
+  - article:
+    - link "MK Primary Mathematics 2000 Pupil’s Book 2 by MK Mathematics Panel MK Primary Mathematics 2000 Pupil’s Book 2 by MK Mathematics Panel":
+      - /url: /product-page/mk-primary-mathematics-2000-pupil-s-book-2-by-mk-mathematics-panel
+      - img "MK Primary Mathematics 2000 Pupil’s Book 2 by MK Mathematics Panel"
+      - heading "MK Primary Mathematics 2000 Pupil’s Book 2 by MK Mathematics Panel" [level=3]
+    - text: UGX 24,000
+    - button "Add MK Primary Mathematics 2000 Pupil’s Book 2 by MK Mathematics Panel to bag": Add
+  - article:
+    - link "Shine standard social studies book 5 Shine standard social studies book 5":
+      - /url: /product-page/shine-standard-social-studies-book-5
+      - img "Shine standard social studies book 5"
+      - heading "Shine standard social studies book 5" [level=3]
+    - text: UGX 20,000
+    - button "Add Shine standard social studies book 5 to bag": Add
+  - article:
+    - link "MK Peak Remedial Primary English MK Peak Remedial Primary English":
+      - /url: /product-page/mk-peak-remedial-primary-english
+      - img "MK Peak Remedial Primary English"
+      - heading "MK Peak Remedial Primary English" [level=3]
+    - text: UGX 30,000
+    - button "Add MK Peak Remedial Primary English to bag": Add
+  - article:
+    - link "Shine standard mathematics book 2 Shine standard mathematics book 2":
+      - /url: /product-page/shine-standard-mathematics-book-2
+      - img "Shine standard mathematics book 2"
+      - heading "Shine standard mathematics book 2" [level=3]
+    - text: UGX 25,000
+    - button "Add Shine standard mathematics book 2 to bag": Add
+  - article:
+    - link "Shine Standard Mathematics P.4 Shine Shine Standard Mathematics P.4 Shine":
+      - /url: /product-page/shine-standard-mathematics-p-4-shine
+      - img "Shine Standard Mathematics P.4 Shine"
+      - heading "Shine Standard Mathematics P.4 Shine" [level=3]
+    - text: UGX 30,000
+    - button "Add Shine Standard Mathematics P.4 Shine to bag": Add
+  - article:
+    - link "MK Primary English Pupil’s Book 4 by MK English Panel MK Primary English Pupil’s Book 4 by MK English Panel":
+      - /url: /product-page/mk-primary-english-pupil-s-book-4-by-mk-english-panel
+      - img "MK Primary English Pupil’s Book 4 by MK English Panel"
+      - heading "MK Primary English Pupil’s Book 4 by MK English Panel" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Primary English Pupil’s Book 4 by MK English Panel to bag": Add
+  - article:
+    - link "MK Integrated Primary Science Pupil’s Book 3 MK Integrated Primary Science Pupil’s Book 3":
+      - /url: /product-page/mk-integrated-primary-science-pupil-s-book-3
+      - img "MK Integrated Primary Science Pupil’s Book 3"
+      - heading "MK Integrated Primary Science Pupil’s Book 3" [level=3]
+    - text: UGX 19,000
+    - button "Add MK Integrated Primary Science Pupil’s Book 3 to bag": Add
+  - article:
+    - link "Shine standard english book 2 Shine standard english book 2":
+      - /url: /product-page/shine-standard-english-book-2
+      - img "Shine standard english book 2"
+      - heading "Shine standard english book 2" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard english book 2 to bag": Add
+  - article:
+    - link "MK Standard Social Studies Teacher’s Book 6 by MK Social Studies Panel MK Standard Social Studies Teacher’s Book 6 by MK Social Studies Panel":
+      - /url: /product-page/mk-standard-social-studies-teacher-s-book-6-by-mk-social-studies-panel
+      - img "MK Standard Social Studies Teacher’s Book 6 by MK Social Studies Panel"
+      - heading "MK Standard Social Studies Teacher’s Book 6 by MK Social Studies Panel" [level=3]
+    - text: UGX 30,000
+    - button "Add MK Standard Social Studies Teacher’s Book 6 by MK Social Studies Panel to bag": Add
+  - article:
+    - link "MK Standard CRE Pupil ’s Book 4 by MK Religious Education Panel MK Standard CRE Pupil ’s Book 4 by MK Religious Education Panel":
+      - /url: /product-page/mk-standard-cre-pupil-s-book-4-by-mk-religious-education-panel
+      - img "MK Standard CRE Pupil ’s Book 4 by MK Religious Education Panel"
+      - heading "MK Standard CRE Pupil ’s Book 4 by MK Religious Education Panel" [level=3]
+    - text: UGX 23,000
+    - button "Add MK Standard CRE Pupil ’s Book 4 by MK Religious Education Panel to bag": Add
+  - article:
+    - link "Kobta simplified english - P4 Kobta simplified english - P4":
+      - /url: /product-page/kobta-simplified-english-p4
+      - img "Kobta simplified english - P4"
+      - heading "Kobta simplified english - P4" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified english - P4 to bag": Add
+  - article:
+    - link "Shine Standard Mathematics P.7 Shine Shine Standard Mathematics P.7 Shine":
+      - /url: /product-page/shine-standard-mathematics-p-7-shine
+      - img "Shine Standard Mathematics P.7 Shine"
+      - heading "Shine Standard Mathematics P.7 Shine" [level=3]
+    - text: UGX 30,000
+    - button "Add Shine Standard Mathematics P.7 Shine to bag": Add
+  - article:
+    - link "Kobta simplified luganda - P1 Kobta simplified luganda - P1":
+      - /url: /product-page/kobta-simplified-luganda-p1-1
+      - img "Kobta simplified luganda - P1"
+      - heading "Kobta simplified luganda - P1" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified luganda - P1 to bag": Add
+  - article:
+    - link "Shine Standard Literacy P.1 Shine Shine Standard Literacy P.1 Shine":
+      - /url: /product-page/shine-standard-literacy-p-1-shine
+      - img "Shine Standard Literacy P.1 Shine"
+      - heading "Shine Standard Literacy P.1 Shine" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine Standard Literacy P.1 Shine to bag": Add
+  - article:
+    - link "Kobta junior workbook mathematics - P1 Kobta junior workbook mathematics - P1":
+      - /url: /product-page/kobta-junior-workbook-mathematics-p1
+      - img "Kobta junior workbook mathematics - P1"
+      - heading "Kobta junior workbook mathematics - P1" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta junior workbook mathematics - P1 to bag": Add
+  - article:
+    - link "Kobta simplified reading - P1 Kobta simplified reading - P1":
+      - /url: /product-page/kobta-simplified-reading-p1-1
+      - img "Kobta simplified reading - P1"
+      - heading "Kobta simplified reading - P1" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified reading - P1 to bag": Add
+  - article:
+    - link "Shine standard social studies book 7 Shine standard social studies book 7":
+      - /url: /product-page/shine-standard-social-studies-book-7
+      - img "Shine standard social studies book 7"
+      - heading "Shine standard social studies book 7" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard social studies book 7 to bag": Add
+  - article:
+    - link "MK Junior Literacy Pupil’s Book 3 MK Junior Literacy Pupil’s Book 3":
+      - /url: /product-page/mk-junior-literacy-pupil-s-book-3
+      - img "MK Junior Literacy Pupil’s Book 3"
+      - heading "MK Junior Literacy Pupil’s Book 3" [level=3]
+    - text: UGX 20,000
+    - button "Add MK Junior Literacy Pupil’s Book 3 to bag": Add
+  - article:
+    - link "MK Standard Christian Religious Education Pupil’s Book 4 MK Standard Christian Religious Education Pupil’s Book 4":
+      - /url: /product-page/mk-standard-christian-religious-education-pupil-s-book-4
+      - img "MK Standard Christian Religious Education Pupil’s Book 4"
+      - heading "MK Standard Christian Religious Education Pupil’s Book 4" [level=3]
+    - text: UGX 23,000
+    - button "Add MK Standard Christian Religious Education Pupil’s Book 4 to bag": Add
+  - article:
+    - link "MK Standard CRE Pupil ’s Book 6 by MK Religious Education Panel MK Standard CRE Pupil ’s Book 6 by MK Religious Education Panel":
+      - /url: /product-page/mk-standard-cre-pupil-s-book-6-by-mk-religious-education-panel
+      - img "MK Standard CRE Pupil ’s Book 6 by MK Religious Education Panel"
+      - heading "MK Standard CRE Pupil ’s Book 6 by MK Religious Education Panel" [level=3]
+    - text: UGX 25,000
+    - button "Add MK Standard CRE Pupil ’s Book 6 by MK Religious Education Panel to bag": Add
+  - article:
+    - link "Shine standard integrated science book 4 Shine standard integrated science book 4":
+      - /url: /product-page/shine-standard-integrated-science-book-4
+      - img "Shine standard integrated science book 4"
+      - heading "Shine standard integrated science book 4" [level=3]
+    - text: UGX 20,000
+    - button "Add Shine standard integrated science book 4 to bag": Add
+  - article:
+    - link "MK Primary Agriculture Pupil’s Book 5 MK Primary Agriculture Pupil’s Book 5":
+      - /url: /product-page/mk-primary-agriculture-pupil-s-book-5
+      - img "MK Primary Agriculture Pupil’s Book 5"
+      - heading "MK Primary Agriculture Pupil’s Book 5" [level=3]
+    - text: UGX 20,000
+    - button "Add MK Primary Agriculture Pupil’s Book 5 to bag": Add
+  - article:
+    - link "Kobta simplified literacy - P2 Kobta simplified literacy - P2":
+      - /url: /product-page/kobta-simplified-literacy-p2
+      - img "Kobta simplified literacy - P2"
+      - heading "Kobta simplified literacy - P2" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified literacy - P2 to bag": Add
+  - navigation "Pages":
+    - text: Page 1 of 29
+    - link "Next":
+      - /url: /shop/primary?page=2
+- contentinfo:
+  - heading "Closed for the night" [level=2]
+  - paragraph: Open again at 10 am tomorrow. Leave your list on WhatsApp.
+  - link "WhatsApp 0701 575 379":
+    - /url: https://wa.me/256701575379
+  - link "Call 0772 575 379":
+    - /url: tel:+256772575379
+  - heading "Find the shop" [level=3]
+  - paragraph: Shop 692, Ground Floor Freeman Hyper Supermarket New Taxi Park, Namirembe Road Downtown Kampala, Uganda
+  - link "Open the map":
+    - /url: https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala
+  - heading "Opening hours" [level=3]
+  - text: Monday to Friday 9 am to 9 pm Saturday 10 am to 8 pm Sunday 10 am to 6 pm
+  - heading "Good to know" [level=3]
+  - list:
+    - listitem:
+      - link "Help and delivery":
+        - /url: /help
+    - listitem:
+      - link "Shipping and returns":
+        - /url: /shipping-returns
+    - listitem:
+      - link "About the shop":
+        - /url: /about
+    - listitem:
+      - link "Blog":
+        - /url: /blog
+    - listitem:
+      - link "Terms":
+        - /url: /terms-conditions
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy-policy
+  - text: Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide.
+  - link "Rates by Exchange Rate API":
+    - /url: https://www.exchangerate-api.com
+- link "Ask on WhatsApp":
+  - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book.
+- dialog "Your bag":
+  - heading "Your bag" [level=2]
+  - button "Close"
+  - paragraph: Nothing in here yet. Tap Add on anything and it flies in.
+  - text: Total UGX 0
+- status
