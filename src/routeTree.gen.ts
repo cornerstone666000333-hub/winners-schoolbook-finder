@@ -10,19 +10,34 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as HelpRouteImport } from './routes/help'
 import { Route as ListRouteImport } from './routes/list'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as ShopAlevelRouteImport } from './routes/shop_.alevel'
+import { Route as ShopFaithRouteImport } from './routes/shop_.faith'
+import { Route as ShopMoreRouteImport } from './routes/shop_.more'
 import { Route as ShopNurseryRouteImport } from './routes/shop_.nursery'
 import { Route as ShopPrimaryRouteImport } from './routes/shop_.primary'
 import { Route as ShopReferenceRouteImport } from './routes/shop_.reference'
 import { Route as ShopSecondaryRouteImport } from './routes/shop_.secondary'
+import { Route as ShopStationeryRouteImport } from './routes/shop_.stationery'
 import { Route as ShopStoriesRouteImport } from './routes/shop_.stories'
 import { Route as ShopUniversityRouteImport } from './routes/shop_.university'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ListRoute = ListRouteImport.update({
@@ -38,6 +53,16 @@ const ShopRoute = ShopRouteImport.update({
 const ShopAlevelRoute = ShopAlevelRouteImport.update({
   id: '/shop_/alevel',
   path: '/shop/alevel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopFaithRoute = ShopFaithRouteImport.update({
+  id: '/shop_/faith',
+  path: '/shop/faith',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopMoreRoute = ShopMoreRouteImport.update({
+  id: '/shop_/more',
+  path: '/shop/more',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopNurseryRoute = ShopNurseryRouteImport.update({
@@ -60,6 +85,11 @@ const ShopSecondaryRoute = ShopSecondaryRouteImport.update({
   path: '/shop/secondary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopStationeryRoute = ShopStationeryRouteImport.update({
+  id: '/shop_/stationery',
+  path: '/shop/stationery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopStoriesRoute = ShopStoriesRouteImport.update({
   id: '/shop_/stories',
   path: '/shop/stories',
@@ -73,38 +103,53 @@ const ShopUniversityRoute = ShopUniversityRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/help': typeof HelpRoute
   '/list': typeof ListRoute
   '/shop': typeof ShopRoute
   '/shop/alevel': typeof ShopAlevelRoute
+  '/shop/faith': typeof ShopFaithRoute
+  '/shop/more': typeof ShopMoreRoute
   '/shop/nursery': typeof ShopNurseryRoute
   '/shop/primary': typeof ShopPrimaryRoute
   '/shop/reference': typeof ShopReferenceRoute
   '/shop/secondary': typeof ShopSecondaryRoute
+  '/shop/stationery': typeof ShopStationeryRoute
   '/shop/stories': typeof ShopStoriesRoute
   '/shop/university': typeof ShopUniversityRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/help': typeof HelpRoute
   '/list': typeof ListRoute
   '/shop': typeof ShopRoute
   '/shop/alevel': typeof ShopAlevelRoute
+  '/shop/faith': typeof ShopFaithRoute
+  '/shop/more': typeof ShopMoreRoute
   '/shop/nursery': typeof ShopNurseryRoute
   '/shop/primary': typeof ShopPrimaryRoute
   '/shop/reference': typeof ShopReferenceRoute
   '/shop/secondary': typeof ShopSecondaryRoute
+  '/shop/stationery': typeof ShopStationeryRoute
   '/shop/stories': typeof ShopStoriesRoute
   '/shop/university': typeof ShopUniversityRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/help': typeof HelpRoute
   '/list': typeof ListRoute
   '/shop': typeof ShopRoute
   '/shop_/alevel': typeof ShopAlevelRoute
+  '/shop_/faith': typeof ShopFaithRoute
+  '/shop_/more': typeof ShopMoreRoute
   '/shop_/nursery': typeof ShopNurseryRoute
   '/shop_/primary': typeof ShopPrimaryRoute
   '/shop_/reference': typeof ShopReferenceRoute
   '/shop_/secondary': typeof ShopSecondaryRoute
+  '/shop_/stationery': typeof ShopStationeryRoute
   '/shop_/stories': typeof ShopStoriesRoute
   '/shop_/university': typeof ShopUniversityRoute
 }
@@ -112,50 +157,70 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/help'
     | '/list'
     | '/shop'
     | '/shop/alevel'
+    | '/shop/faith'
+    | '/shop/more'
     | '/shop/nursery'
     | '/shop/primary'
     | '/shop/reference'
     | '/shop/secondary'
+    | '/shop/stationery'
     | '/shop/stories'
     | '/shop/university'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/help'
     | '/list'
     | '/shop'
     | '/shop/alevel'
+    | '/shop/faith'
+    | '/shop/more'
     | '/shop/nursery'
     | '/shop/primary'
     | '/shop/reference'
     | '/shop/secondary'
+    | '/shop/stationery'
     | '/shop/stories'
     | '/shop/university'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/help'
     | '/list'
     | '/shop'
     | '/shop_/alevel'
+    | '/shop_/faith'
+    | '/shop_/more'
     | '/shop_/nursery'
     | '/shop_/primary'
     | '/shop_/reference'
     | '/shop_/secondary'
+    | '/shop_/stationery'
     | '/shop_/stories'
     | '/shop_/university'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  HelpRoute: typeof HelpRoute
   ListRoute: typeof ListRoute
   ShopRoute: typeof ShopRoute
   ShopAlevelRoute: typeof ShopAlevelRoute
+  ShopFaithRoute: typeof ShopFaithRoute
+  ShopMoreRoute: typeof ShopMoreRoute
   ShopNurseryRoute: typeof ShopNurseryRoute
   ShopPrimaryRoute: typeof ShopPrimaryRoute
   ShopReferenceRoute: typeof ShopReferenceRoute
   ShopSecondaryRoute: typeof ShopSecondaryRoute
+  ShopStationeryRoute: typeof ShopStationeryRoute
   ShopStoriesRoute: typeof ShopStoriesRoute
   ShopUniversityRoute: typeof ShopUniversityRoute
 }
@@ -167,6 +232,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/list': {
@@ -188,6 +267,20 @@ declare module '@tanstack/react-router' {
       path: '/shop/alevel'
       fullPath: '/shop/alevel'
       preLoaderRoute: typeof ShopAlevelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/faith': {
+      id: '/shop_/faith'
+      path: '/shop/faith'
+      fullPath: '/shop/faith'
+      preLoaderRoute: typeof ShopFaithRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shop_/more': {
+      id: '/shop_/more'
+      path: '/shop/more'
+      fullPath: '/shop/more'
+      preLoaderRoute: typeof ShopMoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop_/nursery': {
@@ -218,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShopSecondaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop_/stationery': {
+      id: '/shop_/stationery'
+      path: '/shop/stationery'
+      fullPath: '/shop/stationery'
+      preLoaderRoute: typeof ShopStationeryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop_/stories': {
       id: '/shop_/stories'
       path: '/shop/stories'
@@ -237,13 +337,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  HelpRoute: HelpRoute,
   ListRoute: ListRoute,
   ShopRoute: ShopRoute,
   ShopAlevelRoute: ShopAlevelRoute,
+  ShopFaithRoute: ShopFaithRoute,
+  ShopMoreRoute: ShopMoreRoute,
   ShopNurseryRoute: ShopNurseryRoute,
   ShopPrimaryRoute: ShopPrimaryRoute,
   ShopReferenceRoute: ShopReferenceRoute,
   ShopSecondaryRoute: ShopSecondaryRoute,
+  ShopStationeryRoute: ShopStationeryRoute,
   ShopStoriesRoute: ShopStoriesRoute,
   ShopUniversityRoute: ShopUniversityRoute,
 }
