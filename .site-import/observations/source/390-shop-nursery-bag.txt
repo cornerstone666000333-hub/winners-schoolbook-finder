@@ -1,0 +1,376 @@
+- link "Skip to the shop":
+  - /url: "#main"
+- text: Free delivery from UGX 250,000 Show prices in
+- combobox "Show prices in":
+  - option "UGX" [selected]
+  - option "USD"
+  - option "GBP"
+  - option "EUR"
+  - option "KES"
+  - option "TZS"
+  - option "RWF"
+  - option "AED"
+  - option "CAD"
+- banner:
+  - link "Winners Bookshop, home":
+    - /url: /
+    - img "Winners Bookshop"
+  - search:
+    - searchbox "Search the shop"
+  - button "Bag 0"
+  - navigation "Departments":
+    - link "School list":
+      - /url: /list
+    - link "Nursery":
+      - /url: /shop/nursery
+    - link "Primary":
+      - /url: /shop/primary
+    - link "Secondary, O level":
+      - /url: /shop/secondary
+    - link "A level":
+      - /url: /shop/alevel
+    - link "University and law":
+      - /url: /shop/university
+    - link "Stories and novels":
+      - /url: /shop/stories
+    - link "Dictionaries and atlases":
+      - /url: /shop/reference
+    - link "Stationery and more":
+      - /url: /shop/stationery
+    - link "Bibles and faith":
+      - /url: /shop/faith
+    - link "More finds":
+      - /url: /shop/more
+- main:
+  - heading "Nursery" [level=1]
+  - paragraph: Baby, Middle and Top Class
+  - link "All classes":
+    - /url: /shop/nursery
+  - link "Baby":
+    - /url: /shop/nursery?class=Baby
+  - link "Middle":
+    - /url: /shop/nursery?class=Middle
+  - link "Top":
+    - /url: /shop/nursery?class=Top
+  - link "All subjects":
+    - /url: /shop/nursery
+  - link "English (103)":
+    - /url: /shop/nursery?subject=English
+  - link "Mathematics (100)":
+    - /url: /shop/nursery?subject=Mathematics
+  - link "Religious Education (20)":
+    - /url: /shop/nursery?subject=Religious+Education
+  - link "Science (9)":
+    - /url: /shop/nursery?subject=Science
+  - link "Literature (6)":
+    - /url: /shop/nursery?subject=Literature
+  - link "Art (5)":
+    - /url: /shop/nursery?subject=Art
+  - link "Social Studies (3)":
+    - /url: /shop/nursery?subject=Social+Studies
+  - text: 667 items Sort by
+  - combobox "Sort by":
+    - option "Our order" [selected]
+    - option "Lowest price"
+    - option "Highest price"
+    - option "A to Z"
+  - article:
+    - link "Kobta simplified health habits, learning area 3 - top class Kobta simplified health habits, learning area 3 - top class":
+      - /url: /product-page/kobta-simplified-health-habits-learning-area-3-top-class
+      - img "Kobta simplified health habits, learning area 3 - top class"
+      - heading "Kobta simplified health habits, learning area 3 - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified health habits, learning area 3 - top class to bag": Add
+  - article:
+    - link "Easy Way to Readers Book 1 Easy Way to Readers Book 1":
+      - /url: /product-page/easy-way-to-readers-book-1
+      - img "Easy Way to Readers Book 1"
+      - heading "Easy Way to Readers Book 1" [level=3]
+    - text: UGX 17,000
+    - button "Add Easy Way to Readers Book 1 to bag": Add
+  - article:
+    - link "Kobta simplified language development - top class Kobta simplified language development - top class":
+      - /url: /product-page/kobta-simplified-language-development-top-class-1
+      - img "Kobta simplified language development - top class"
+      - heading "Kobta simplified language development - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified language development - top class to bag": Add
+  - article:
+    - link "Early Child Numbers Book 1 Early Child Numbers Book 1":
+      - /url: /product-page/early-child-numbers-book-1
+      - img "Early Child Numbers Book 1"
+      - heading "Early Child Numbers Book 1" [level=3]
+    - text: UGX 18,000
+    - button "Add Early Child Numbers Book 1 to bag": Add
+  - article:
+    - link "Kobta simplified reading, jolly phonics series learning area 5 - middle class Kobta simplified reading, jolly phonics series learning area 5 - middle class":
+      - /url: /product-page/kobta-simplified-reading-jolly-phonics-series-learning-area-5-middle-class
+      - img "Kobta simplified reading, jolly phonics series learning area 5 - middle class"
+      - heading "Kobta simplified reading, jolly phonics series learning area 5 - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified reading, jolly phonics series learning area 5 - middle class to bag": Add
+  - article:
+    - link "Kobta simplified numbers - top class Kobta simplified numbers - top class":
+      - /url: /product-page/kobta-simplified-numbers-top-class-1
+      - img "Kobta simplified numbers - top class"
+      - heading "Kobta simplified numbers - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified numbers - top class to bag": Add
+  - article:
+    - link "Shine standard mathematical concepts middle class Shine standard mathematical concepts middle class":
+      - /url: /product-page/shine-standard-mathematical-concepts-middle-class
+      - img "Shine standard mathematical concepts middle class"
+      - heading "Shine standard mathematical concepts middle class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard mathematical concepts middle class to bag": Add
+  - article:
+    - link "MK Colour Me MK Colour Me":
+      - /url: /product-page/mk-colour-me
+      - img "MK Colour Me"
+      - heading "MK Colour Me" [level=3]
+    - text: UGX 10,000
+    - button "Add MK Colour Me to bag": Add
+  - article:
+    - link "Kobta reading workbook - baby class Kobta reading workbook - baby class":
+      - /url: /product-page/kobta-reading-workbook-baby-class-1
+      - img "Kobta reading workbook - baby class"
+      - heading "Kobta reading workbook - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta reading workbook - baby class to bag": Add
+  - article:
+    - link "Shine standard language development middle class Shine standard language development middle class":
+      - /url: /product-page/shine-standard-language-development-middle-class
+      - img "Shine standard language development middle class"
+      - heading "Shine standard language development middle class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard language development middle class to bag": Add
+  - article:
+    - link "Kobta simplified numbers - baby class Kobta simplified numbers - baby class":
+      - /url: /product-page/kobta-simplified-numbers-baby-class
+      - img "Kobta simplified numbers - baby class"
+      - heading "Kobta simplified numbers - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified numbers - baby class to bag": Add
+  - article:
+    - link "Shine standard language development top class Shine standard language development top class":
+      - /url: /product-page/shine-standard-language-development-top-class
+      - img "Shine standard language development top class"
+      - heading "Shine standard language development top class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard language development top class to bag": Add
+  - article:
+    - link "Shine standard health habits middle class Shine standard health habits middle class":
+      - /url: /product-page/shine-standard-health-habits-middle-class
+      - img "Shine standard health habits middle class"
+      - heading "Shine standard health habits middle class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard health habits middle class to bag": Add
+  - article:
+    - link "Kobta simplified social development, learning area 1 - baby class Kobta simplified social development, learning area 1 - baby class":
+      - /url: /product-page/kobta-simplified-social-development-learning-area-1-baby-class
+      - img "Kobta simplified social development, learning area 1 - baby class"
+      - heading "Kobta simplified social development, learning area 1 - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified social development, learning area 1 - baby class to bag": Add
+  - article:
+    - link "Kobta holiday package term one - baby class Kobta holiday package term one - baby class":
+      - /url: /product-page/kobta-holiday-package-term-one-baby-class-1
+      - img "Kobta holiday package term one - baby class"
+      - heading "Kobta holiday package term one - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta holiday package term one - baby class to bag": Add
+  - article:
+    - link "Shine standard health habits top class Shine standard health habits top class":
+      - /url: /product-page/shine-standard-health-habits-top-class
+      - img "Shine standard health habits top class"
+      - heading "Shine standard health habits top class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard health habits top class to bag": Add
+  - article:
+    - link "Shine standard reading baby class Shine standard reading baby class":
+      - /url: /product-page/shine-standard-reading-baby-class
+      - img "Shine standard reading baby class"
+      - heading "Shine standard reading baby class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard reading baby class to bag": Add
+  - article:
+    - link "Kobta english and aptitude workbook - middle class Kobta english and aptitude workbook - middle class":
+      - /url: /product-page/kobta-english-and-aptitude-workbook-middle-class
+      - img "Kobta english and aptitude workbook - middle class"
+      - heading "Kobta english and aptitude workbook - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta english and aptitude workbook - middle class to bag": Add
+  - article:
+    - link "Kobta simplified numbers - middle class Kobta simplified numbers - middle class":
+      - /url: /product-page/kobta-simplified-numbers-middle-class
+      - img "Kobta simplified numbers - middle class"
+      - heading "Kobta simplified numbers - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified numbers - middle class to bag": Add
+  - article:
+    - link "Kobta number workbook - middle class Kobta number workbook - middle class":
+      - /url: /product-page/kobta-number-workbook-middle-class-1
+      - img "Kobta number workbook - middle class"
+      - heading "Kobta number workbook - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta number workbook - middle class to bag": Add
+  - article:
+    - link "Early Child English Book 1 Early Child English Book 1":
+      - /url: /product-page/early-child-english-book-1
+      - img "Early Child English Book 1"
+      - heading "Early Child English Book 1" [level=3]
+    - text: UGX 18,000
+    - button "Add Early Child English Book 1 to bag": Add
+  - article:
+    - link "Kobta simplified health habits, learning area 3 - top class Kobta simplified health habits, learning area 3 - top class":
+      - /url: /product-page/kobta-simplified-health-habits-learning-area-3-top-class-1
+      - img "Kobta simplified health habits, learning area 3 - top class"
+      - heading "Kobta simplified health habits, learning area 3 - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified health habits, learning area 3 - top class to bag": Add
+  - article:
+    - link "Kobta simplified language development, learning area 2 - baby class Kobta simplified language development, learning area 2 - baby class":
+      - /url: /product-page/kobta-simplified-language-development-learning-area-2-baby-class-1
+      - img "Kobta simplified language development, learning area 2 - baby class"
+      - heading "Kobta simplified language development, learning area 2 - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified language development, learning area 2 - baby class to bag": Add
+  - article:
+    - link "Kobta reading workbook - baby class Kobta reading workbook - baby class":
+      - /url: /product-page/kobta-reading-workbook-baby-class
+      - img "Kobta reading workbook - baby class"
+      - heading "Kobta reading workbook - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta reading workbook - baby class to bag": Add
+  - article:
+    - link "Shine standard mathematical concepts top class Shine standard mathematical concepts top class":
+      - /url: /product-page/shine-standard-mathematical-concepts-top-class
+      - img "Shine standard mathematical concepts top class"
+      - heading "Shine standard mathematical concepts top class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard mathematical concepts top class to bag": Add
+  - article:
+    - link "Kobta simplified health habits, learning area 3 - baby class Kobta simplified health habits, learning area 3 - baby class":
+      - /url: /product-page/kobta-simplified-health-habits-learning-area-3-baby-class-1
+      - img "Kobta simplified health habits, learning area 3 - baby class"
+      - heading "Kobta simplified health habits, learning area 3 - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified health habits, learning area 3 - baby class to bag": Add
+  - article:
+    - link "Kobta english and aptitude workbook - middle class Kobta english and aptitude workbook - middle class":
+      - /url: /product-page/kobta-english-and-aptitude-workbook-middle-class-1
+      - img "Kobta english and aptitude workbook - middle class"
+      - heading "Kobta english and aptitude workbook - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta english and aptitude workbook - middle class to bag": Add
+  - article:
+    - link "Kobta simplified health habits, learning area 3 - baby class Kobta simplified health habits, learning area 3 - baby class":
+      - /url: /product-page/kobta-simplified-health-habits-learning-area-3-baby-class
+      - img "Kobta simplified health habits, learning area 3 - baby class"
+      - heading "Kobta simplified health habits, learning area 3 - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified health habits, learning area 3 - baby class to bag": Add
+  - article:
+    - link "Early Child Numbers Book 2 Early Child Numbers Book 2":
+      - /url: /product-page/early-child-numbers-book-2
+      - img "Early Child Numbers Book 2"
+      - heading "Early Child Numbers Book 2" [level=3]
+    - text: UGX 18,000
+    - button "Add Early Child Numbers Book 2 to bag": Add
+  - article:
+    - link "Shine standard language development baby class Shine standard language development baby class":
+      - /url: /product-page/shine-standard-language-development-baby-class
+      - img "Shine standard language development baby class"
+      - heading "Shine standard language development baby class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard language development baby class to bag": Add
+  - article:
+    - link "Kobta number workbook - middle class Kobta number workbook - middle class":
+      - /url: /product-page/kobta-number-workbook-middle-class
+      - img "Kobta number workbook - middle class"
+      - heading "Kobta number workbook - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta number workbook - middle class to bag": Add
+  - article:
+    - link "Kobta number workbook - baby class Kobta number workbook - baby class":
+      - /url: /product-page/kobta-number-workbook-baby-class-1
+      - img "Kobta number workbook - baby class"
+      - heading "Kobta number workbook - baby class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta number workbook - baby class to bag": Add
+  - article:
+    - link "Kobta number workbook - top class Kobta number workbook - top class":
+      - /url: /product-page/kobta-number-workbook-top-class-1
+      - img "Kobta number workbook - top class"
+      - heading "Kobta number workbook - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta number workbook - top class to bag": Add
+  - article:
+    - link "Kobta simplified language development - top class Kobta simplified language development - top class":
+      - /url: /product-page/kobta-simplified-language-development-top-class
+      - img "Kobta simplified language development - top class"
+      - heading "Kobta simplified language development - top class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified language development - top class to bag": Add
+  - article:
+    - link "Shine standard reading middle class Shine standard reading middle class":
+      - /url: /product-page/shine-standard-reading-middle-class
+      - img "Shine standard reading middle class"
+      - heading "Shine standard reading middle class" [level=3]
+    - text: UGX 18,000
+    - button "Add Shine standard reading middle class to bag": Add
+  - article:
+    - link "Kobta simplified reading, jolly phonics series learning area 5 - middle class Kobta simplified reading, jolly phonics series learning area 5 - middle class":
+      - /url: /product-page/kobta-simplified-reading-jolly-phonics-series-learning-area-5-middle-class-1
+      - img "Kobta simplified reading, jolly phonics series learning area 5 - middle class"
+      - heading "Kobta simplified reading, jolly phonics series learning area 5 - middle class" [level=3]
+    - text: UGX 16,000
+    - button "Add Kobta simplified reading, jolly phonics series learning area 5 - middle class to bag": Add
+  - navigation "Pages":
+    - text: Page 1 of 19
+    - link "Next":
+      - /url: /shop/nursery?page=2
+- contentinfo:
+  - heading "Closed for the night" [level=2]
+  - paragraph: Open again at 10 am tomorrow. Leave your list on WhatsApp.
+  - link "WhatsApp 0701 575 379":
+    - /url: https://wa.me/256701575379
+  - link "Call 0772 575 379":
+    - /url: tel:+256772575379
+  - heading "Find the shop" [level=3]
+  - paragraph: Shop 692, Ground Floor Freeman Hyper Supermarket New Taxi Park, Namirembe Road Downtown Kampala, Uganda
+  - link "Open the map":
+    - /url: https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala
+  - heading "Opening hours" [level=3]
+  - text: Monday to Friday 9 am to 9 pm Saturday 10 am to 8 pm Sunday 10 am to 6 pm
+  - heading "Good to know" [level=3]
+  - list:
+    - listitem:
+      - link "Help and delivery":
+        - /url: /help
+    - listitem:
+      - link "Shipping and returns":
+        - /url: /shipping-returns
+    - listitem:
+      - link "About the shop":
+        - /url: /about
+    - listitem:
+      - link "Blog":
+        - /url: /blog
+    - listitem:
+      - link "Terms":
+        - /url: /terms-conditions
+    - listitem:
+      - link "Privacy":
+        - /url: /privacy-policy
+  - text: Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide.
+  - link "Rates by Exchange Rate API":
+    - /url: https://www.exchangerate-api.com
+- link "Ask on WhatsApp":
+  - /url: https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book.
+- dialog "Your bag":
+  - heading "Your bag" [level=2]
+  - button "Close"
+  - paragraph: Nothing in here yet. Tap Add on anything and it flies in.
+  - text: Total UGX 0
+- status

@@ -1,0 +1,316 @@
+[
+  {
+    "route": "/",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "1280-home-bag"
+  },
+  {
+    "route": "/",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 11993,
+        "client": 1800
+      },
+      "containers": []
+    },
+    "sections": [
+      "WINNERSstart here.",
+      "Which class are you buying for?",
+      "Just in",
+      "One bag. The whole list.",
+      "Walk the shelves",
+      "From New Taxi Park to your door",
+      "Before you ask",
+      "Closed for the night"
+    ],
+    "finalScroll": 10193
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "1280-list-bag"
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 2250,
+        "client": 1800
+      },
+      "containers": []
+    },
+    "sections": [
+      "Snap the school list. We tick it off.",
+      "Or type or paste it",
+      "Closed for the night"
+    ],
+    "finalScroll": 450
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "1280-shop-nursery-bag"
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 5187,
+        "client": 1800
+      },
+      "containers": []
+    },
+    "sections": [
+      "Nursery",
+      "Closed for the night"
+    ],
+    "finalScroll": 3387
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "1280-shop-nursery-filled-bag"
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "1280-shop-primary-bag"
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 5218,
+        "client": 1800
+      },
+      "containers": []
+    },
+    "sections": [
+      "Primary",
+      "Closed for the night"
+    ],
+    "finalScroll": 3418
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "1280-shop-primary-filled-bag"
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "1280-shop-secondary-bag"
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 5334,
+        "client": 1800
+      },
+      "containers": []
+    },
+    "sections": [
+      "Secondary, O level",
+      "Closed for the night"
+    ],
+    "finalScroll": 3534
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "1280-shop-secondary-filled-bag"
+  },
+  {
+    "route": "/",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "390-home-bag"
+  },
+  {
+    "route": "/",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 8658,
+        "client": 844
+      },
+      "containers": []
+    },
+    "sections": [
+      "WINNERSstart here.",
+      "Which class are you buying for?",
+      "Just in",
+      "One bag. The whole list.",
+      "Walk the shelves",
+      "From New Taxi Park to your door",
+      "Before you ask",
+      "Closed for the night"
+    ],
+    "finalScroll": 7814
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "390-list-bag"
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 3437,
+        "client": 844
+      },
+      "containers": []
+    },
+    "sections": [
+      "Snap the school list. We tick it off.",
+      "Or type or paste it",
+      "Closed for the night"
+    ],
+    "finalScroll": 2593
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Bag 0 / Close",
+    "expected": "Empty bag, then dismissal",
+    "source": "pass",
+    "artifacts": "390-shop-nursery-bag"
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "Wheel to bottom",
+    "source": "pass",
+    "scroll": {
+      "window": {
+        "height": 9103,
+        "client": 844
+      },
+      "containers": []
+    },
+    "sections": [
+      "Nursery",
+      "Closed for the night"
+    ],
+    "finalScroll": 8259
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      390,
+      844
+    ],
+    "trigger": "First product Add then Bag 1",
+    "expected": "Bag contains selected product, quantities, total and next steps",
+    "source": "pass",
+    "artifacts": "390-shop-nursery-filled-bag"
+  }
+]
