@@ -129,13 +129,7 @@ function ImportedSectionSnapTheSchoolList() {
           </div>
           <p className="sm text-[15px]">Printed lists read best, laid flat in good light. The photo stays on your phone. Handwritten? <a href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20here%20is%20a%20photo%20of%20my%20school%20list.%20Please%20price%20it%20for%20me." id="wap">Send the photo on WhatsApp</a> and a person will price it.</p>
           <h2 className="or" id="orh">Or type or paste it</h2>
-          <textarea className="[background:repeating-linear-gradient(rgb(255,255,255)_0px,rgb(255,255,255)_35px,rgb(185,211,255)_35px,rgb(185,211,255)_36px)_local] py-0 px-[18px] resize-y w-full" id="lt" aria-label="School list, one item on each line" spellCheck="false">MK Primary Mathematics Book 5
-    MK Primary English Book 5
-    MK Integrated Primary Science Book 5
-    Casio FX-991ES
-    Poster colours
-    Moran primary school atlas
-    2 x Pencil HB</textarea>
+          <textarea className="[background:repeating-linear-gradient(rgb(255,255,255)_0px,rgb(255,255,255)_35px,rgb(185,211,255)_35px,rgb(185,211,255)_36px)_local] py-0 px-[18px] resize-y w-full" id="lt" aria-label="School list, one item on each line" spellCheck={false} defaultValue={"MK Primary Mathematics Book 5\nMK Primary English Book 5\nMK Integrated Primary Science Book 5\nCasio FX-991ES\nPoster colours\nMoran primary school atlas\n2 x Pencil HB"} />
         </div>
         <div id="out">
           <ul className="gap-[10px] list-none m-0 p-0" id="res">
