@@ -1,23 +1,813 @@
+import type { CSSProperties } from "react";
+import { useState } from "react";
+import { useEffect } from "react";
+import { useRef } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import capturedCSS from "../styles/site.css?raw";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [{ title: "Winners Bookshop, Kampala | School books, novels and stationery online" }] }),
+  staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [openMenu0, setOpenMenu0] = useState(null as string | null);
+  const menuRoot0 = useRef<Element | null>(null);
+  const menuRoot1 = useRef<Element | null>(null);
+  useEffect(() => {
+    if (!openMenu0) return;
+    const closeOutside = (event: MouseEvent) => {
+      if (event.target instanceof Node && ![menuRoot0.current, menuRoot1.current].some(root => root?.contains(event.target as Node))) setOpenMenu0(null);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenMenu0(null); };
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => { document.removeEventListener("click", closeOutside); document.removeEventListener("keydown", closeOnEscape); };
+  }, [openMenu0]);
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <style>{capturedCSS}</style>
+    <style>{"@layer imported-inline{@media(max-width:767px){[data-import-mobile-style=\"0\"]{transform:none!important;}}}"}</style>
+      <a className="sr overflow-hidden w-px [clip-path:inset(50%)]" href="#main">Skip to the shop</a>
+      <div className="bar bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n) text-[14px]">
+        <div className="in items-center gap-[16px] justify-between mx-auto max-w-[1320px] min-h-[38px]">
+          <span className="dl overflow-hidden text-ellipsis whitespace-nowrap">Free delivery from UGX 250,000</span>
+          <span style={{ flex: "0 0 auto" }}><a className="hd" href="/help">Help and delivery</a>{" "}<label className="sr overflow-hidden w-px [clip-path:inset(50%)]" htmlFor="cur" id="bb-customSelect-Jqzl3-label">Show prices in</label><div><span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-Jqzl3-panel" aria-activedescendant="bb-customSelect-Jqzl3-selectedOption" aria-labelledby="bb-customSelect-Jqzl3-label" tabIndex={0}><span>UGX</span></span><select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n) min-h-[44px]" id="cur" tabIndex={-1} defaultValue="UGX"><option value="UGX">UGX</option><option>USD</option><option>GBP</option><option>EUR</option><option>KES</option><option>TZS</option><option>RWF</option><option>AED</option><option>CAD</option></select><div id="bb-customSelect-Jqzl3-panel" role="listbox"><div role="option" id="bb-customSelect-Jqzl3-selectedOption">UGX</div><div role="option">USD</div><div role="option">GBP</div><div role="option">EUR</div><div role="option">KES</div><div role="option">TZS</div><div role="option">RWF</div><div role="option">AED</div><div role="option">CAD</div></div></div></span>
+        </div>
+      </div>
+      <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
+        <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
+          <a className="min-h-[44px]" aria-label="Winners Bookshop, home" href="/">
+            <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          </a>
+          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search">
+            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
+            <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.5)_0px_24px_60px_-16px] max-h-[70vh] overflow-x-hidden overflow-y-auto z-5" id="sug" hidden />
+          </form>
+          <button className="flex-none h-[48px]" aria-expanded={openMenu0 === "observed-0"} onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(open => open === "observed-0" ? null : "observed-0"); }} id="bagb" type="button" aria-haspopup="dialog" aria-controls="bag">Bag<span className="cnt bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) text-[14px] h-[25px] py-0 px-[6px] place-items-center" id="cnt">0</span></button>
+        </div>
+        <nav className="dp" aria-label="Departments">
+          <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto [scrollbar-width:none]">
+            <a className="flex-none font-medium" href="/list">School list</a>
+            <a className="flex-none font-medium" href="/shop/nursery">Nursery</a>
+            <a className="flex-none font-medium" href="/shop/primary">Primary</a>
+            <a className="flex-none font-medium" href="/shop/secondary">Secondary, O level</a>
+            <a className="flex-none font-medium" href="/shop/alevel">A level</a>
+            <a className="flex-none font-medium" href="/shop/university">University and law</a>
+            <a className="flex-none font-medium" href="/shop/stories">Stories and novels</a>
+            <a className="flex-none font-medium" href="/shop/reference">Dictionaries and atlases</a>
+            <a className="flex-none font-medium" href="/shop/stationery">Stationery and more</a>
+            <a className="flex-none font-medium" href="/shop/faith">Bibles and faith</a>
+            <a className="flex-none font-medium" href="/shop/more">More finds</a>
+          </div>
+        </nav>
+      </header>
+      <main id="main">
+        <ImportedSectionWINNERSstartHere />
+        <ImportedSectionWhichClassAreYou />
+        <ImportedSectionJustIn />
+        <ImportedSectionOneBagTheWhole />
+        <ImportedSectionWalkTheShelves />
+        <div className="dr bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
+          <div className="gap-[18px] w-max will-change-transform" style={{ transform: "translateX(-533.045px)" }} id="d0" data-site-import-responsive="359">
+            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/7cfce2a3821779d2.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/d71e7445d91457b1.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/56c2da79add718a2.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/dc4750b06c0f89d6.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/8cf2337806c5f719.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/99dc444e77584f2a.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/0e25b0447d7ded25.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/40b67b3cb3cb5a6c.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/634a53f429c050fe.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/e1c1226882595175.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/de07a9aa3d14256f.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/d241cf2135d92833.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/daf2a03e9af51731.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/dc6b9430ef6312ff.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/941df58061c2e1ae.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/ecd495b43b9ba9e1.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/d081bde7b52ccc0d.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/e1e66160ab071838.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/561cd8d0f67128b3.avif" alt="" loading="lazy" height="190" />
+          </div>
+          <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" style={{ transform: "translateX(533.045px)" }} id="d1" data-site-import-responsive="382">
+            <img src="/site-assets/758d6553fd35045f.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/c57d6b6e0d52dcb5.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/16ccd587e7599d4a.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/183d1c75cd95cc75.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/3b05e8b0d2c7b0a6.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/c03c463e9f0efee6.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/0d77685ab554e534.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/fca01298263f40e7.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/1fd171fabf247c4b.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/73fc258e61ccfc9f.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/e26ac08790a999a2.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/8884ecb357257074.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/f79389c5204ff75a.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/1873af6995c811f3.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/2091646905d22500.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/49077757ffffd3cd.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/2c6c4fb4ddbec63d.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/22417b95dc7f0e0a.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/638d3e6fe5ef3c11.avif" alt="" loading="lazy" height="190" />
+            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" height="190" />
+          </div>
+        </div>
+        <ImportedSectionFromNewTaxiPark />
+        <section className="sec in mx-auto max-w-[1320px]">
+          <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
+            <h2>Before you ask</h2>
+            <a className="font-semibold min-h-[44px]" href="/help">All help</a>
+          </div>
+          <details>
+            <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Do you deliver?</summary>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes. Checkout covers Uganda, Kenya, Tanzania, Rwanda and Burundi. For anywhere else, send your list on WhatsApp and we will quote you.</p>
+          </details>
+          <details>
+            <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">What if I cannot find an item?</summary>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Send us the name on WhatsApp 0701 575 379. We check, tell you the price, and arrange delivery or pickup once you agree.</p>
+          </details>
+          <details>
+            <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Do you have revision guides and past papers?</summary>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes, for PLE, UCE and UACE. Tell us the level, subject and years you need.</p>
+          </details>
+          <details>
+            <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Do you sell novels and African literature?</summary>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes, by African and international authors, along with readers in many Ugandan languages.</p>
+          </details>
+          <details>
+            <summary className="cursor-pointer font-semibold gap-[16px] justify-between list-none py-[18px] px-0">Can I collect from the shop?</summary>
+            <p className="mt-0 mr-0 mb-[20px] ml-0 max-w-[68ch]">Yes. We are at Shop 692, Ground Floor, Freeman Hyper Supermarket, New Taxi Park, downtown Kampala.</p>
+          </details>
+        </section>
+      </main>
+      <ImportedFooterClosedForTheNight />
+      <a className="btn wa [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] z-25 [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+          <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
+        </svg>
+        <span>Ask on WhatsApp</span>
+      </a>
+      <dialog data-import-mobile-style={"0"} hidden={openMenu0 === "observed-0" ? undefined : (true)} open={openMenu0 === "observed-0" ? true : (false)} ref={node => { menuRoot1.current = node; }} style={openMenu0 === "observed-0" ? { transform: "translate(0px)" } : ({ transform: "translate(0px)", display: "none" })} id="bag" aria-labelledby="bh" data-site-import-observed-popup="" data-site-import-responsive="603">
+        <div className="dw">
+          <div className="dh">
+            <h2 id="bh">Your bag</h2>
+            <button className="btn w" onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(null); }} id="bx" type="button">Close</button>
+          </div>
+          <div id="bl">
+            <p style={{ fontSize: "18px", margin: "26px 0px" }}>Nothing in here yet. Tap Add on anything and it flies in.</p>
+          </div>
+          <div className="df">
+            <div className="fd" id="fd" />
+            <div className="tt">
+              <span>Total</span>
+              <span id="tot" data-p="0">UGX 0</span>
+            </div>
+            <button className="btn r" id="pay" type="button" hidden>Checkout</button>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+          </div>
+        </div>
+      </dialog>
+      <div className="sr overflow-hidden w-px [clip-path:inset(50%)]" id="say" role="status" aria-live="polite" />
+    </>
+  );
+}
+
+function ImportedSectionWINNERSstartHere() {
+  return (
+    <section className="hero bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) overflow-clip relative">
+      <div className="in mx-auto max-w-[1320px] text-center">
+        <h1 className="text-[clamp(34px,5.4vw,60px)]" aria-label="Winners start here.">
+          <span className="wn items-end gap-[clamp(3px,0.5vw,8px)] h-[clamp(118px,min(19vw,22vh),250px)] justify-center max-w-full px-[clamp(4px,1.4vw,22px)] w-max" aria-hidden="true">
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "0", "--h": "100%", "--c": "var(--v)", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">W</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "1", "--h": "86%", "--c": "var(--r)", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">I</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "2", "--h": "95%", "--c": "var(--n)", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">N</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "3", "--h": "82%", "--c": "var(--p)", "--t": "var(--n)" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">N</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "4", "--h": "98%", "--c": "#087A5B", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">E</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "5", "--h": "88%", "--c": "var(--v)", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">R</b>
+            </i>
+            <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic ml-[clamp(5px,0.9vw,14px)] place-items-center" style={{ "--i": "6", "--h": "94%", "--c": "var(--r)", "--t": "#fff" } as CSSProperties}>
+              <b className="text-[clamp(38px,min(9.2vw,11vh),124px)] font-black tracking-[-0.03em] leading-none">S</b>
+            </i>
+          </span>
+          <span className="sh text-[clamp(38px,min(7vw,7.6vh),88px)] tracking-[-0.04em] leading-none mt-[clamp(8px,1.4vh,16px)]" aria-hidden="true">start here.</span>
+        </h1>
+        <p className="text-[clamp(16px,1.5vw,19px)] mt-[14px] mr-auto mb-0 ml-auto max-w-[72ch] text-balance">East Africa’s school bookshop. Over 9,400 books and supplies, delivered to your door.</p>
+        <div className="go gap-[12px] justify-center mt-[22px]">
+          <a className="btn [@media(max-width:680px)]:flex-auto [@media(max-width:680px)]:whitespace-nowrap" href="#class">Pick your class</a>
+          <a className="btn w [@media(max-width:680px)]:flex-auto [@media(max-width:680px)]:whitespace-nowrap" href="/list">Snap your school list</a>
+        </div>
+        <div className="tip mt-[14px] mr-0 mb-[-22px] ml-0 relative z-3">
+          <span className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) text-[18px] font-semibold py-[9px] px-[20px]">Tap a book to see its price</span>
+        </div>
+        <div className="items-end gap-[clamp(12px,1.9vw,26px)] justify-center [perspective:1500px]" id="shelf">
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Junior Literacy Pupil’s Book 1<b className="text-[15px] mt-auto">UGX 18,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/d246214720b11914.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="MK Primary English Pupil’s Book 5, UGX 24,500. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary English Pupil’s Book 5<b className="text-[15px] mt-auto">UGX 24,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/a02068bb7d7bb7d9.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="Cambridge Advanced Learner’s Dictionary, UGX 65,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Cambridge Advanced Learner’s Dictionary<b className="text-[15px] mt-auto">UGX 65,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/80aafe8009c9f83f.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="Kobta junior workbook english - P2, UGX 16,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Kobta junior workbook english - P2<b className="text-[15px] mt-auto">UGX 16,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/abb9fa0ff082d47c.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="Longman Active Study Dictionary, UGX 55,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longman Active Study Dictionary<b className="text-[15px] mt-auto">UGX 55,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/0d9b0dbc6c7b0f4d.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="MK Integrated Primary Science Pupil’s Book 4 by MK Primary Science Panel, UGX 27,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Integrated Primary Science Pupil’s Book 4<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/f54a2006990c868c.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="Longhorn Integrated Science Pupil’s Book 6, UGX 25,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">Longhorn Integrated Science Pupil’s Book 6<b className="text-[15px] mt-auto">UGX 25,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/93648d45a78c21fa.avif\")" }} />
+          </button>
+          <button className="bk aspect-[0.74/1] flex-none relative" type="button" aria-expanded="false" aria-label="MK Primary Mathematics Pupil’s Book 6 (Competence Based), UGX 27,000. Open">
+            <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Primary Mathematics Pupil’s Book 6 (Competence Based)<b className="text-[15px] mt-auto">UGX 27,000</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
+            <span className="sp bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) w-[26px] [filter:brightness(0.8)]" />
+            <span className="cvr [box-shadow:rgba(0,0,0,0.4)_5px_0px_6px_-4px_inset]" style={{ backgroundImage: "url(\"/site-assets/9560e6cdddff8e02.avif\")" }} />
+          </button>
+        </div>
+      </div>
+      <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
+    </section>
+  );
+}
+
+function ImportedSectionWhichClassAreYou() {
+  return (
+    <section className="sec in mx-auto max-w-[1320px]" id="class">
+      <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
+        <h2>Which class are you buying for?</h2>
+        <a className="font-semibold min-h-[44px]" href="/shop">Browse everything</a>
+      </div>
+      <div className="lad items-end [@media(max-width:760px)]:grid-cols-[repeat(5,1fr)]">
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "0", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Baby">Baby</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "1", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Middle">Middle</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "2", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Top">Top</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "3", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P1">P1</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "4", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P2">P2</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "5", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P3">P3</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "6", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P4">P4</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "7", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P5">P5</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "8", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P6">P6</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "9", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P7">P7</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "10", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S1">S1</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "11", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S2">S2</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "12", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S3">S3</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "13", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S4">S4</a>
+        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "14", "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} href="/shop/alevel">S5–6</a>
+      </div>
+      <div className="lk flex-wrap font-medium gap-y-[8px] gap-x-[24px] mt-[18px]">
+        <a href="/shop/nursery"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#FFC629" } as CSSProperties} />Nursery</a>
+        <a href="/shop/primary"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#5148E0" } as CSSProperties} />Primary</a>
+        <a href="/shop/secondary"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />Secondary, O level</a>
+        <a href="/shop/alevel"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A level</a>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionJustIn() {
+  return (
+    <section className="in mx-auto max-w-[1320px]" style={{ paddingBottom: "clamp(40px, 6vw, 80px)", overflow: "clip" }}>
+      <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between" style={{ marginBottom: "0px" }}>
+        <h2>Just in</h2>
+        <a className="font-semibold min-h-[44px]" href="/shop/stationery">More stationery</a>
+      </div>
+      <div className="rail gap-[26px] grid-flow-col mx-[calc(var(--in)*-1)] overflow-x-auto pt-[18px] pr-(--in) pb-[24px] pl-(--in) [grid-auto-columns:minmax(168px,210px)] [scroll-snap-type:x_mandatory] [scrollbar-width:thin]" tabIndex={0} aria-label="New arrivals">
+        <article className="card flex-col" data-s="arrow-register">
+          <a className="cl [perspective:900px]" href="/product-page/arrow-register">
+            <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center overflow-visible">
+              <img className="shadow-none max-h-full max-w-full" src="/site-assets/27210b16b34c0190.avif" srcSet="/site-assets/27210b16b34c0190.avif 1x, /site-assets/7728f90452cb1c55.avif 2x" alt="Arrow Register" loading="lazy" decoding="async" />
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Arrow Register</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4000">UGX 4,000</span>
+            <a className="add min-h-[44px]" href="/product-page/arrow-register">Choose</a>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-a128-dough-with-squzer-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-a128-dough-with-squzer-1">
+            <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati A128 Dough with Squzer, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati A128 Dough with Squzer</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati A128 Dough with Squzer</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="28000">UGX 28,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati A128 Dough with Squzer to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="nataraj-621-pen-pkt-50pcs-black">
+          <a className="cl [perspective:900px]" href="/product-page/nataraj-621-pen-pkt-50pcs-black">
+            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Nataraj 621 Pen - PKT (50pcs) - Black, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Nataraj 621 Pen - PKT (50pcs) - Black</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Nataraj</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Nataraj 621 Pen - PKT (50pcs) - Black</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="22000">UGX 22,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Nataraj 621 Pen - PKT (50pcs) - Black to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s655-dusbin-metal-11-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s655-dusbin-metal-11-1">
+            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S655 Dusbin Metal 11”, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S655 Dusbin Metal 11”</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S655 Dusbin Metal 11”</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="13000">UGX 13,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S655 Dusbin Metal 11” to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="laser-manuscript-counter-book-a5-pc-4q-1">
+          <a className="cl [perspective:900px]" href="/product-page/laser-manuscript-counter-book-a5-pc-4q-1">
+            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Laser Manuscript Counter Book A5 – Pc – 4Q, drawn jacket">
+              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Laser Manuscript Counter Book A5 – Pc – 4Q</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Laser</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Laser Manuscript Counter Book A5 – Pc – 4Q</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="7000">UGX 7,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Laser Manuscript Counter Book A5 – Pc – 4Q to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s655-dusbin-metal-13-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s655-dusbin-metal-13-1">
+            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S655 Dusbin Metal 13”, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S655 Dusbin Metal 13”</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S655 Dusbin Metal 13”</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="16000">UGX 16,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S655 Dusbin Metal 13” to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="laser-manuscript-counter-book-a5-pc-2q-1">
+          <a className="cl [perspective:900px]" href="/product-page/laser-manuscript-counter-book-a5-pc-2q-1">
+            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Laser Manuscript Counter Book A5 – Pc – 2Q, drawn jacket">
+              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Laser Manuscript Counter Book A5 – Pc – 2Q</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Laser</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Laser Manuscript Counter Book A5 – Pc – 2Q</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4000">UGX 4,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Laser Manuscript Counter Book A5 – Pc – 2Q to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="linc-zip-1-mm-ball-pen-red-1x50pcs">
+          <a className="cl [perspective:900px]" href="/product-page/linc-zip-1-mm-ball-pen-red-1x50pcs">
+            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Linc Zip 1 mm Ball pen Red (1x50pcs), drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Linc Zip 1 mm Ball pen Red (1x50pcs)</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Linc</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Linc Zip 1 mm Ball pen Red (1x50pcs)</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="13000">UGX 13,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Linc Zip 1 mm Ball pen Red (1x50pcs) to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s658-pen-stand-metal-mesh-square-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s658-pen-stand-metal-mesh-square-1">
+            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Khyati S658 Pen Stand Metal Mesh Square, drawn jacket">
+              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S658 Pen Stand Metal Mesh Square</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S658 Pen Stand Metal Mesh Square</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S658 Pen Stand Metal Mesh Square to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s646-master-s-storke-duster-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s646-master-s-storke-duster-1">
+            <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S646 Master’s Storke Duster, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S646 Master’s Storke Duster</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S646 Master’s Storke Duster</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2800">UGX 2,800</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S646 Master’s Storke Duster to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s280-clip-board-laminated-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s280-clip-board-laminated-1">
+            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S280 Clip Board Laminated, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S280 Clip Board Laminated</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S280 Clip Board Laminated</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S280 Clip Board Laminated to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s620-duster-supreme-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s620-duster-supreme-1">
+            <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Khyati S620 Duster Supreme, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S620 Duster Supreme</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S620 Duster Supreme</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2000">UGX 2,000</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S620 Duster Supreme to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="khyati-s619-duster-white-board-1">
+          <a className="cl [perspective:900px]" href="/product-page/khyati-s619-duster-white-board-1">
+            <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S619 Duster White Board, drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S619 Duster White Board</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S619 Duster White Board</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2500">UGX 2,500</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S619 Duster White Board to bag">Add</button>
+          </div>
+        </article>
+        <article className="card flex-col" data-s="nataraj-tidy-up-sharpner-1x20pcs">
+          <a className="cl [perspective:900px]" href="/product-page/nataraj-tidy-up-sharpner-1x20pcs">
+            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="NATARAJ Tidy UP SHARPNER (1x20pcs), drawn jacket">
+              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">NATARAJ Tidy UP SHARPNER (1x20pcs)</span>
+              <span className="jb font-medium leading-[1.2] mt-auto z-1">Nataraj</span>
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">NATARAJ Tidy UP SHARPNER (1x20pcs)</h3>
+          </a>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="1500">UGX 1,500</span>
+            <button className="add min-h-[44px]" type="button" aria-label="Add NATARAJ Tidy UP SHARPNER (1x20pcs) to bag">Add</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionOneBagTheWhole() {
+  return (
+    <section className="pk bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--p) relative" id="pk">
+      <div className="st items-center h-[calc(-64px_+_100vh)] min-h-[520px] overflow-clip">
+        <div className="in items-center mx-auto max-w-[1320px] w-full">
+          <div>
+            <h2>One bag. The whole list.</h2>
+            <ol className="font-semibold list-none p-0 [@media(max-width:760px)]:gap-y-0 [@media(max-width:760px)]:gap-x-[10px] [@media(max-width:760px)]:grid-cols-[1fr_1fr]">
+              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p0">
+                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
+                  <path className="fill-none" d="M5 16l7 7L25 7" />
+                </svg>
+                <span>The maths book</span>
+              </li>
+              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p1">
+                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
+                  <path className="fill-none" d="M5 16l7 7L25 7" />
+                </svg>
+                <span>The atlas</span>
+              </li>
+              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p2">
+                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
+                  <path className="fill-none" d="M5 16l7 7L25 7" />
+                </svg>
+                <span>The calculator</span>
+              </li>
+              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p3">
+                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
+                  <path className="fill-none" d="M5 16l7 7L25 7" />
+                </svg>
+                <span>The colours</span>
+              </li>
+            </ol>
+            <p style={{ maxWidth: "40ch", margin: "0px 0px 22px" }}>No walking shop to shop. Tick the list once, pay once, and it comes to you together.</p>
+            <a className="btn r" style={{ marginTop: "14px" }} href="/list">Start with your list</a>
+          </div>
+          <div className="sack relative [place-items:end_center]" aria-hidden="true">
+            <svg className="bottom-0 h-[72%] max-w-full absolute w-auto" viewBox="0 0 400 420">
+              <path d="M140 70C140 10 260 10 260 70" fill="none" stroke="#0B1F4B" strokeWidth="18" strokeLinecap="round" />
+              <rect x="52" y="64" width="296" height="340" rx="86" fill="#3a32b4" />
+              <ellipse cx="200" cy="128" rx="128" ry="42" fill="#221d7a" />
+            </svg>
+            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "36%", transform: "translate(-50%, -552px) rotate(-43deg)", opacity: "0" }} src="/site-assets/6128b83da6752bc1.avif" alt="" loading="lazy" data-site-import-responsive="587" />
+            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "48%", transform: "translate(-50%, -538px) rotate(44deg)", opacity: "0" }} src="/site-assets/7bbbbaa3a6875ef0.avif" alt="" loading="lazy" data-site-import-responsive="588" />
+            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "58%", transform: "translate(-50%, -552px) rotate(-22deg)", opacity: "0" }} src="/site-assets/86353d912c0abdde.avif" alt="" loading="lazy" data-site-import-responsive="589" />
+            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "67%", transform: "translate(-50%, -538px) rotate(33deg)", opacity: "0" }} src="/site-assets/5b5c87e76e79cd01.avif" alt="" loading="lazy" data-site-import-responsive="590" />
+            <svg className="f bottom-0 h-[72%] max-w-full absolute w-auto z-3" viewBox="0 0 400 420">
+              <path d="M52 150c0-14 6-20 20-18 70 16 186 16 256 0 14-2 20 4 20 18v168c0 52-36 86-86 86H138c-50 0-86-34-86-86z" fill="#5148E0" />
+              <path d="M52 196c90 26 206 26 296 0" fill="none" stroke="#3a32b4" strokeWidth="7" />
+              <rect x="102" y="232" width="196" height="132" rx="34" fill="#FFC629" />
+              <path d="M118 270h164" stroke="#0B1F4B" strokeWidth="7" strokeLinecap="round" />
+              <rect x="190" y="262" width="20" height="34" rx="8" fill="#E3173E" />
+              <rect x="18" y="236" width="42" height="120" rx="20" fill="#E3173E" />
+              <rect x="340" y="236" width="42" height="120" rx="20" fill="#E3173E" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionWalkTheShelves() {
+  return (
+    <section className="sec in mx-auto max-w-[1320px]">
+      <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
+        <h2>Walk the shelves</h2>
+      </div>
+      <div className="dg gap-[clamp(10px,1.3vw,18px)] grid-cols-12">
+        <a className="flex-col overflow-hidden" style={{ "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Nursery</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Baby, Middle and Top Class. 667 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Primary</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">P1 to P7 and PLE revision. 1,038 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Secondary, O level</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S1 to S4 and UCE. 1,336 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} href="/shop/alevel">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">A level</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S5, S6 and UACE. 389 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#087A5B", "--t": "#fff" } as CSSProperties} href="/shop/university">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">University and law</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Medicine, nursing, law and more. 751 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#FFB8D2", "--t": "#0B1F4B" } as CSSProperties} href="/shop/stories">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Stories and novels</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Readers, novels and plays in many languages. 3,149 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#0E7FA8", "--t": "#fff" } as CSSProperties} href="/shop/reference">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Dictionaries and atlases</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Dictionaries, atlases, maps and globes. 323 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#FF7A3D", "--t": "#0B1F4B" } as CSSProperties} href="/shop/stationery">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Stationery and more</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Pens, paper, art, games and office supplies. 1,526 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#7A2E8E", "--t": "#fff" } as CSSProperties} href="/shop/faith">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Bibles and faith</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Bibles, Quran and hymn books. 45 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+        <a className="flex-col overflow-hidden" style={{ "--c": "#DCD8FF", "--t": "#0B1F4B" } as CSSProperties} href="/shop/more">
+          <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">More finds</b>
+          <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Everything else on the shelves. 234 items</span>
+          <i className="items-end gap-[5px]" aria-hidden="true">
+            <u />
+          </i>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function ImportedSectionFromNewTaxiPark() {
+  return (
+    <section className="mp sec bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n)">
+      <div className="in items-center gap-[clamp(20px,5vw,70px)] mx-auto max-w-[1320px]">
+        <div>
+          <h2>From New Taxi Park to your door</h2>
+          <p style={{ fontSize: "18px", maxWidth: "42ch" }}>UGX 5,000 delivery, and free once your bag reaches UGX 250,000. Checkout covers Uganda, Kenya, Tanzania, Rwanda and Burundi.</p>
+          <p style={{ maxWidth: "42ch" }}>Further away? Send your list and we will quote shipping before you pay.</p>
+          <a className="btn w" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20quote%20shipping%20to%3A%20">Ask for a shipping quote</a>
+        </div>
+        <svg className="h-auto overflow-visible w-full" viewBox="0 0 660 480" role="img" aria-label="Routes from Kampala to Nairobi, Dar es Salaam, Kigali and Bujumbura">
+          <g>
+            <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q367.847619047619 43.7316402116402 448.02962962962965,166.24761904761905" />
+            <circle r="8" fill="#FFB8D2">
+              <animateMotion {...({ dur: "3.4s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q367.847619047619 43.7316402116402 448.02962962962965,166.24761904761905" } as any)} />
+            </circle>
+            <circle cx="448.02962962962965" cy="166.24761904761905" r="9" fill="#fff" />
+            <text className="fill-white" x="462.02962962962965" y="172.24761904761905">Nairobi</text>
+          </g>
+          <g>
+            <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q482.0603174603175 119.63703703703695 561.0074074074075,397.1428571428571" />
+            <circle r="8" fill="#FFB8D2">
+              <animateMotion {...({ dur: "4s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q482.0603174603175 119.63703703703695 561.0074074074075,397.1428571428571" } as any)} />
+            </circle>
+            <circle cx="561.0074074074075" cy="397.1428571428571" r="9" fill="#fff" />
+            <text className="fill-white" x="451.0074074074075" y="433.1428571428571">Dar es Salaam</text>
+          </g>
+          <g>
+            <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q219.5322751322751 85.20761904761906 137.5703703703703,193.90476190476193" />
+            <circle r="8" fill="#FFB8D2">
+              <animateMotion {...({ dur: "4.6s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q219.5322751322751 85.20761904761906 137.5703703703703,193.90476190476193" } as any)} />
+            </circle>
+            <circle cx="137.5703703703703" cy="193.90476190476193" r="9" fill="#fff" />
+            <text className="fill-white" x="61.57037037037031" y="199.90476190476193">Kigali</text>
+          </g>
+          <g>
+            <path className="rt fill-none" d="M253.30370370370363,97.52380952380953 Q218.4391534391534 103.917671957672 105.4222222222222,253.82857142857145" />
+            <circle r="8" fill="#FFB8D2">
+              <animateMotion {...({ dur: "5.199999999999999s", repeatCount: "indefinite", path: "M253.30370370370363,97.52380952380953 Q218.4391534391534 103.917671957672 105.4222222222222,253.82857142857145" } as any)} />
+            </circle>
+            <circle cx="105.4222222222222" cy="253.82857142857145" r="9" fill="#fff" />
+            <text className="fill-white" x="57.4222222222222" y="287.8285714285714">Bujumbura</text>
+          </g>
+          <circle cx="253.30370370370363" cy="97.52380952380953" r="17" fill="#E3173E" stroke="#fff" strokeWidth="5" />
+          <text className="fill-white" style={{ fontSize: "28px" }} x="209.30370370370363" y="67.52380952380953">Kampala</text>
+        </svg>
+      </div>
+    </section>
+  );
+}
+
+function ImportedFooterClosedForTheNight() {
+  return (
+    <footer className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n)">
+      <div className="sh2 bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) overflow-clip pt-[46px]" aria-hidden="true">
+        <div className="items-end gap-[5px] h-[150px] justify-center">
+          <i className="flex-none" style={{ "--w": "20px", "--h": "78px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "27px", "--h": "115px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "34px", "--h": "90px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "24px", "--h": "127px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "31px", "--h": "102px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "21px", "--h": "139px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "28px", "--h": "114px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "35px", "--h": "89px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "25px", "--h": "126px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "32px", "--h": "101px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "22px", "--h": "138px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "29px", "--h": "113px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "36px", "--h": "88px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "26px", "--h": "125px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "33px", "--h": "100px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "23px", "--h": "137px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "30px", "--h": "112px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "20px", "--h": "87px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "27px", "--h": "124px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "34px", "--h": "99px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "24px", "--h": "136px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "31px", "--h": "111px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "21px", "--h": "86px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "28px", "--h": "123px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "35px", "--h": "98px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "25px", "--h": "135px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "32px", "--h": "110px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "22px", "--h": "85px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "29px", "--h": "122px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "36px", "--h": "97px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "26px", "--h": "134px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "33px", "--h": "109px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "23px", "--h": "84px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "30px", "--h": "121px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "20px", "--h": "96px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "27px", "--h": "133px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "34px", "--h": "108px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "24px", "--h": "83px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "31px", "--h": "120px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "21px", "--h": "95px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "28px", "--h": "132px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "35px", "--h": "107px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "25px", "--h": "82px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "32px", "--h": "119px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "22px", "--h": "94px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "29px", "--h": "131px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "36px", "--h": "106px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "26px", "--h": "81px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "33px", "--h": "118px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "23px", "--h": "93px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "30px", "--h": "130px", "--c": "#E3173E" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "20px", "--h": "105px", "--c": "#fff" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "27px", "--h": "80px", "--c": "#087A5B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "34px", "--h": "117px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "24px", "--h": "92px", "--c": "#FFB8D2" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "31px", "--h": "129px", "--c": "#0B1F4B" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "21px", "--h": "104px", "--c": "#5148E0" } as CSSProperties} />
+          <i className="flex-none" style={{ "--w": "28px", "--h": "79px", "--c": "#E3173E" } as CSSProperties} />
+        </div>
+      </div>
+      <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
+      <div className="in ft gap-y-[36px] gap-x-[clamp(24px,4vw,64px)] mx-auto max-w-[1320px]">
+        <div>
+          <h2 id="now">Closed for the night</h2>
+          <p style={{ marginTop: "12px" }} id="nowp"><span className="dot bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--c) h-[14px] mr-[8px] w-[14px]" style={{ "--c": "#FFB8D2" } as CSSProperties} />Open again at 10 am tomorrow. Leave your list on WhatsApp.</p>
+          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="https://wa.me/256701575379">WhatsApp 0701 575 379</a>
+          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href="tel:+256772575379">Call 0772 575 379</a>
+        </div>
+        <div>
+          <h3 className="text-[18px]">Find the shop</h3>
+          <p>Shop 692, Ground Floor<br />Freeman Hyper Supermarket<br />New Taxi Park, Namirembe Road<br />Downtown Kampala, Uganda</p>
+          <a className="btn w mt-[4px] mr-[8px] mb-[8px] ml-0" href={"https://www.google.com/maps/search/?api=1&query=Winners+Bookshop+Freeman+Hyper+Supermarket+Kampala"}>Open the map</a>
+        </div>
+        <div>
+          <h3 className="text-[18px]">Opening hours</h3>
+          <div id="hrs">
+            <div className="hr gap-[10px] justify-between py-[7px] px-[12px]">
+              <span>Monday to Friday</span>
+              <span>9 am to 9 pm</span>
+            </div>
+            <div className="hr t bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) font-semibold gap-[10px] justify-between py-[7px] px-[12px]">
+              <span>Saturday</span>
+              <span>10 am to 8 pm</span>
+            </div>
+            <div className="hr gap-[10px] justify-between py-[7px] px-[12px]">
+              <span>Sunday</span>
+              <span>10 am to 6 pm</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 className="text-[18px]">Good to know</h3>
+          <ul className="list-none m-0 p-0">
+            <li>
+              <a href="/help">Help and delivery</a>
+            </li>
+            <li>
+              <a href="/shipping-returns">Shipping and returns</a>
+            </li>
+            <li>
+              <a href="/about">About the shop</a>
+            </li>
+            <li>
+              <a href="/blog">Blog</a>
+            </li>
+            <li>
+              <a href="/terms-conditions">Terms</a>
+            </li>
+            <li>
+              <a href="/privacy-policy">Privacy</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+    </footer>
   );
 }
