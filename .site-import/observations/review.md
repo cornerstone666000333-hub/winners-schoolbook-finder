@@ -19,3 +19,5 @@ Source and preview top views were inspected at 1280×1800 and 390×844. All five
 - Source/preview initial screenshots include transient source fade-in states; settled preview content stays visible. No pinned sections were converted into normal flow.
 
 This is a partial visual import, not a connected working store. Compilation passed after the final route edits and the existing routing test passed.
+
+Final preview control replay passed on all five routes at both viewport sizes for empty-bag opening, Close, Escape with focus return, and preserved department link destinations. Home jacket toggling passed. Final fresh top screenshots confirm the repaired currency and sorting layouts. Footer visibility was checked after wheel input with a direct landmark scroll; continuous wheel-to-bottom replay was not completed reliably for every page, so that check remains partial.

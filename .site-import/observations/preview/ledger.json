@@ -1,0 +1,276 @@
+[
+  {
+    "route": "/",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "WINNERSstart here.",
+      "Which class are you buying for?",
+      "Just in",
+      "One bag. The whole list.",
+      "Walk the shelves",
+      "From New Taxi Park to your door",
+      "Before you ask",
+      "Closed for the night"
+    ],
+    "artifacts": "1280-home",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Snap the school list. We tick it off.",
+      "Or type or paste it",
+      "Closed for the night"
+    ],
+    "artifacts": "1280-list",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Nursery",
+      "Closed for the night"
+    ],
+    "artifacts": "1280-shop-nursery",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Primary",
+      "Closed for the night"
+    ],
+    "artifacts": "1280-shop-primary",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      1280,
+      1800
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Secondary, O level",
+      "Closed for the night"
+    ],
+    "artifacts": "1280-shop-secondary",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "WINNERSstart here.",
+      "Which class are you buying for?",
+      "Just in",
+      "One bag. The whole list.",
+      "Walk the shelves",
+      "From New Taxi Park to your door",
+      "Before you ask",
+      "Closed for the night"
+    ],
+    "artifacts": "390-home",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/list",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Snap the school list. We tick it off.",
+      "Or type or paste it",
+      "Closed for the night"
+    ],
+    "artifacts": "390-list",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/nursery",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Nursery",
+      "Closed for the night"
+    ],
+    "artifacts": "390-shop-nursery",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/primary",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Primary",
+      "Closed for the night"
+    ],
+    "artifacts": "390-shop-primary",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  },
+  {
+    "route": "/shop/secondary",
+    "viewport": [
+      390,
+      844
+    ],
+    "preview": "pass",
+    "controls": [
+      "Bag open",
+      "Close",
+      "Escape and focus return",
+      "Department destinations",
+      "Horizontally scrolling phone navigation"
+    ],
+    "sections": [
+      "Secondary, O level",
+      "Closed for the night"
+    ],
+    "artifacts": "390-shop-secondary",
+    "limits": [
+      "Captured products only",
+      "Add/cart checkout not wired",
+      "Search, filters and sort not wired",
+      "School-list photo and matching not wired"
+    ]
+  }
+]
