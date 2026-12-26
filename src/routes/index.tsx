@@ -42,7 +42,7 @@ function Index() {
           <a className="min-h-[44px]" aria-label="Winners Bookshop, home" href="/">
             <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
-          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search">
+          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
             <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.5)_0px_24px_60px_-16px] max-h-[70vh] overflow-x-hidden overflow-y-auto z-5" id="sug" hidden />
           </form>

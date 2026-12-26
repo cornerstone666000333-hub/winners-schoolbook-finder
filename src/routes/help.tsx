@@ -6,7 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/pages/help.css?raw";
 
 export const Route = createFileRoute("/help")({
-  head: () => ({ meta: [{ title: "Help and delivery | Winners Bookshop, Kampala" }] }),
+  head: () => ({ meta: [{ title: "Help and delivery | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Help and delivery | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -17,10 +17,11 @@ function Index() {
   const menuRoot1 = useRef<Element | null>(null);
   useEffect(() => {
     if (!openMenu0) return;
+    (menuRoot1.current?.querySelector("#bx") as HTMLButtonElement | null)?.focus();
     const closeOutside = (event: MouseEvent) => {
       if (event.target instanceof Node && ![menuRoot0.current, menuRoot1.current].some(root => root?.contains(event.target as Node))) setOpenMenu0(null);
     };
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpenMenu0(null); };
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") { setOpenMenu0(null); (menuRoot0.current?.querySelector("#bagb") as HTMLButtonElement | null)?.focus(); } };
     document.addEventListener("click", closeOutside);
     document.addEventListener("keydown", closeOnEscape);
     return () => { document.removeEventListener("click", closeOutside); document.removeEventListener("keydown", closeOnEscape); };
@@ -33,7 +34,7 @@ function Index() {
       <div className="bar bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n) text-[14px]">
         <div className="in items-center gap-[16px] justify-between mx-auto max-w-[1320px] min-h-[38px]">
           <span className="dl overflow-hidden text-ellipsis whitespace-nowrap">Free delivery from UGX 250,000</span>
-          <span style={{ flex: "0 0 auto" }}><a className="hd" href="#">Help and delivery</a>{" "}<label className="h-px overflow-hidden absolute w-px [clip-path:inset(50%)]" htmlFor="cur" id="bb-customSelect-ALegZ-label">Show prices in</label><div><span role="combobox" aria-autocomplete="list" aria-expanded="false" aria-owns="bb-customSelect-ALegZ-panel" aria-activedescendant="bb-customSelect-ALegZ-selectedOption" aria-labelledby="bb-customSelect-ALegZ-label" tabIndex={0}><span>UGX</span></span><select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n) min-h-[44px]" id="cur" tabIndex={-1} defaultValue="UGX"><option value="UGX">UGX</option><option>USD</option><option>GBP</option><option>EUR</option><option>KES</option><option>TZS</option><option>RWF</option><option>AED</option><option>CAD</option></select><div id="bb-customSelect-ALegZ-panel" role="listbox"><div role="option" id="bb-customSelect-ALegZ-selectedOption">UGX</div><div role="option">USD</div><div role="option">GBP</div><div role="option">EUR</div><div role="option">KES</div><div role="option">TZS</div><div role="option">RWF</div><div role="option">AED</div><div role="option">CAD</div></div></div></span>
+          <span style={{ flex: "0 0 auto" }}><a className="hd" href="#">Help and delivery</a>{" "}<label className="h-px overflow-hidden absolute w-px [clip-path:inset(50%)]" htmlFor="cur" id="bb-customSelect-ALegZ-label">Show prices in</label><select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--n) min-h-[44px]" id="cur" defaultValue="UGX"><option value="UGX">UGX</option><option>USD</option><option>GBP</option><option>EUR</option><option>KES</option><option>TZS</option><option>RWF</option><option>AED</option><option>CAD</option></select></span>
         </div>
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
@@ -41,7 +42,7 @@ function Index() {
           <a aria-label="Winners Bookshop, home" href="/">
             <img className="w-auto" src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
-          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search">
+          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
             <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.5)_0px_24px_60px_-16px] max-h-[70vh] overflow-x-hidden overflow-y-auto z-5" id="sug" hidden />
           </form>
@@ -77,7 +78,7 @@ function Index() {
         <div className="dw">
           <div className="dh">
             <h2 id="bh">Your bag</h2>
-            <button className="btn w" onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(null); }} id="bx" type="button">Close</button>
+            <button className="btn w" onClick={event => { event.preventDefault(); event.stopPropagation(); setOpenMenu0(null); (menuRoot0.current?.querySelector("#bagb") as HTMLButtonElement | null)?.focus(); }} id="bx" type="button">Close</button>
           </div>
           <div id="bl">
             <p style={{ fontSize: "18px", margin: "26px 0px" }}>Nothing in here yet. Tap Add on anything and it flies in.</p>
