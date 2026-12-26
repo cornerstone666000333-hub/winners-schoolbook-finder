@@ -1,6 +1,7 @@
 # Current work
-- [x] Capture the home, school list, nursery, primary and secondary pages.
-- [x] Compare all five pages at desktop and phone sizes; record disconnected primary controls.
-- [x] Repair duplicated controls, book opening and bag dismissal; verify repaired controls on both layouts.
-- [ ] Connect full catalogue, search, school-list matching, cart and checkout; requires the original store data and service connections.
-- [ ] Import remaining departments, product and information pages; outside the initial five-page capture.
+- [ ] Restore original hero entrance and pointer movement; remove captured mobile overrides.
+- [ ] Connect all departments, search, filters, sorting and pagination to 9,458 imported products.
+- [ ] Provide every product page with original styling, options and quantity controls.
+- [ ] Connect currency display and a private persistent bag across imported pages.
+- [ ] Verify animations, browsing, prices and bag on desktop and phone.
+- [ ] Live payment checkout and school-list matching are outside this request and require separate integration.

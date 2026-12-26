@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798311424671,
+      "tag": "0000_import_catalogue_and_private_bags",
+      "breakpoints": true
+    }
+  ]
+}
