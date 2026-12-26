@@ -15,6 +15,52 @@ function Index() {
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
+  const coversRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    const band = coversRef.current;
+    const topRow = band?.querySelector<HTMLElement>("#d0");
+    const bottomRow = band?.querySelector<HTMLElement>("#d1");
+    if (!band || !topRow || !bottomRow) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (reducedMotion.matches) {
+        topRow.style.transform = "none";
+        bottomRow.style.transform = "none";
+        return;
+      }
+      const rect = band.getBoundingClientRect();
+      const distance = window.innerHeight - rect.top;
+      // Original site's opposing, scroll-linked cover movement.
+      if (distance > -200 && rect.bottom > -200) {
+        topRow.style.transform = `translateX(${-distance * 0.55}px)`;
+        bottomRow.style.transform = `translateX(${distance * 0.55}px)`;
+      }
+    };
+    const onScroll = () => {
+      if (!reducedMotion.matches && !frame) frame = window.requestAnimationFrame(update);
+    };
+    // Transformed rows can keep native lazy loading from seeing incoming covers.
+    // Load both rows as the band approaches, not on the initial page view.
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      band.querySelectorAll<HTMLImageElement>("img").forEach(image => { image.loading = "eager"; });
+      observer.disconnect();
+    }, { rootMargin: "600px" });
+    observer.observe(band);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    reducedMotion.addEventListener("change", update);
+    update();
+    return () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
+      reducedMotion.removeEventListener("change", update);
+    };
+  }, []);
   useEffect(() => {
     if (!openMenu0) return;
     (menuRoot1.current?.querySelector("#bx") as HTMLButtonElement | null)?.focus();
@@ -70,54 +116,54 @@ function Index() {
         <ImportedSectionJustIn />
         <ImportedSectionOneBagTheWhole />
         <ImportedSectionWalkTheShelves />
-        <div className="dr bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
-          <div className="gap-[18px] w-max will-change-transform" style={{ transform: "translateX(-533.045px)" }} id="d0" data-site-import-responsive="359">
-            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/7cfce2a3821779d2.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/d71e7445d91457b1.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/56c2da79add718a2.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/dc4750b06c0f89d6.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/8cf2337806c5f719.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/99dc444e77584f2a.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/0e25b0447d7ded25.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/40b67b3cb3cb5a6c.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/634a53f429c050fe.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/e1c1226882595175.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/de07a9aa3d14256f.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/d241cf2135d92833.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/daf2a03e9af51731.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/dc6b9430ef6312ff.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/941df58061c2e1ae.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/ecd495b43b9ba9e1.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/d081bde7b52ccc0d.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/e1e66160ab071838.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/561cd8d0f67128b3.avif" alt="" loading="lazy" height="190" />
+        <div ref={coversRef} data-testid="book-cover-band" className="dr bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
+          <div className="gap-[18px] w-max will-change-transform" id="d0">
+            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" width="170" height="213" />
+            <img src="/site-assets/7cfce2a3821779d2.avif" alt="" loading="lazy" width="170" height="209" />
+            <img src="/site-assets/d71e7445d91457b1.avif" alt="" loading="lazy" width="139" height="220" />
+            <img src="/site-assets/56c2da79add718a2.avif" alt="" loading="lazy" width="170" height="214" />
+            <img src="/site-assets/dc4750b06c0f89d6.avif" alt="" loading="lazy" width="149" height="220" />
+            <img src="/site-assets/8cf2337806c5f719.avif" alt="" loading="lazy" width="148" height="220" />
+            <img src="/site-assets/99dc444e77584f2a.avif" alt="" loading="lazy" width="170" height="127" />
+            <img src="/site-assets/0e25b0447d7ded25.avif" alt="" loading="lazy" width="170" height="214" />
+            <img src="/site-assets/40b67b3cb3cb5a6c.avif" alt="" loading="lazy" width="154" height="220" />
+            <img src="/site-assets/634a53f429c050fe.avif" alt="" loading="lazy" width="170" height="127" />
+            <img src="/site-assets/e1c1226882595175.avif" alt="" loading="lazy" width="153" height="220" />
+            <img src="/site-assets/de07a9aa3d14256f.avif" alt="" loading="lazy" width="170" height="127" />
+            <img src="/site-assets/d241cf2135d92833.avif" alt="" loading="lazy" width="169" height="220" />
+            <img src="/site-assets/daf2a03e9af51731.avif" alt="" loading="lazy" width="161" height="220" />
+            <img src="/site-assets/dc6b9430ef6312ff.avif" alt="" loading="lazy" width="170" height="209" />
+            <img src="/site-assets/941df58061c2e1ae.avif" alt="" loading="lazy" width="161" height="220" />
+            <img src="/site-assets/ecd495b43b9ba9e1.avif" alt="" loading="lazy" width="159" height="220" />
+            <img src="/site-assets/d081bde7b52ccc0d.avif" alt="" loading="lazy" width="147" height="220" />
+            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" width="155" height="219" />
+            <img src="/site-assets/72f6cceebcdadfa4.avif" alt="" loading="lazy" width="170" height="213" />
+            <img src="/site-assets/e1e66160ab071838.avif" alt="" loading="lazy" width="165" height="220" />
+            <img src="/site-assets/561cd8d0f67128b3.avif" alt="" loading="lazy" width="142" height="220" />
           </div>
-          <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" style={{ transform: "translateX(533.045px)" }} id="d1" data-site-import-responsive="382">
-            <img src="/site-assets/758d6553fd35045f.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/c57d6b6e0d52dcb5.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/16ccd587e7599d4a.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/183d1c75cd95cc75.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/3b05e8b0d2c7b0a6.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/c03c463e9f0efee6.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/0d77685ab554e534.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/fca01298263f40e7.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/1fd171fabf247c4b.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/73fc258e61ccfc9f.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/e26ac08790a999a2.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/8884ecb357257074.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/f79389c5204ff75a.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/1873af6995c811f3.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/2091646905d22500.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/49077757ffffd3cd.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/2c6c4fb4ddbec63d.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/22417b95dc7f0e0a.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/638d3e6fe5ef3c11.avif" alt="" loading="lazy" height="190" />
-            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" height="190" />
+          <div className="gap-[18px] ml-[-1000px] w-max will-change-transform" id="d1">
+            <img src="/site-assets/758d6553fd35045f.avif" alt="" loading="lazy" width="142" height="220" />
+            <img src="/site-assets/c57d6b6e0d52dcb5.avif" alt="" loading="lazy" width="170" height="127" />
+            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" width="138" height="220" />
+            <img src="/site-assets/16ccd587e7599d4a.avif" alt="" loading="lazy" width="142" height="220" />
+            <img src="/site-assets/183d1c75cd95cc75.avif" alt="" loading="lazy" width="154" height="220" />
+            <img src="/site-assets/3b05e8b0d2c7b0a6.avif" alt="" loading="lazy" width="132" height="220" />
+            <img src="/site-assets/c03c463e9f0efee6.avif" alt="" loading="lazy" width="161" height="220" />
+            <img src="/site-assets/0d77685ab554e534.avif" alt="" loading="lazy" width="148" height="220" />
+            <img src="/site-assets/fca01298263f40e7.avif" alt="" loading="lazy" width="157" height="220" />
+            <img src="/site-assets/1fd171fabf247c4b.avif" alt="" loading="lazy" width="141" height="220" />
+            <img src="/site-assets/73fc258e61ccfc9f.avif" alt="" loading="lazy" width="170" height="214" />
+            <img src="/site-assets/e26ac08790a999a2.avif" alt="" loading="lazy" width="170" height="214" />
+            <img src="/site-assets/8884ecb357257074.avif" alt="" loading="lazy" width="155" height="220" />
+            <img src="/site-assets/f79389c5204ff75a.avif" alt="" loading="lazy" width="141" height="220" />
+            <img src="/site-assets/1873af6995c811f3.avif" alt="" loading="lazy" width="170" height="213" />
+            <img src="/site-assets/2091646905d22500.avif" alt="" loading="lazy" width="149" height="220" />
+            <img src="/site-assets/49077757ffffd3cd.avif" alt="" loading="lazy" width="166" height="220" />
+            <img src="/site-assets/2c6c4fb4ddbec63d.avif" alt="" loading="lazy" width="170" height="170" />
+            <img src="/site-assets/22417b95dc7f0e0a.avif" alt="" loading="lazy" width="160" height="220" />
+            <img src="/site-assets/6593c6fa656e3993.avif" alt="" loading="lazy" width="138" height="220" />
+            <img src="/site-assets/638d3e6fe5ef3c11.avif" alt="" loading="lazy" width="170" height="127" />
+            <img src="/site-assets/b82759fed04fabbd.avif" alt="" loading="lazy" width="155" height="219" />
           </div>
         </div>
         <ImportedSectionFromNewTaxiPark />
