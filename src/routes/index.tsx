@@ -496,8 +496,48 @@ function ImportedSectionJustIn() {
 }
 
 function ImportedSectionOneBagTheWhole() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const books = [...section.querySelectorAll<HTMLImageElement>(".sack img")];
+    const items = [...section.querySelectorAll<HTMLElement>("ol li")];
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const clamp = (value: number) => Math.max(0, Math.min(1, value));
+    const offsets = [0.03, -0.01, 0, 0.02];
+    const angles = [-9, 6, 12, -5];
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = section.getBoundingClientRect();
+      const progress = clamp((64 - rect.top) / (rect.height - window.innerHeight + 64));
+      books.forEach((book, index) => {
+        const drop = reducedMotion.matches ? 1 : clamp((progress - 0.02 - index * 0.2) / 0.3);
+        const eased = drop * drop * (3 - 2 * drop);
+        const height = book.parentElement?.clientHeight ?? 0;
+        const y = (-(1 - eased) * 0.92 + eased * (offsets[index] ?? 0)) * height + (index % 2 ? 14 : 0);
+        const angle = (1 - eased) * (index % 2 ? 38 : -34) + (angles[index] ?? 0);
+        book.style.transform = `translate(-50%,${y}px) rotate(${angle}deg)`;
+        book.style.opacity = drop > 0 ? "1" : "0";
+        items[index]?.style.setProperty("--o", String(clamp((drop - 0.75) / 0.25)));
+      });
+    };
+    const onScroll = () => {
+      if (!reducedMotion.matches && !frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    reducedMotion.addEventListener("change", update);
+    update();
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
+      reducedMotion.removeEventListener("change", update);
+    };
+  }, []);
   return (
-    <section className="pk bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--p) relative" id="pk">
+    <section ref={sectionRef} className="pk bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--p) relative" id="pk">
       <div className="st items-center h-[calc(-64px_+_100vh)] min-h-[520px] overflow-clip">
         <div className="in items-center mx-auto max-w-[1320px] w-full">
           <div>

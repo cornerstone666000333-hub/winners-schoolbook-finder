@@ -457,18 +457,6 @@ details p { max-width: 68ch; margin: 0px 0px 20px; }
   [data-site-import-responsive="603"] {
     transform: none !important;
   }
-  [data-site-import-responsive="590"] {
-    transform: translate(-50%, -342.96px) rotate(33deg) !important;
-  }
-  [data-site-import-responsive="588"] {
-    transform: translate(-50%, -342.96px) rotate(44deg) !important;
-  }
-  [data-site-import-responsive="589"] {
-    transform: translate(-50%, -356.96px) rotate(-22deg) !important;
-  }
-  [data-site-import-responsive="587"] {
-    transform: translate(-50%, -356.96px) rotate(-43deg) !important;
-  }
   [data-site-import-responsive="359"] {
     transform: translateX(-506.541px) !important;
   }
