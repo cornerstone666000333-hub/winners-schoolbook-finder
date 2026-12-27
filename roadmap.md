@@ -3,7 +3,7 @@
 - [x] Restore and verify the original falling-book entrance and flying-book scroll scene, including low-data fallback.
 - [x] Connect all departments, search, filters, sorting and pagination to the merged 29,450-item catalog.
 - [ ] Provide every product page with original styling, options and quantity controls.
-- [ ] Connect currency display and a private persistent bag across imported pages.
+- Currency display and the header bag have been removed at the owner’s request.
 - [ ] Verify animations, browsing, prices and bag on desktop and phone.
 - [ ] Live payment checkout and school-list matching are outside this request and require separate integration.
 
@@ -37,3 +37,8 @@
 - [x] Rebrand page headings, headers, footers and browser titles while preserving layout and catalog.
 - [x] Check every department, all-books and school-list pages, homepage shelf navigation, and phone layout.
 - [ ] Replace imported contact details once the owner supplies Fresh Teacher’s number, email and location.
+
+## Header and School list cleanup
+- [x] Remove the delivery/currency bar and header bag with its empty panel from every imported page.
+- [x] Remove the School list monkey and imported status, phone-number buttons, address/map and opening hours.
+- [x] Verify all 31 page headers and the School list layout on desktop and phone; all 17 existing tests pass.
