@@ -25,3 +25,9 @@
 ## Direct browser catalog loading (current request)
 - [x] Replace catalog server calls with cached browser reads of existing JSON shards.
 - [x] Verify all departments, pagination, filters, search, details, missing books, and direct network requests on desktop and phone.
+
+## Catalog loading speed (current request)
+- [x] Keep the shop header, title, filters and sort control visible with static card placeholders while JSON loads.
+- [x] Remove the manifest request from ordinary and filtered browsing; load search indexes together only when needed.
+- [x] Keep department, class, search and homepage shelf navigation inside the app so Query can reuse cached shards.
+- [x] Verify loading states, 24-book pages, search, navigation and phone layout in Chromium; all 17 app tests pass.

@@ -117,16 +117,16 @@ function Index() {
         <nav className="dp" aria-label="Departments">
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto [scrollbar-width:none]">
             <a className="flex-none font-medium" href="/list">School list</a>
-            <a className="flex-none font-medium" href="/shop/nursery">Nursery</a>
-            <a className="flex-none font-medium" href="/shop/primary">Primary</a>
-            <a className="flex-none font-medium" href="/shop/secondary">Secondary, O level</a>
-            <a className="flex-none font-medium" href="/shop/alevel">A level</a>
-            <a className="flex-none font-medium" href="/shop/university">University and law</a>
-            <a className="flex-none font-medium" href="/shop/stories">Stories and novels</a>
-            <a className="flex-none font-medium" href="/shop/reference">Dictionaries and atlases</a>
-            <a className="flex-none font-medium" href="/shop/stationery">Stationery and more</a>
-            <a className="flex-none font-medium" href="/shop/faith">Bibles and faith</a>
-            <a className="flex-none font-medium" href="/shop/more">More finds</a>
+            <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
+            <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
+            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
+            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A level</Link>
+            <Link className="flex-none font-medium" to="/shop/university" search={{ page: 1 }}>University and law</Link>
+            <Link className="flex-none font-medium" to="/shop/stories" search={{ page: 1 }}>Stories and novels</Link>
+            <Link className="flex-none font-medium" to="/shop/reference" search={{ page: 1 }}>Dictionaries and atlases</Link>
+            <Link className="flex-none font-medium" to="/shop/stationery" search={{ page: 1 }}>Stationery and more</Link>
+            <Link className="flex-none font-medium" to="/shop/faith" search={{ page: 1 }}>Bibles and faith</Link>
+            <Link className="flex-none font-medium" to="/shop/more" search={{ page: 1 }}>More finds</Link>
           </div>
         </nav>
       </header>
@@ -424,30 +424,30 @@ function ImportedSectionWhichClassAreYou() {
     <section className="sec in mx-auto max-w-[1320px]" id="class">
       <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between">
         <h2>Which class are you buying for?</h2>
-        <a className="font-semibold min-h-[44px]" href="/shop">Browse everything</a>
+        <Link className="font-semibold min-h-[44px]" to="/shop" search={{ page: 1 }}>Browse everything</Link>
       </div>
       <div className="lad items-end [@media(max-width:760px)]:grid-cols-[repeat(5,1fr)]">
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "0", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Baby">Baby</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "1", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Middle">Middle</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "2", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery?class=Top">Top</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "3", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P1">P1</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "4", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P2">P2</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "5", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P3">P3</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "6", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P4">P4</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "7", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P5">P5</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "8", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P6">P6</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "9", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary?class=P7">P7</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "10", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S1">S1</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "11", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S2">S2</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "12", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S3">S3</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "13", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary?class=S4">S4</a>
-        <a className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "14", "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} href="/shop/alevel">S5–6</a>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "0", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} to="/shop/nursery" search={{ class: "Baby", page: 1 }}>Baby</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "1", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} to="/shop/nursery" search={{ class: "Middle", page: 1 }}>Middle</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "2", "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} to="/shop/nursery" search={{ class: "Top", page: 1 }}>Top</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "3", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P1", page: 1 }}>P1</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "4", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P2", page: 1 }}>P2</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "5", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P3", page: 1 }}>P3</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "6", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P4", page: 1 }}>P4</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "7", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P5", page: 1 }}>P5</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "8", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P6", page: 1 }}>P6</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "9", "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ class: "P7", page: 1 }}>P7</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "10", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ class: "S1", page: 1 }}>S1</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "11", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ class: "S2", page: 1 }}>S2</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "12", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ class: "S3", page: 1 }}>S3</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "13", "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ class: "S4", page: 1 }}>S4</Link>
+        <Link className="flex-1 flex-col font-extrabold tracking-[-0.03em]" style={{ "--k": "14", "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} to="/shop/alevel" search={{ page: 1 }}>S5–6</Link>
       </div>
       <div className="lk flex-wrap font-medium gap-y-[8px] gap-x-[24px] mt-[18px]">
-        <a href="/shop/nursery"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#FFC629" } as CSSProperties} />Nursery</a>
-        <a href="/shop/primary"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#5148E0" } as CSSProperties} />Primary</a>
-        <a href="/shop/secondary"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />Secondary, O level</a>
-        <a href="/shop/alevel"><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A level</a>
+        <Link to="/shop/nursery" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#FFC629" } as CSSProperties} />Nursery</Link>
+        <Link to="/shop/primary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#5148E0" } as CSSProperties} />Primary</Link>
+        <Link to="/shop/secondary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />Secondary, O level</Link>
+        <Link to="/shop/alevel" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A level</Link>
       </div>
     </section>
   );
@@ -458,7 +458,7 @@ function ImportedSectionJustIn() {
     <section className="in mx-auto max-w-[1320px]" style={{ paddingBottom: "clamp(40px, 6vw, 80px)", overflow: "clip" }}>
       <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between" style={{ marginBottom: "0px" }}>
         <h2>Just in</h2>
-        <a className="font-semibold min-h-[44px]" href="/shop/stationery">More stationery</a>
+        <Link className="font-semibold min-h-[44px]" to="/shop/stationery" search={{ page: 1 }}>More stationery</Link>
       </div>
       <div className="rail gap-[26px] grid-flow-col mx-[calc(var(--in)*-1)] overflow-x-auto pt-[18px] pr-(--in) pb-[24px] pl-(--in) [grid-auto-columns:minmax(168px,210px)] [scroll-snap-type:x_mandatory] [scrollbar-width:thin]" tabIndex={0} aria-label="New arrivals">
         <article className="card flex-col" data-s="arrow-register">
@@ -756,76 +756,76 @@ function ImportedSectionWalkTheShelves() {
         <h2>Walk the shelves</h2>
       </div>
       <div className="dg gap-[clamp(10px,1.3vw,18px)] grid-cols-12">
-        <a className="flex-col overflow-hidden" style={{ "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} href="/shop/nursery">
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#FFC629", "--t": "#0B1F4B" } as CSSProperties} to="/shop/nursery" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Nursery</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Baby, Middle and Top Class. {catalogueManifest.collections["department/nursery"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#5148E0", "--t": "#fff" } as CSSProperties} href="/shop/primary">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#5148E0", "--t": "#fff" } as CSSProperties} to="/shop/primary" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Primary</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">P1 to P7 and PLE revision. {catalogueManifest.collections["department/primary"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#E3173E", "--t": "#fff" } as CSSProperties} href="/shop/secondary">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#E3173E", "--t": "#fff" } as CSSProperties} to="/shop/secondary" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Secondary, O level</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S1 to S4 and UCE. {catalogueManifest.collections["department/secondary"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} href="/shop/alevel">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#0B1F4B", "--t": "#fff" } as CSSProperties} to="/shop/alevel" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">A level</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">S5, S6 and UACE. {catalogueManifest.collections["department/alevel"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#087A5B", "--t": "#fff" } as CSSProperties} href="/shop/university">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#087A5B", "--t": "#fff" } as CSSProperties} to="/shop/university" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">University and law</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Medicine, nursing, law and more. {catalogueManifest.collections["department/university"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#FFB8D2", "--t": "#0B1F4B" } as CSSProperties} href="/shop/stories">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#FFB8D2", "--t": "#0B1F4B" } as CSSProperties} to="/shop/stories" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Stories and novels</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Readers, novels and plays in many languages. {catalogueManifest.collections["department/stories"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#0E7FA8", "--t": "#fff" } as CSSProperties} href="/shop/reference">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#0E7FA8", "--t": "#fff" } as CSSProperties} to="/shop/reference" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Dictionaries and atlases</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Dictionaries, atlases, maps and globes. {catalogueManifest.collections["department/reference"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#FF7A3D", "--t": "#0B1F4B" } as CSSProperties} href="/shop/stationery">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#FF7A3D", "--t": "#0B1F4B" } as CSSProperties} to="/shop/stationery" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Stationery and more</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Pens, paper, art, games and office supplies. {catalogueManifest.collections["department/stationery"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#7A2E8E", "--t": "#fff" } as CSSProperties} href="/shop/faith">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#7A2E8E", "--t": "#fff" } as CSSProperties} to="/shop/faith" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">Bibles and faith</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Bibles, Quran and hymn books. {catalogueManifest.collections["department/faith"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
-        <a className="flex-col overflow-hidden" style={{ "--c": "#DCD8FF", "--t": "#0B1F4B" } as CSSProperties} href="/shop/more">
+        </Link>
+        <Link className="flex-col overflow-hidden" style={{ "--c": "#DCD8FF", "--t": "#0B1F4B" } as CSSProperties} to="/shop/more" search={{ page: 1 }}>
           <b className="font-extrabold tracking-[-0.02em] leading-[1.1] max-w-[12ch] relative z-1">More finds</b>
           <span className="mt-auto z-1 [@media(max-width:760px)]:pr-[20px]">Everything else on the shelves. {catalogueManifest.collections["department/more"].toLocaleString("en-UG")} items</span>
           <i className="items-end gap-[5px]" aria-hidden="true">
             <u />
           </i>
-        </a>
+        </Link>
       </div>
     </section>
   );

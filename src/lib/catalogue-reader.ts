@@ -23,25 +23,33 @@ export function createCatalogueReader(client: QueryClient) {
     gcTime: 5 * 60_000,
   });
   async function browseBooks(department: string, filter: BookFilter): Promise<BookPage> {
-    const manifest = await asset<{ collections: Record<string, number> }>("manifest");
-    if (!manifest) throw new Error("The catalog is not available yet. Please try again.");
     const key = department === "all" ? "all" : `department/${department}`;
-    const total = manifest.collections[key] ?? 0;
     const requested = Math.max(1, Math.floor(filter.page ?? 1));
     if (!filter.q?.trim() && !filter.class && !filter.subject && !filter.sort) {
-      const totalPages = Math.max(1, Math.ceil(total / 24));
-      const page = Math.min(requested, totalPages);
-      const result = await asset<BookPage>(`browse/${key}/${page}`);
+      // A page shard already contains its total and page count: no manifest request.
+      let page = requested;
+      let result = await asset<BookPage>(`browse/${key}/${page}`);
+      if (!result && requested > 1) {
+        // Only out-of-range URLs need an extra read to recover the last page.
+        const first = await asset<BookPage>(`browse/${key}/1`);
+        if (!first) throw new Error("The catalog page could not be loaded. Please try again.");
+        page = Math.min(requested, first.totalPages);
+        result = page === 1 ? first : await asset<BookPage>(`browse/${key}/${page}`);
+      }
       if (!result) throw new Error("The catalog page could not be loaded. Please try again.");
       return result;
     }
-    // Read compact indexes one at a time. Retain only the requested page's leading
-    // candidates, not complete details or the entire catalog, in phone memory.
-    const capacity = Math.min(requested, Math.ceil(total / 24) || 1) * 24;
-    let candidates: BookSummary[] = []; let count = 0;
-    for (const dept of department === "all" ? departments : [department]) {
+    // Search only when needed. Department indexes arrive together, while only
+    // the requested page's leading candidates are retained for the result.
+    const capacity = requested * 24;
+    const deptNames = department === "all" ? departments : [department];
+    const indexes = await Promise.all(deptNames.map(async dept => {
       const rows = await asset<BookSummary[]>(`search/${dept}`);
       if (!rows) throw new Error("The catalog index could not be loaded. Please try again.");
+      return { dept, rows };
+    }));
+    let candidates: BookSummary[] = []; let count = 0;
+    for (const { dept, rows } of indexes) {
       for (const row of rows) {
         if (department === "all" && row.departments[0] !== dept) continue;
         if (!matchesBook(row, filter)) continue;

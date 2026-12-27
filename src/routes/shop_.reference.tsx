@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { bookPageQuery, catalogueSearch, jacketStyle } from "../lib/imported-catalogue";
 import { bookPrice } from "../lib/catalogue-shards";
 import type { CSSProperties } from "react";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -12,10 +12,9 @@ import capturedCSS from "../styles/pages/shop.reference.css?raw";
 export const Route = createFileRoute("/shop_/reference")({
   // Public JSON shards are loaded directly by the browser, including first visits.
   ssr: false,
-  pendingComponent: () => <main aria-busy="true"><p role="status">Loading books…</p></main>,
   validateSearch: catalogueSearch,
   loaderDeps: ({ search }) => search,
-  loader: ({ context, deps }) => { return context.queryClient.ensureQueryData(bookPageQuery("reference", deps)); },
+  loader: ({ context, deps }) => { void context.queryClient.prefetchQuery(bookPageQuery("reference", deps)); },
   errorComponent: () => <main><h1>Unable to load the shop</h1><p>Please refresh to try again.</p></main>,
   notFoundComponent: () => <main><h1>Shop not found</h1><Link to="/shop">Browse all books</Link></main>,
   head: () => ({ meta: [{ title: "Dictionaries and atlases | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Dictionaries and atlases | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -26,7 +25,6 @@ export const Route = createFileRoute("/shop_/reference")({
 function Index() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { data: catalog } = useSuspenseQuery(bookPageQuery("reference", search));
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -69,7 +67,7 @@ function Index() {
           <a aria-label="Winners Bookshop, home" href="/">
             <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
-          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
+          <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" onSubmit={event => { event.preventDefault(); const data = new FormData(event.currentTarget); const q = String(data.get("q") ?? "").trim(); void navigate({ to: "/shop", search: { q: q || undefined, page: 1 } }); }}>
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue={search.q ?? ""} />
             <Link className="cam" to="/list" aria-label="Scan a school list with your camera"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M17 5h14l4 6h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3h8z" fill="currentColor"></path><circle cx="24" cy="23" r="8" fill="var(--y)"></circle></svg><span>Scan list</span></Link>
             <Link id="mk" className={monkeyPaused ? "paused" : ""} to="/list" aria-label="Snap your school list, no typing"><svg viewBox="0 0 104 168" aria-hidden="true"><g className="mky"><path d="M52 58C40 48 42 30 52 24s14-20 2-22-15 10-6 13" fill="none" stroke="#9A5A33" strokeWidth="5.500" strokeLinecap="round"></path><path d="M44 58q-13-6-14 6M60 58q13-6 14 6" fill="none" stroke="#9A5A33" strokeWidth="7" strokeLinecap="round"></path><circle cx="30" cy="66" r="4.500" fill="#FFD9B0"></circle><circle cx="74" cy="66" r="4.500" fill="#FFD9B0"></circle><rect x="38" y="52" width="28" height="33" rx="13" fill="#9A5A33"></rect><path d="M38 62h28v12a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#5148E0"></path><path d="M40 78Q20 92 24 122M64 78q20 14 16 44" fill="none" stroke="#9A5A33" strokeWidth="6.500" strokeLinecap="round"></path><g transform="translate(52 98) rotate(180)"><g className="hdm"><circle cx="-17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="-17" cy="0" r="3.6" fill="#FFD9B0"></circle><circle cx="17" cy="0" r="3.6" fill="#FFD9B0"></circle><path d="M0-18c11 0 18 8 18 18S11 18 0 18-18 10-18 0-11-18 0-18z" fill="#9A5A33"></path><path d="M0-7c3-5 13-4 13 4 0 3-1.500 5-2.500 6C12 12 6 16 0 16S-12 12-10.500 3C-11.500 2-13 0-13-3c0-8 10-9 13-4z" fill="#FFD9B0"></path><g className="ey" fill="#0B1F4B"><circle cx="-5.500" cy="-2" r="2.500"></circle><circle cx="5.500" cy="-2" r="2.500"></circle></g><path d="M-6.500 6.500q6.500 7.500 13 0z" fill="#E3173E" stroke="#0B1F4B" strokeWidth="1.300" strokeLinejoin="round"></path><path d="M-1.500 3h3" stroke="#6E3B1F" strokeWidth="1.800" strokeLinecap="round"></path><path d="M-3-17q1-7 5-6-2 2 0 6" fill="#9A5A33"></path></g></g></g><path className="str" d="M52 46v76" stroke="#0B1F4B" strokeWidth="2"></path><g><rect x="3" y="120" width="98" height="44" rx="9" fill="#FFC629" stroke="#0B1F4B" strokeWidth="2.500"></rect><text x="52" y="139" textAnchor="middle">Snap your list</text><text x="52" y="155" textAnchor="middle" className="t2">No typing</text></g><g className="mky" fill="#FFD9B0"><circle cx="24" cy="122" r="5"></circle><circle cx="80" cy="122" r="5"></circle></g></svg></Link>
@@ -80,17 +78,17 @@ function Index() {
         </div>
         <nav className="dp" aria-label="Departments">
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto px-(--in) [scrollbar-width:none]">
-            <a className="flex-none" href="/list">School list</a>
-            <a className="flex-none" href="/shop/nursery">Nursery</a>
-            <a className="flex-none" href="/shop/primary">Primary</a>
-            <a className="flex-none" href="/shop/secondary">Secondary, O level</a>
-            <a className="flex-none" href="/shop/alevel">A level</a>
-            <a className="flex-none" href="/shop/university">University and law</a>
-            <a className="flex-none" href="/shop/stories">Stories and novels</a>
-            <a className="flex-none" aria-current="page" href="#">Dictionaries and atlases</a>
-            <a className="flex-none" href="/shop/stationery">Stationery and more</a>
-            <a className="flex-none" href="/shop/faith">Bibles and faith</a>
-            <a className="flex-none" href="/shop/more">More finds</a>
+            <Link className="flex-none font-medium" to="/list">School list</Link>
+            <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
+            <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
+            <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
+            <Link className="flex-none font-medium" to="/shop/alevel" search={{ page: 1 }}>A level</Link>
+            <Link className="flex-none font-medium" to="/shop/university" search={{ page: 1 }}>University and law</Link>
+            <Link className="flex-none font-medium" to="/shop/stories" search={{ page: 1 }}>Stories and novels</Link>
+            <Link className="flex-none font-medium" to="/shop/reference" search={{ page: 1 }} aria-current="page">Dictionaries and atlases</Link>
+            <Link className="flex-none font-medium" to="/shop/stationery" search={{ page: 1 }}>Stationery and more</Link>
+            <Link className="flex-none font-medium" to="/shop/faith" search={{ page: 1 }}>Bibles and faith</Link>
+            <Link className="flex-none font-medium" to="/shop/more" search={{ page: 1 }}>More finds</Link>
           </div>
         </nav>
       </header>
@@ -105,32 +103,14 @@ function Index() {
             </div>
           </div>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
-            <span>{catalog.total.toLocaleString("en-US")} items</span>
+            <Suspense fallback={<span role="status">Loading books…</span>}>
+              <CatalogTotal />
+            </Suspense>
             <label>Sort by <select className="bg-white min-h-[46px] px-[16px]" value={search.sort ?? ""} onChange={event => void navigate({ to: ".", search: { ...search, sort: event.target.value || undefined, page: 1 } })}><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
           </div>
-          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-grid">
-            {catalog.items.map((book, index) => {
-              const jacket = jacketStyle(book.id);
-              return <article key={book.id} className="card flex-col">
-                <Link className="cl" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>
-                  <span className="cv ph flex items-center justify-center mx-auto overflow-hidden" style={{ aspectRatio: "3 / 4", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
-                    {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={240} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="max-h-full max-w-full object-contain" /> : <span className="p-[16px] text-[20px] font-extrabold text-center">{book.title}</span>}
-                  </span>
-                  <h3 className="line-clamp-3 text-[16px] font-medium">{book.title}</h3>
-                </Link>
-                <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                  <span className="pr text-[17px] font-extrabold">{bookPrice(book)}</span>
-                  <Link className="add min-h-[44px] inline-flex items-center" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>{book.price === null ? "Enquire" : "View"}</Link>
-                </div>
-              </article>;
-            })}
-          </div>
-          {catalog.items.length === 0 && <p>No books match these filters. <Link from="/shop/reference" to="." search={{ page: 1 }}>Clear filters</Link></p>}
-          <nav className="pn items-center flex-wrap font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
-            {catalog.page > 1 && <Link className="btn" from="/shop/reference" to="." search={{ ...search, page: catalog.page - 1 }}>Previous</Link>}
-            <span>Page {catalog.page} of {catalog.totalPages}</span>
-            {catalog.page < catalog.totalPages && <Link className="btn" from="/shop/reference" to="." search={{ ...search, page: catalog.page + 1 }}>Next</Link>}
-          </nav>
+          <Suspense fallback={<CatalogGridSkeleton />}>
+            <CatalogItems />
+          </Suspense>
           <div style={{ height: "clamp(48px, 7vw, 96px)" }} />
         </div>
       </main>
@@ -164,6 +144,53 @@ function Index() {
       <div className="h-px overflow-hidden absolute w-px [clip-path:inset(50%)]" id="say" role="status" aria-live="polite" />
     </>
   );
+}
+
+
+function CatalogTotal() {
+  const search = Route.useSearch();
+  const { data: catalog } = useSuspenseQuery(bookPageQuery("reference", search));
+  return <span>{catalog.total.toLocaleString("en-US")} items</span>;
+}
+
+function CatalogItems() {
+  const search = Route.useSearch();
+  const { data: catalog } = useSuspenseQuery(bookPageQuery("reference", search));
+  return <>
+    <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-grid">
+      {catalog.items.map((book, index) => {
+        const jacket = jacketStyle(book.id);
+        return <article key={book.id} className="card flex-col">
+          <Link className="cl" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>
+            <span className="cv ph flex items-center justify-center mx-auto overflow-hidden" style={{ aspectRatio: "3 / 4", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
+              {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={240} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="max-h-full max-w-full object-contain" /> : <span className="p-[16px] text-[20px] font-extrabold text-center">{book.title}</span>}
+            </span>
+            <h3 className="line-clamp-3 text-[16px] font-medium">{book.title}</h3>
+          </Link>
+          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+            <span className="pr text-[17px] font-extrabold">{bookPrice(book)}</span>
+            <Link className="add min-h-[44px] inline-flex items-center" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>{book.price === null ? "Enquire" : "View"}</Link>
+          </div>
+        </article>;
+      })}
+    </div>
+    {catalog.items.length === 0 && <p>No books match these filters. <Link from="/shop/reference" to="." search={{ page: 1 }}>Clear filters</Link></p>}
+    <nav className="pn items-center flex-wrap font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
+      {catalog.page > 1 && <Link className="btn" from="/shop/reference" to="." search={{ ...search, page: catalog.page - 1 }}>Previous</Link>}
+      <span>Page {catalog.page} of {catalog.totalPages}</span>
+      {catalog.page < catalog.totalPages && <Link className="btn" from="/shop/reference" to="." search={{ ...search, page: catalog.page + 1 }}>Next</Link>}
+    </nav>
+  </>;
+}
+
+function CatalogGridSkeleton() {
+  return <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-loading" aria-hidden="true">
+    {Array.from({ length: 8 }, (_, index) => <article key={index} className="card flex-col">
+      <span className="cv ph block mx-auto" style={{ aspectRatio: "3 / 4", background: "rgba(11, 31, 75, 0.08)" }} />
+      <span className="block h-[16px] w-full" style={{ background: "rgba(11, 31, 75, 0.10)" }} />
+      <span className="block h-[16px] w-[65%]" style={{ background: "rgba(11, 31, 75, 0.10)" }} />
+    </article>)}
+  </div>;
 }
 
 function ImportedSectionDictionariesAndAtlases() {
