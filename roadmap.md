@@ -12,3 +12,7 @@
 - [ ] Preserve existing products and conservatively deduplicate source records with provenance.
 - [ ] Generate 24-item browse, compact search and bounded detail JSON shards; retain missing prices.
 - [ ] Verify shard readers, mappings, data integrity and existing preview.
+
+## Shelf counts (current request)
+- [x] Replace imported homepage shelf numbers and introduction total with merged catalog totals without changing the original design.
+- [x] Verify all original records, partner records, department pages and shelf counts agree.
