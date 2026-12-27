@@ -7,7 +7,7 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/privacy-policy.css?raw";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => ({ meta: [{ title: "Privacy Policy | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Privacy Policy | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Privacy Policy | Fresh Teacher’s Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:title", content: "Privacy Policy | Fresh Teacher’s Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -52,8 +52,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
-          <a aria-label="Winners Bookshop, home" href="/">
-            <img className="w-auto" src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img className="w-auto" src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
@@ -84,7 +84,7 @@ function Index() {
         <ImportedSectionPrivacyPolicy />
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -106,7 +106,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -119,12 +119,12 @@ function ImportedSectionPrivacyPolicy() {
   return (
     <section className="in doc mx-auto max-w-[760px]" style={{ paddingBlock: "clamp(28px, 5vw, 64px) clamp(48px, 7vw, 96px)" } as CSSProperties}>
       <h1 className="text-[clamp(34px,5.4vw,60px)]">Privacy Policy</h1>
-      <p>Winners' Bookshop, located in Kampala, Uganda, is committed to protecting the privacy and security of your personal information. This Privacy Policy outlines how we collect, use, store, disclose, and protect your information when you use our website, make purchases, or interact with our services. By accessing our website or providing your personal information, you consent to the practices described in this policy. Winners' Bookshop reserves the right to update or modify this Privacy Policy at any time, with changes effective upon posting to our website. Your continued use of our services after such changes constitutes acceptance of the revised policy.</p>
+      <p>Fresh Teacher’s Bookshop, located in Kampala, Uganda, is committed to protecting the privacy and security of your personal information. This Privacy Policy outlines how we collect, use, store, disclose, and protect your information when you use our website, make purchases, or interact with our services. By accessing our website or providing your personal information, you consent to the practices described in this policy. Fresh Teacher’s Bookshop reserves the right to update or modify this Privacy Policy at any time, with changes effective upon posting to our website. Your continued use of our services after such changes constitutes acceptance of the revised policy.</p>
       <h2>Information We Collect</h2>
       <p>We collect information to provide and improve our services, process orders, and communicate with you. The types of information we may collect include:</p>
       <li className="my-[8px] mx-0">Contact Information: Name, email address, phone number, and shipping/billing address provided during account creation, order placement, or customer service interactions.</li>
       <li className="my-[8px] mx-0">Payment Information: Credit/debit card details, mobile money details, or other payment information processed through secure payment gateways. We do not store full payment details on our servers.</li>
-      <li className="my-[8px] mx-0">Account Information: Username, password, and order history associated with your Winners' Bookshop account.</li>
+      <li className="my-[8px] mx-0">Account Information: Username, password, and order history associated with your Fresh Teacher’s Bookshop account.</li>
       <li className="my-[8px] mx-0">Browsing Data: IP address, browser type, operating system, referring URLs, and pages visited on our website, collected through cookies, web beacons, or similar technologies.</li>
       <li className="my-[8px] mx-0">Usage Data: Information about how you interact with our website, such as search queries, time spent on pages, and items added to your cart.</li>
       <li className="my-[8px] mx-0">Aggregated Data: Statistical or anonymized data derived from user interactions, used for analytics and improving our services.</li>
@@ -134,7 +134,7 @@ function ImportedSectionPrivacyPolicy() {
       <li className="my-[8px] mx-0">Automatically: Through cookies, server logs, and other tracking technologies when you visit our website. You may manage cookie preferences through your browser settings.</li>
       <li className="my-[8px] mx-0">Third Parties: From payment processors, shipping partners, or analytics providers, subject to their respective privacy policies.</li>
       <h2>How We Use Your Information</h2>
-      <p>Winners' Bookshop uses your information for the following purposes:</p>
+      <p>Fresh Teacher’s Bookshop uses your information for the following purposes:</p>
       <li className="my-[8px] mx-0">Order Processing: To process and fulfill your orders, including payment processing, shipping, and order confirmation.</li>
       <li className="my-[8px] mx-0">Customer Service: To respond to inquiries, provide support, and resolve issues via email (winnersbookshop@gmail.com) or phone (+256772575379).</li>
       <li className="my-[8px] mx-0">Account Management: To manage your account, maintain order history, and provide personalized recommendations.</li>
@@ -142,16 +142,16 @@ function ImportedSectionPrivacyPolicy() {
       <li className="my-[8px] mx-0">Website Improvement: To analyze website usage, enhance functionality, and optimize user experience through aggregated and anonymized data.</li>
       <li className="my-[8px] mx-0">Legal Compliance: To comply with applicable laws, regulations, or legal processes, such as responding to court orders or tax requirements.</li>
       <h2>How We Share Your Information</h2>
-      <p>Winners' Bookshop does not sell, rent, or trade your personal information to third parties for marketing purposes. We may share your information in the following circumstances:</p>
+      <p>Fresh Teacher’s Bookshop does not sell, rent, or trade your personal information to third parties for marketing purposes. We may share your information in the following circumstances:</p>
       <li className="my-[8px] mx-0">Service Providers: With trusted third-party providers who assist with payment processing, shipping, website hosting, analytics, or customer service. These providers are contractually obligated to protect your information and use it only for the services they provide.</li>
-      <li className="my-[8px] mx-0">Legal Requirements: When required by law, such as to comply with a subpoena, court order, or other legal process, or to protect the rights, property, or safety of Winners' Bookshop, our customers, or the public.</li>
+      <li className="my-[8px] mx-0">Legal Requirements: When required by law, such as to comply with a subpoena, court order, or other legal process, or to protect the rights, property, or safety of Fresh Teacher’s Bookshop, our customers, or the public.</li>
       <li className="my-[8px] mx-0">Business Transfers: In the event of a merger, acquisition, or sale of all or part of our business, your information may be transferred as part of the transaction, subject to confidentiality agreements.</li>
       <h2>Data Security</h2>
       <p>We implement reasonable technical, administrative, and physical safeguards to protect your personal information from unauthorized access, loss, misuse, or alteration. These measures include:</p>
       <li className="my-[8px] mx-0">Secure Sockets Layer (SSL) encryption for data transmission.</li>
       <li className="my-[8px] mx-0">Secure storage of sensitive information in encrypted formats.</li>
       <li className="my-[8px] mx-0">Restricted access to personal information, limited to authorized personnel only.</li>
-      <p>Despite these measures, no online system is completely secure. Winners' Bookshop shall not be liable for any losses, damages, or costs arising from unauthorized access to or breaches of your information, except where such incidents result from our gross negligence or wilful misconduct.</p>
+      <p>Despite these measures, no online system is completely secure. Fresh Teacher’s Bookshop shall not be liable for any losses, damages, or costs arising from unauthorized access to or breaches of your information, except where such incidents result from our gross negligence or wilful misconduct.</p>
       <h2>Data Retention</h2>
       <p>We retain your personal information only for as long as necessary to fulfil the purposes outlined in this Privacy Policy, including:</p>
       <li className="my-[8px] mx-0">Order Data: Retained for a period of 7 years to comply with tax and accounting regulations in Uganda.</li>
@@ -175,7 +175,7 @@ function ImportedSectionPrivacyPolicy() {
       <li className="my-[8px] mx-0">Marketing Cookies: Used to deliver targeted advertisements, with your consent.</li>
       <p>You may disable cookies through your browser settings, but this may limit certain website functionalities. For more information, please review our Cookie Policy on our website.</p>
       <h2>Third-Party Links</h2>
-      <p>Our website may contain links to third-party websites, such as payment gateways or social media platforms. Winners' Bookshop is not responsible for the privacy practices or content of these websites. We encourage you to review the privacy policies of any third-party sites you visit.</p>
+      <p>Our website may contain links to third-party websites, such as payment gateways or social media platforms. Fresh Teacher’s Bookshop is not responsible for the privacy practices or content of these websites. We encourage you to review the privacy policies of any third-party sites you visit.</p>
       <h2>Governing Law</h2>
       <p>This Privacy Policy is governed by the laws of Uganda. Any disputes arising from this policy or our handling of your personal information shall be subject to the exclusive jurisdiction of the courts in Kampala, Uganda.</p>
       <h2>Contact Information</h2>
@@ -183,10 +183,10 @@ function ImportedSectionPrivacyPolicy() {
       <li className="my-[8px] mx-0">Email: winnersbookshop@gmail.com</li>
       <li className="my-[8px] mx-0">Phone: +256772575379</li>
       <li className="my-[8px] mx-0">Hours: Monday through Friday, 9:00 AM to 5:00 PM East Africa Time (EAT)</li>
-      <li className="my-[8px] mx-0">Address: Winners' Bookshop, Kampala, Uganda</li>
+      <li className="my-[8px] mx-0">Address: Fresh Teacher’s Bookshop, Kampala, Uganda</li>
       <h2>Entire Agreement</h2>
-      <p>This Privacy Policy, together with our Terms and Conditions, Shipping Policy, and Return and Exchange Policy, constitutes the entire agreement between you and Winners' Bookshop regarding the collection, use, and protection of your personal information. This policy supersedes any prior agreements or understandings, whether written or oral, relating to the subject matter herein.</p>
-      <p>Winners' Bookshop reserves the right to update or modify this Privacy Policy at any time. Changes will be effective upon posting to our website, and your continued use of our services constitutes acceptance of the updated policy.</p>
+      <p>This Privacy Policy, together with our Terms and Conditions, Shipping Policy, and Return and Exchange Policy, constitutes the entire agreement between you and Fresh Teacher’s Bookshop regarding the collection, use, and protection of your personal information. This policy supersedes any prior agreements or understandings, whether written or oral, relating to the subject matter herein.</p>
+      <p>Fresh Teacher’s Bookshop reserves the right to update or modify this Privacy Policy at any time. Changes will be effective upon posting to our website, and your continued use of our services constitutes acceptance of the updated policy.</p>
     </section>
   );
 }
@@ -310,7 +310,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

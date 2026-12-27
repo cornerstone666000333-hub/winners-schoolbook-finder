@@ -7,7 +7,7 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/post.winners-bookshop-is-now-online-and-here-to-stay.css?raw";
 
 export const Route = createFileRoute("/post_/winners-bookshop-is-now-online-and-here-to-stay")({
-  head: () => ({ meta: [{ title: "Winners Bookshop is now online and here to stay | Winners Bookshop" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Winners Bookshop is now online and here to stay | Winners Bookshop" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Fresh Teacher’s Bookshop is now online and here to stay | Fresh Teacher’s Bookshop" }, { name: "description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:title", content: "Fresh Teacher’s Bookshop is now online and here to stay | Fresh Teacher’s Bookshop" }, { property: "og:description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -52,8 +52,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
-          <a aria-label="Winners Bookshop, home" href="/">
-            <img className="w-auto" src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img className="w-auto" src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
@@ -84,7 +84,7 @@ function Index() {
         <ImportedArticleWinnersBookshopIsNow />
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -106,7 +106,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -121,14 +121,14 @@ function ImportedArticleWinnersBookshopIsNow() {
       <p>
         <a href="/blog">Blog</a>
       </p>
-      <h1 className="text-[clamp(34px,5.4vw,60px)]">Winners Bookshop is now online and here to stay</h1>
+      <h1 className="text-[clamp(34px,5.4vw,60px)]">Fresh Teacher’s Bookshop is now online and here to stay</h1>
       <p style={{ margin: "14px 0px 30px" }}>12 June 2026</p>
-      <p>Starting something new can be exciting and a bit challenging. Today, I want to share some great news that will make your academic life easier and more enjoyable. Winners Bookshop has officially entered the online space, and we are here to stay. Our main focus is on class books, but we are ready to explore much more. Whether you are a student, a parent, or a school, we have something special for you. Let me take you through what this means and how it can help you.</p>
+      <p>Starting something new can be exciting and a bit challenging. Today, I want to share some great news that will make your academic life easier and more enjoyable. Fresh Teacher’s Bookshop has officially entered the online space, and we are here to stay. Our main focus is on class books, but we are ready to explore much more. Whether you are a student, a parent, or a school, we have something special for you. Let me take you through what this means and how it can help you.</p>
       <p>
         <img className="h-auto max-w-full" src="/site-assets/d97322890922cdc7.jpg" alt="Eye-level view of a laptop screen showing an online bookshop homepage" loading="lazy" />
       </p>
       <h2>Why going online matters for academic success</h2>
-      <p>Books have always been the foundation of learning. But finding the right books at the right time can be a struggle. This is where Winners Bookshop’s online platform comes in. By moving online, we make it easier for you to access the books you need without leaving your home or school.</p>
+      <p>Books have always been the foundation of learning. But finding the right books at the right time can be a struggle. This is where Fresh Teacher’s Bookshop’s online platform comes in. By moving online, we make it easier for you to access the books you need without leaving your home or school.</p>
       <p>You can browse through a wide range of class books for all levels, from primary school to university. This means you can find textbooks, workbooks, and reference materials all in one place. No more running around town or waiting in long queues.</p>
       <p>Besides books, we also offer a variety of stationery items. These are essentials that every student and teacher needs. From pens and notebooks to art supplies and calculators, we have it all. Our goal is to be your one-stop shop for everything academic.</p>
       <p>This online presence also means faster delivery and better customer service. You can place your order anytime and get it delivered right to your doorstep. This saves time and effort, allowing you to focus more on your studies.</p>
@@ -152,7 +152,7 @@ function ImportedArticleWinnersBookshopIsNow() {
           <p>Gel Ink Pen Set</p>
         </li>
       </ul>
-      <h2>What makes Winners Bookshop different online</h2>
+      <h2>What makes Fresh Teacher’s Bookshop different online</h2>
       <p>You might wonder what sets us apart from other online bookshops. The answer is simple: we focus on academic needs with care and expertise.</p>
       <p>Our team knows the local curriculum well. We make sure that the books we offer match what schools in Kampala use. This means you get the right materials without confusion.</p>
       <p>We also pay attention to quality. All our books and stationery come from trusted suppliers. This ensures that you get durable and reliable products.</p>
@@ -174,7 +174,7 @@ function ImportedArticleWinnersBookshopIsNow() {
       <p>
         <img className="h-auto max-w-full" src="/site-assets/4f248b96233bc11a.jpg" alt="High angle view of a delivery box filled with books and stationery ready to be shipped" loading="lazy" />
       </p>
-      <p>Winners Bookshop is more than a store. It is a place where students, parents, and schools find the tools they need to succeed. Our online presence means convenience, quality, and support are just a click away. We are here to help you achieve your academic goals with ease and confidence. Visit us today and see how we can make a difference in your learning journey.</p>
+      <p>Fresh Teacher’s Bookshop is more than a store. It is a place where students, parents, and schools find the tools they need to succeed. Our online presence means convenience, quality, and support are just a click away. We are here to help you achieve your academic goals with ease and confidence. Visit us today and see how we can make a difference in your learning journey.</p>
     </article>
   );
 }
@@ -298,7 +298,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

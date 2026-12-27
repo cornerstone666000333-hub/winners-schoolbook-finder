@@ -22,10 +22,10 @@ export const Route = createFileRoute("/product-page/$bookId")({
   errorComponent: () => <main><h1>Unable to load this book</h1><p>Please refresh to try again.</p></main>,
   notFoundComponent: () => <main><h1>Book not found</h1><Link to="/shop">Browse all books</Link></main>,
   head: ({ loaderData }) => ({ meta: [
-    { title: `${loaderData?.title ?? "Book"} | Winners Bookshop, Kampala` },
-    { name: "description", content: loaderData?.description || "Browse books from Winners Bookshop, Kampala." },
-    { property: "og:title", content: loaderData?.title ?? "Winners Bookshop" },
-    { property: "og:description", content: loaderData?.description || "Browse books from Winners Bookshop, Kampala." },
+    { title: `${loaderData?.title ?? "Book"} | Fresh Teacher’s Bookshop, Kampala` },
+    { name: "description", content: loaderData?.description || "Browse books from Fresh Teacher’s Bookshop, Kampala." },
+    { property: "og:title", content: loaderData?.title ?? "Fresh Teacher’s Bookshop" },
+    { property: "og:description", content: loaderData?.description || "Browse books from Fresh Teacher’s Bookshop, Kampala." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     ...(loaderData?.thumbnail.startsWith("https://") ? [{ property: "og:image", content: loaderData.thumbnail }, { name: "twitter:image", content: loaderData.thumbnail }] : []),
   ] }),
@@ -78,8 +78,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px] px-(--in)">
-          <a className="min-h-[44px]" aria-label="Winners Bookshop, home" href="/">
-            <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a className="min-h-[44px]" aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
@@ -116,17 +116,17 @@ function Index() {
             <h1 className="text-[clamp(28px,4vw,48px)] my-[20px]">{book.title}</h1>
             {book.author && <p>{book.author}</p>}
             <p className="pr text-[28px] font-extrabold my-[20px]">{bookPrice(book)}</p>
-            {!book.legacy && <p>Price and availability are from the source catalog. Please confirm with Winners before ordering.</p>}
+            {!book.legacy && <p>Price and availability are from the source catalog. Please confirm with the bookshop before ordering.</p>}
             {book.description && <p className="whitespace-pre-line my-[20px]">{book.description}</p>}
             {book.classIds.length > 0 && <p>Classes: {book.classIds.join(", ").toUpperCase()}</p>}
             {book.options.map(option => <label key={option.name} className="block my-[16px]">{option.name}<select className="min-h-[44px] ml-[12px]">{option.choices.map(choice => <option key={choice}>{choice}</option>)}</select></label>)}
             <label className="block my-[16px]">Quantity <input type="number" min="1" max="99" value={quantity} onChange={event => setQuantity(Math.max(1, Math.min(99, Math.floor(Number(event.target.value)) || 1)))} className="min-h-[44px] w-[80px] ml-[12px]" /></label>
-            <a className="btn r inline-flex min-h-[48px]" href={`https://wa.me/256701575379?text=${encodeURIComponent(`Hello Winners Bookshop, ${book.price === null ? "please quote a price for" : "please confirm price and availability for"} ${quantity} copy/copies of ${book.title}.`)}`}>{book.price === null ? "Ask for price on WhatsApp" : "Enquire on WhatsApp"}</a>
+            <a className="btn r inline-flex min-h-[48px]" href={`https://wa.me/256701575379?text=${encodeURIComponent(`Hello Fresh Teacher’s Bookshop, ${book.price === null ? "please quote a price for" : "please confirm price and availability for"} ${quantity} copy/copies of ${book.title}.`)}`}>{book.price === null ? "Ask for price on WhatsApp" : "Enquire on WhatsApp"}</a>
           </div>
         </article>
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -148,7 +148,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -276,7 +276,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

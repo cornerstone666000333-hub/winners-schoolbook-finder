@@ -31,3 +31,9 @@
 - [x] Remove the manifest request from ordinary and filtered browsing; load search indexes together only when needed.
 - [x] Keep department, class, search and homepage shelf navigation inside the app so Query can reuse cached shards.
 - [x] Verify loading states, 24-book pages, search, navigation and phone layout in Chromium; all 17 app tests pass.
+
+## Fresh Teacher’s Bookshop (current request)
+- [x] Remove class and subject tag rows from all 11 shop pages.
+- [x] Rebrand page headings, headers, footers and browser titles while preserving layout and catalog.
+- [x] Check every department, all-books and school-list pages, homepage shelf navigation, and phone layout.
+- [ ] Replace imported contact details once the owner supplies Fresh Teacher’s number, email and location.

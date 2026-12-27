@@ -17,7 +17,7 @@ export const Route = createFileRoute("/shop_/primary")({
   loader: ({ context, deps }) => { void context.queryClient.prefetchQuery(bookPageQuery("primary", deps)); },
   errorComponent: () => <main><h1>Unable to load the shop</h1><p>Please refresh to try again.</p></main>,
   notFoundComponent: () => <main><h1>Shop not found</h1><Link to="/shop">Browse all books</Link></main>,
-  head: () => ({ meta: [{ title: "Primary | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Primary | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Primary | Fresh Teacher’s Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:title", content: "Primary | Fresh Teacher’s Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -64,8 +64,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px] px-(--in)">
-          <a aria-label="Winners Bookshop, home" href="/">
-            <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" onSubmit={event => { event.preventDefault(); const data = new FormData(event.currentTarget); const q = String(data.get("q") ?? "").trim(); void navigate({ to: "/shop", search: { q: q || undefined, page: 1 } }); }}>
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue={search.q ?? ""} />
@@ -94,14 +94,6 @@ function Index() {
       </header>
       <main id="main"><ImportedSectionPrimary />
         <div className="in mx-auto max-w-[1320px] px-(--in)">
-          <div className="fl gap-[14px] py-[24px]">
-            <div className="chips gap-[8px] flex-wrap" aria-label="Class">
-              {["", "Baby", "Middle", "Top", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "S1", "S2", "S3", "S4", "S5", "S6", "Tertiary"].map(value => <Link key={value} from="/shop/primary" to="." search={{ ...search, class: value || undefined, page: 1 }} aria-current={(search.class ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All classes"}</Link>)}
-            </div>
-            <div className="chips gap-[8px] flex-wrap" aria-label="Subject">
-              {["", "English", "Mathematics", "Science", "Social Studies", "Religious Education", "Languages", "Literature", "History", "Physics", "Biology", "Chemistry", "Geography"].map(value => <Link key={value} from="/shop/primary" to="." search={{ ...search, subject: value || undefined, page: 1 }} aria-current={(search.subject ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All subjects"}</Link>)}
-            </div>
-          </div>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
             <Suspense fallback={<span role="status">Loading books…</span>}>
               <CatalogTotal />
@@ -115,7 +107,7 @@ function Index() {
         </div>
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -137,7 +129,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -332,7 +324,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px] px-(--in) [padding-block:0px_104px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

@@ -7,7 +7,7 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/post.top-tips-for-school-stationery-purchasing-tips-in-uganda.css?raw";
 
 export const Route = createFileRoute("/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda")({
-  head: () => ({ meta: [{ title: "Top Tips for School Stationery Purchasing Tips in Uganda | Winners Bookshop" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Top Tips for School Stationery Purchasing Tips in Uganda | Winners Bookshop" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Top Tips for School Stationery Purchasing Tips in Uganda | Fresh Teacher’s Bookshop" }, { name: "description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:title", content: "Top Tips for School Stationery Purchasing Tips in Uganda | Fresh Teacher’s Bookshop" }, { property: "og:description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -52,8 +52,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
-          <a aria-label="Winners Bookshop, home" href="/">
-            <img className="w-auto" src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img className="w-auto" src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
@@ -84,7 +84,7 @@ function Index() {
         <ImportedArticleTopTipsForSchool />
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -106,7 +106,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -173,7 +173,7 @@ function ImportedArticleTopTipsForSchool() {
       </ul>
       <p>Taking a moment to check these details ensures your stationery will support your learning all year.</p>
       <h2>Where to Buy School Stationery in Uganda</h2>
-      <p>Finding the right place to shop is just as important as choosing the right items. Kampala has many options, from local markets to specialized shops. Winners Bookshop is a great example of a store that offers a wide range of academic materials. They focus on providing everything students need, from primary school through university.</p>
+      <p>Finding the right place to shop is just as important as choosing the right items. Kampala has many options, from local markets to specialized shops. Fresh Teacher’s Bookshop is a great example of a store that offers a wide range of academic materials. They focus on providing everything students need, from primary school through university.</p>
       <p>If you want to save time and avoid crowds, consider online shopping. Many stores now offer delivery services, making it easy to get your supplies right at your doorstep. Just remember to check reviews and confirm the quality before buying.</p>
       <p>For those who prefer in-person shopping, visiting a trusted shop allows you to see and feel the products before purchasing. This can be especially helpful when buying items like backpacks or art supplies.</p>
       <p>If you want to <a href="https://winnersbookshop.co.ug">buy school stationery in Uganda</a>, make sure to explore trusted retailers who understand the needs of students and educators.</p>
@@ -327,7 +327,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }

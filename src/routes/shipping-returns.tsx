@@ -7,7 +7,7 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/shipping-returns.css?raw";
 
 export const Route = createFileRoute("/shipping-returns")({
-  head: () => ({ meta: [{ title: "Shipping & Returns | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Shipping & Returns | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
+  head: () => ({ meta: [{ title: "Shipping & Returns | Fresh Teacher’s Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:title", content: "Shipping & Returns | Fresh Teacher’s Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Fresh Teacher’s Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
@@ -52,8 +52,8 @@ function Index() {
       </div>
       <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
-          <a aria-label="Winners Bookshop, home" href="/">
-            <img className="w-auto" src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
+          <a aria-label="Fresh Teacher’s Bookshop, home" href="/">
+            <img className="w-auto" src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
@@ -84,7 +84,7 @@ function Index() {
         <ImportedSectionShippingReturns />
       </main>
       <ImportedFooterClosedForTheNight />
-      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
+      <a className="btn wa bottom-[16px] [box-shadow:rgba(0,0,0,0.533)_0px_10px_24px_-8px] fixed right-[16px] z-25 [@media(width_<=_760px)]:h-[52px] [@media(width_<=_760px)]:w-[52px]" aria-label="Ask on WhatsApp" href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20please%20help%20me%20find%20a%20book." id="wa">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
           <path d="M4 20l1.4-4.2A8.4 8.4 0 1 1 8.6 19zM8.5 10.5h7M8.5 13.8h4.5" />
         </svg>
@@ -106,7 +106,7 @@ function Index() {
               <span id="tot" data-p="0">UGX 0</span>
             </div>
             <button className="btn r" id="pay" type="button" hidden>Checkout</button>
-            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Winners%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
+            <a className="btn wa" hidden href="https://wa.me/256701575379?text=Hello%20Fresh%20Teacher%E2%80%99s%20Bookshop%2C%20I%20would%20like%20to%20order%3A%0A" id="ord">Order on WhatsApp</a>
           </div>
         </div>
       </dialog>
@@ -134,7 +134,7 @@ function ImportedSectionShippingReturns() {
         <p>Nothing here takes away the rights the law gives you.</p>
       </div>
       <h2>Shipping Destinations</h2>
-      <p>Winners' Bookshop, located in Kampala, Uganda, ships to addresses within Uganda and select international destinations. Please verify that your shipping address is correct at checkout, as we are not responsible for delays or losses due to incorrect or incomplete address information.</p>
+      <p>Fresh Teacher’s Bookshop, located in Kampala, Uganda, ships to addresses within Uganda and select international destinations. Please verify that your shipping address is correct at checkout, as we are not responsible for delays or losses due to incorrect or incomplete address information.</p>
       <h2>Shipping Methods and Costs</h2>
       <li className="my-[8px] mx-0">Standard Shipping: Available for all orders within Uganda. Estimated delivery time is 1-2 business days from the date of shipment. Cost: 5,000 UGX to 20,000 UGX, depending on the delivery location within Uganda.</li>
       <li className="my-[8px] mx-0">Expedited Shipping: Available for orders within Uganda. Estimated delivery time is 1 business day from the date of shipment. Cost: 20,000 UGX flat rate.</li>
@@ -145,7 +145,7 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">Processing times may be extended during peak periods, such as holidays or promotional events. We will notify you via email if there are any delays.</li>
       <h2>Delivery Expectations</h2>
       <li className="my-[8px] mx-0">Delivery times are estimates and may vary due to factors such as weather, carrier delays, or customs processing for international orders.</li>
-      <li className="my-[8px] mx-0">Winners' Bookshop is not responsible for delays caused by third-party carriers or unforeseen circumstances beyond our control.</li>
+      <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop is not responsible for delays caused by third-party carriers or unforeseen circumstances beyond our control.</li>
       <li className="my-[8px] mx-0">If your order has not arrived within the estimated delivery window, please contact our customer service team at winnersbookshop@gmail.com.</li>
       <h2>Lost or Damaged Shipments</h2>
       <li className="my-[8px] mx-0">If your order is lost or arrives damaged, please notify us within 14 days of the expected delivery date.</li>
@@ -157,9 +157,9 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">Some regions may have additional shipping restrictions due to local regulations or carrier limitations. These will be indicated at checkout.</li>
       <h2>Contact Us</h2>
       <li className="my-[8px] mx-0">For any questions or concerns regarding our shipping policy or your order, please contact our customer service team at winnersbookshop@gmail.com or call us at +256772575379, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
-      <li className="my-[8px] mx-0">Winners' Bookshop reserves the right to update or modify this Shipping Policy at any time. Changes will be effective upon posting to our website.</li>
+      <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop reserves the right to update or modify this Shipping Policy at any time. Changes will be effective upon posting to our website.</li>
       <h2>Eligibility for Returns and Exchanges</h2>
-      <p>Winners' Bookshop, located in Kampala, Uganda, accepts returns and exchanges for items purchased through our online store, subject to the following conditions:</p>
+      <p>Fresh Teacher’s Bookshop, located in Kampala, Uganda, accepts returns and exchanges for items purchased through our online store, subject to the following conditions:</p>
       <li className="my-[8px] mx-0">Timeframe: Items must be returned or exchanged within 14 days of the delivery date.</li>
       <li className="my-[8px] mx-0">Condition: Items must be unused, in their original packaging, and in the same condition as received. Books must not have markings, creases, or other damage.</li>
       <li className="my-[8px] mx-0">Proof of Purchase: A valid order confirmation or receipt is required for all returns and exchanges.</li>
@@ -185,7 +185,7 @@ function ImportedSectionShippingReturns() {
       <li className="my-[8px] mx-0">Please allow additional time for international returns to be processed due to varying transit times.</li>
       <h2>Contact Us</h2>
       <li className="my-[8px] mx-0">For any questions or concerns regarding our Return and Exchange Policy or to initiate a return or exchange, please contact our customer service team at winnersbookshop@gmail.com or call +256772575379, Monday through Friday, 9:00 AM to 5:00 PM EAT.</li>
-      <li className="my-[8px] mx-0">Winners' Bookshop reserves the right to update or modify this Return and Exchange Policy at any time. Changes will be effective upon posting to our website.</li>
+      <li className="my-[8px] mx-0">Fresh Teacher’s Bookshop reserves the right to update or modify this Return and Exchange Policy at any time. Changes will be effective upon posting to our website.</li>
     </section>
   );
 }
@@ -309,7 +309,7 @@ function ImportedFooterClosedForTheNight() {
           </ul>
         </div>
       </div>
-      <div className="in end text-[14px] mx-auto max-w-[1320px]">Winners’ Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
+      <div className="in end text-[14px] mx-auto max-w-[1320px]">Fresh Teacher’s Bookshop, Kampala. You pay in Uganda shillings; other currencies are a guide. <a href="https://www.exchangerate-api.com">Rates by Exchange Rate API</a></div>
     </footer>
   );
 }
