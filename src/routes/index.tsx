@@ -5,6 +5,9 @@ import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
+import flightCSS from "../styles/imported-flight.css?raw";
+import atlas from "../assets/winners-book-cover-atlas.asset.json";
+import { canRunBookFlight } from "../lib/book-flight";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "Winners Bookshop, Kampala | School books, novels and stationery online" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Winners Bookshop, Kampala | School books, novels and stationery online" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -242,11 +245,8 @@ function Index() {
   );
 }
 
-function ImportedSectionWINNERSstartHere() {
-  const [openBook, setOpenBook] = useState<string | null>(null);
-  return (
-    <section className="hero bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) overflow-clip relative">
-      <div className="in mx-auto max-w-[1320px] text-center">
+function ImportedHeroHeading({ flying }: { flying: boolean }) {
+  return <>
         <h1 className="text-[clamp(34px,5.4vw,60px)]" aria-label="Winners start here.">
           <span className="wn items-end gap-[clamp(3px,0.5vw,8px)] h-[clamp(118px,min(19vw,22vh),250px)] justify-center max-w-full px-[clamp(4px,1.4vw,22px)] w-max" aria-hidden="true">
             <i className="[box-shadow:rgba(255,255,255,0.467)_8px_0px_10px_-8px_inset,rgba(0,0,0,0.467)_-10px_0px_12px_-9px_inset] not-italic place-items-center" style={{ "--i": "0", "--h": "100%", "--c": "var(--v)", "--t": "#fff" } as CSSProperties}>
@@ -279,8 +279,86 @@ function ImportedSectionWINNERSstartHere() {
           <a className="btn w [@media(max-width:680px)]:flex-auto [@media(max-width:680px)]:whitespace-nowrap" href="/list">Snap your school list</a>
         </div>
         <div className="tip mt-[14px] mr-0 mb-[-22px] ml-0 relative z-3">
-          <span className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) text-[18px] font-semibold py-[9px] px-[20px]">Tap a book to see its price</span>
+          <span className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) text-[18px] font-semibold py-[9px] px-[20px]">{flying ? "Scroll, and watch it open" : "Tap a book to see its price"}</span>
         </div>
+
+  </>;
+}
+
+function ImportedSectionWINNERSstartHere() {
+  const [openBook, setOpenBook] = useState<string | null>(null);
+  const [active, setActive] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const flightRef = useRef<HTMLElement | null>(null);
+  const controller = useRef<{ start(): void; setPaused(value: boolean): void; dispose(): void } | null>(null);
+  useEffect(() => {
+    const hero = heroRef.current;
+    const section = flightRef.current;
+    if (!hero || !section) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const device = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
+    const allowed = canRunBookFlight({ reducedMotion: motion.matches, saveData: device.connection?.saveData ?? false, effectiveType: device.connection?.effectiveType ?? "", deviceMemory: device.deviceMemory ?? null });
+    if (!allowed) return;
+    let cancelled = false;
+    let removeScroll = () => {};
+    const entrances = [...hero.querySelectorAll<HTMLElement>(".bk")].filter(book => book.offsetWidth > 0).map((book, index) => {
+      const tilt = (index % 2 ? 1 : -1) * (9 + index % 3 * 5);
+      const turn = "rotateY(24deg)";
+      return book.animate([
+        { transform: `translateY(-120vh) rotate(${tilt * 2}deg) ${turn}`, easing: "cubic-bezier(.5,0,.9,.6)" },
+        { transform: `translateY(0) rotate(${tilt * .35}deg) ${turn}`, offset: .5, easing: "ease-out" },
+        { transform: `translateY(-52px) rotate(${-tilt * .3}deg) ${turn}`, offset: .68, easing: "ease-in" },
+        { transform: `translateY(0) rotate(${tilt * .12}deg) ${turn}`, offset: .84, easing: "ease-out" },
+        { transform: `translateY(-9px) ${turn}`, offset: .92, easing: "ease-in" }, { transform: turn },
+      ], { duration: 1250, delay: 120 + index * 130, fill: "backwards" });
+    });
+    const move = (event: PointerEvent) => hero.querySelector<HTMLElement>("#shelf")?.style.setProperty("--mx", (event.clientX / window.innerWidth * 2 - 1).toFixed(2));
+    hero.addEventListener("pointermove", move);
+    const disable = () => {
+      cancelled = true;
+      entrances.forEach(animation => animation.cancel());
+      controller.current?.dispose(); controller.current = null;
+      setActive(false);
+    };
+    motion.addEventListener("change", disable);
+    const lost = () => { if (!cancelled) disable(); };
+    section.querySelector("canvas")?.addEventListener("webglcontextlost", lost);
+    void (async () => {
+      try {
+        const flightPath = "/animations/winners-flight.js";
+        const wallPath = "/animations/winners-wall.js";
+        const [renderer, wall] = await Promise.all([import(/* @vite-ignore */ flightPath), import(/* @vite-ignore */ wallPath)]);
+        if (cancelled) return;
+        const scene = await renderer.flight(section, wall.default, atlas.url);
+        if (cancelled) { scene.dispose(); return; }
+        controller.current = scene;
+        // Do not jump back to the top if someone starts browsing before loading finishes.
+        if (window.scrollY < 40) setActive(true);
+        else {
+          const backToTop = () => { if (!cancelled && window.scrollY < 40) { setActive(true); window.removeEventListener("scroll", backToTop); } };
+          window.addEventListener("scroll", backToTop, { passive: true });
+          removeScroll = () => window.removeEventListener("scroll", backToTop);
+        }
+      } catch { /* Texture or WebGL unavailable: keep the working shelf. */ }
+    })();
+    return () => {
+      cancelled = true; removeScroll();
+      entrances.forEach(animation => animation.cancel());
+      hero.removeEventListener("pointermove", move);
+      motion.removeEventListener("change", disable);
+      section.querySelector("canvas")?.removeEventListener("webglcontextlost", lost);
+      controller.current?.dispose(); controller.current = null;
+    };
+  }, []);
+  useEffect(() => { if (active) controller.current?.start(); }, [active]);
+  useEffect(() => { controller.current?.setPaused(paused); }, [paused]);
+  return (
+    <>
+    <style>{flightCSS}</style>
+    <section ref={heroRef} data-flight-active={active} className="hero bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--y) overflow-clip relative">
+      <div className="in mx-auto max-w-[1320px] text-center">
+        <ImportedHeroHeading flying={false} />
         <div className="items-end gap-[clamp(12px,1.9vw,26px)] justify-center [perspective:1500px]" id="shelf">
           <button className={"bk aspect-[0.74/1] flex-none relative" + (openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? " open" : "")} type="button" aria-expanded={openBook === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open'} onClick={() => setOpenBook(open => open === 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open' ? null : 'MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open')} aria-label="MK Junior Literacy Pupil’s Book 1 by Kakembo Lucy, UGX 18,500. Open">
             <span className="pg bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(0,0,0,0.333)_9px_0px_10px_-8px_inset] flex-col text-[13px] leading-tight pt-[12px] pr-[8px] pb-[10px] pl-[16px] text-left">MK Junior Literacy Pupil’s Book 1<b className="text-[15px] mt-auto">UGX 18,500</b><i className="not-italic font-semibold py-[8px] px-0 text-center">Add to bag</i></span>
@@ -326,6 +404,17 @@ function ImportedSectionWINNERSstartHere() {
       </div>
       <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--v) [box-shadow:rgb(122,114,240)_0px_-6px_inset] h-[26px] relative z-1" />
     </section>
+    <section ref={flightRef} id="fl3" className={active ? "fl3 go3" : "fl3"} aria-label="The shop in one book">
+      <div className="fp">
+        <div className="fc fc1" id="fc1"><div className="in mx-auto max-w-[1320px] text-center"><ImportedHeroHeading flying /></div></div>
+        <canvas aria-hidden="true" />
+        <div className="fc fc2"><h2>and the whole shop flies out</h2></div>
+        <div className="fc fc3"><div className="fcb"><h2>Tap any cover to buy it</h2><div><Link className="btn" to="/shop">See all books</Link><Link className="btn l" to="/list">Snap your school list</Link></div></div></div>
+        <span className="ft" hidden />
+        {active && <button className="flight-control" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Play animation" : "Pause animation"}</button>}
+      </div>
+    </section>
+    </>
   );
 }
 

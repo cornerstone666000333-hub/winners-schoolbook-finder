@@ -1,6 +1,6 @@
 # Current work
 - [x] Restore and verify the search-bar Scan list link and animated monkey across all 30 imported pages.
-- [ ] Restore original hero entrance and pointer movement; remove captured mobile overrides.
+- [x] Restore and verify the original falling-book entrance and flying-book scroll scene, including low-data fallback.
 - [ ] Connect all departments, search, filters, sorting and pagination to 9,458 imported products.
 - [ ] Provide every product page with original styling, options and quantity controls.
 - [ ] Connect currency display and a private persistent bag across imported pages.
