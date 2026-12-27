@@ -6,3 +6,9 @@
 - [ ] Connect currency display and a private persistent bag across imported pages.
 - [ ] Verify animations, browsing, prices and bag on desktop and phone.
 - [ ] Live payment checkout and school-list matching are outside this request and require separate integration.
+
+## Catalog enrichment (current request)
+- [ ] Extract and validate all public source book details.
+- [ ] Preserve existing products and conservatively deduplicate source records with provenance.
+- [ ] Generate 24-item browse, compact search and bounded detail JSON shards; retain missing prices.
+- [ ] Verify shard readers, mappings, data integrity and existing preview.
