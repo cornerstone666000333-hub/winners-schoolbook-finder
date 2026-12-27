@@ -1,3 +1,6 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { bookPageQuery, catalogueSearch, jacketStyle } from "../lib/imported-catalogue";
+import { bookPrice } from "../lib/catalogue-shards";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -7,12 +10,20 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/shop.stories.css?raw";
 
 export const Route = createFileRoute("/shop_/stories")({
+  validateSearch: catalogueSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => { return context.queryClient.ensureQueryData(bookPageQuery("stories", deps)); },
+  errorComponent: () => <main><h1>Unable to load the shop</h1><p>Please refresh to try again.</p></main>,
+  notFoundComponent: () => <main><h1>Shop not found</h1><Link to="/shop">Browse all books</Link></main>,
   head: () => ({ meta: [{ title: "Stories and novels | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Stories and novels | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
 function Index() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data: catalog } = useSuspenseQuery(bookPageQuery("stories", search));
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -56,7 +67,7 @@ function Index() {
             <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
-            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
+            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue={search.q ?? ""} />
             <Link className="cam" to="/list" aria-label="Scan a school list with your camera"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M17 5h14l4 6h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3h8z" fill="currentColor"></path><circle cx="24" cy="23" r="8" fill="var(--y)"></circle></svg><span>Scan list</span></Link>
             <Link id="mk" className={monkeyPaused ? "paused" : ""} to="/list" aria-label="Snap your school list, no typing"><svg viewBox="0 0 104 168" aria-hidden="true"><g className="mky"><path d="M52 58C40 48 42 30 52 24s14-20 2-22-15 10-6 13" fill="none" stroke="#9A5A33" strokeWidth="5.500" strokeLinecap="round"></path><path d="M44 58q-13-6-14 6M60 58q13-6 14 6" fill="none" stroke="#9A5A33" strokeWidth="7" strokeLinecap="round"></path><circle cx="30" cy="66" r="4.500" fill="#FFD9B0"></circle><circle cx="74" cy="66" r="4.500" fill="#FFD9B0"></circle><rect x="38" y="52" width="28" height="33" rx="13" fill="#9A5A33"></rect><path d="M38 62h28v12a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#5148E0"></path><path d="M40 78Q20 92 24 122M64 78q20 14 16 44" fill="none" stroke="#9A5A33" strokeWidth="6.500" strokeLinecap="round"></path><g transform="translate(52 98) rotate(180)"><g className="hdm"><circle cx="-17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="-17" cy="0" r="3.6" fill="#FFD9B0"></circle><circle cx="17" cy="0" r="3.6" fill="#FFD9B0"></circle><path d="M0-18c11 0 18 8 18 18S11 18 0 18-18 10-18 0-11-18 0-18z" fill="#9A5A33"></path><path d="M0-7c3-5 13-4 13 4 0 3-1.500 5-2.500 6C12 12 6 16 0 16S-12 12-10.500 3C-11.500 2-13 0-13-3c0-8 10-9 13-4z" fill="#FFD9B0"></path><g className="ey" fill="#0B1F4B"><circle cx="-5.500" cy="-2" r="2.500"></circle><circle cx="5.500" cy="-2" r="2.500"></circle></g><path d="M-6.500 6.500q6.500 7.500 13 0z" fill="#E3173E" stroke="#0B1F4B" strokeWidth="1.300" strokeLinejoin="round"></path><path d="M-1.500 3h3" stroke="#6E3B1F" strokeWidth="1.800" strokeLinecap="round"></path><path d="M-3-17q1-7 5-6-2 2 0 6" fill="#9A5A33"></path></g></g></g><path className="str" d="M52 46v76" stroke="#0B1F4B" strokeWidth="2"></path><g><rect x="3" y="120" width="98" height="44" rx="9" fill="#FFC629" stroke="#0B1F4B" strokeWidth="2.500"></rect><text x="52" y="139" textAnchor="middle">Snap your list</text><text x="52" y="155" textAnchor="middle" className="t2">No typing</text></g><g className="mky" fill="#FFD9B0"><circle cx="24" cy="122" r="5"></circle><circle cx="80" cy="122" r="5"></circle></g></svg></Link>
             <button id="mk-pause" type="button" onClick={() => setMonkeyPaused(paused => !paused)} aria-label={monkeyPaused ? "Play monkey animation" : "Pause monkey animation"}>{monkeyPaused ? "▶" : "Ⅱ"}</button>
@@ -80,452 +91,42 @@ function Index() {
           </div>
         </nav>
       </header>
-      <main id="main">
-        <ImportedSectionStoriesAndNovels />
+      <main id="main"><ImportedSectionStoriesAndNovels />
         <div className="in mx-auto max-w-[1320px] px-(--in)">
-          <div className="fl gap-[14px] [padding-block:24px_30px]" />
+          <div className="fl gap-[14px] py-[24px]">
+            <div className="chips gap-[8px] flex-wrap" aria-label="Class">
+              {["", "Baby", "Middle", "Top", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "S1", "S2", "S3", "S4", "S5", "S6", "Tertiary"].map(value => <Link key={value} from="/shop/stories" to="." search={{ ...search, class: value || undefined, page: 1 }} aria-current={(search.class ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All classes"}</Link>)}
+            </div>
+            <div className="chips gap-[8px] flex-wrap" aria-label="Subject">
+              {["", "English", "Mathematics", "Science", "Social Studies", "Religious Education", "Languages", "Literature", "History", "Physics", "Biology", "Chemistry", "Geography"].map(value => <Link key={value} from="/shop/stories" to="." search={{ ...search, subject: value || undefined, page: 1 }} aria-current={(search.subject ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All subjects"}</Link>)}
+            </div>
+          </div>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
-            <span>3,149 items</span>
-            <label id="bb-customSelect-Qjdbw-label">Sort by <select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white min-h-[46px] py-0 px-[16px]" id="so" defaultValue=""><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
+            <span>{catalog.total.toLocaleString("en-US")} items</span>
+            <label>Sort by <select className="bg-white min-h-[46px] px-[16px]" value={search.sort ?? ""} onChange={event => void navigate({ to: ".", search: { ...search, sort: event.target.value || undefined, page: 1 } })}><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
           </div>
-          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]">
-            <article className="card flex-col" data-s="supply-chain-and-liberalisation-of-the-milk-industry-in-uganda">
-              <a className="cl [perspective:900px]" href="/product-page/supply-chain-and-liberalisation-of-the-milk-industry-in-uganda">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/9e236b1db701439a.avif" srcSet="/site-assets/9e236b1db701439a.avif 1x, /site-assets/73eb8aa2fc78fe33.avif 2x" alt="Supply Chain and Liberalisation of the Milk Industry in Uganda" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Supply Chain and Liberalisation of the Milk Industry in Uganda</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Supply Chain and Liberalisation of the Milk Industry in Uganda to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="africas-inland-fisheries-the-management-challenge">
-              <a className="cl [perspective:900px]" href="/product-page/africas-inland-fisheries-the-management-challenge">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/86a96b3e4f50d645.avif" srcSet="/site-assets/86a96b3e4f50d645.avif 1x, /site-assets/67d2cb585f33f3bd.avif 2x" alt="Africas Inland Fisheries: The Management Challenge" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Africas Inland Fisheries: The Management Challenge</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Africas Inland Fisheries: The Management Challenge to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="apollo-milton-obote-what-others-say-1">
-              <a className="cl [perspective:900px]" href="/product-page/apollo-milton-obote-what-others-say-1">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/b7155b14e1c0babe.avif" srcSet="/site-assets/b7155b14e1c0babe.avif 1x, /site-assets/ab6f84166e702d3f.avif 2x" alt="Apollo Milton Obote: What Others Say" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Apollo Milton Obote: What Others Say</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Apollo Milton Obote: What Others Say to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="do-i-have-to-kneel">
-              <a className="cl [perspective:900px]" href="/product-page/do-i-have-to-kneel">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/d146a8efdde3e8a4.avif" srcSet="/site-assets/d146a8efdde3e8a4.avif 1x, /site-assets/7ccd7aeac118ed01.avif 2x" alt="Do I Have to Kneel?" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Do I Have to Kneel?</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Do I Have to Kneel? to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="womens-violent-crime-in-uganda-more-sinned-against-than-sinning">
-              <a className="cl [perspective:900px]" href="/product-page/womens-violent-crime-in-uganda-more-sinned-against-than-sinning">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/d64742e1e821a5da.avif" srcSet="/site-assets/d64742e1e821a5da.avif 1x, /site-assets/353d692ece24a5ca.avif 2x" alt="Womens Violent Crime in Uganda:More Sinned Against than Sinning" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Womens Violent Crime in Uganda:More Sinned Against than Sinning</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Womens Violent Crime in Uganda:More Sinned Against than Sinning to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="aboke-girls-children-abducted-in-northern-uganda">
-              <a className="cl [perspective:900px]" href="/product-page/aboke-girls-children-abducted-in-northern-uganda">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/585c8e62b017496c.avif" srcSet="/site-assets/585c8e62b017496c.avif 1x, /site-assets/51786f99c577d465.avif 2x" alt="Aboke Girls: Children Abducted In Northern Uganda" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Aboke Girls: Children Abducted In Northern Uganda</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Aboke Girls: Children Abducted In Northern Uganda to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="memoirs-of-a-mother-1998">
-              <a className="cl [perspective:900px]" href="/product-page/memoirs-of-a-mother-1998">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/f5349a3ab42714ec.avif" srcSet="/site-assets/f5349a3ab42714ec.avif 1x, /site-assets/03ef39830d15d583.avif 2x" alt="Memoirs of a Mother (1998)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Memoirs of a Mother (1998)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Memoirs of a Mother (1998) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="sour-honey">
-              <a className="cl [perspective:900px]" href="/product-page/sour-honey">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/d0f56704452a65fc.avif" srcSet="/site-assets/d0f56704452a65fc.avif 1x, /site-assets/37534d4954083608.avif 2x" alt="Sour Honey" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Sour Honey</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Sour Honey to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="no-time-to-mourn-2020">
-              <a className="cl [perspective:900px]" href="/product-page/no-time-to-mourn-2020">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/0da30f4d51bc0ee8.avif" srcSet="/site-assets/0da30f4d51bc0ee8.avif 1x, /site-assets/39c82bef72ea5ed7.avif 2x" alt="No Time to Mourn (2020)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">No Time to Mourn (2020)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add No Time to Mourn (2020) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="apollo-milton-obote-what-others-say">
-              <a className="cl [perspective:900px]" href="/product-page/apollo-milton-obote-what-others-say">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/b7155b14e1c0babe.avif" srcSet="/site-assets/b7155b14e1c0babe.avif 1x, /site-assets/ab6f84166e702d3f.avif 2x" alt="Apollo Milton Obote: What Others Say" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Apollo Milton Obote: What Others Say</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Apollo Milton Obote: What Others Say to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="of-saints-and-scarecrows">
-              <a className="cl [perspective:900px]" href="/product-page/of-saints-and-scarecrows">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/8f50824bce34d6d8.avif" srcSet="/site-assets/8f50824bce34d6d8.avif 1x, /site-assets/8f50824bce34d6d8.avif 2x" alt="Of Saints and Scarecrows" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Of Saints and Scarecrows</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="7500">UGX 7,500</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Of Saints and Scarecrows to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="east-african-doctors-a-history-of-the-modern-profession">
-              <a className="cl [perspective:900px]" href="/product-page/east-african-doctors-a-history-of-the-modern-profession">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/d9bb87f8923736c3.avif" srcSet="/site-assets/d9bb87f8923736c3.avif 1x, /site-assets/4315ce3c2f0e2687.avif 2x" alt="East African Doctors: A History of the Modern Profession" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">East African Doctors: A History of the Modern Profession</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add East African Doctors: A History of the Modern Profession to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="recipe-for-disaster">
-              <a className="cl [perspective:900px]" href="/product-page/recipe-for-disaster">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/fd91457c75a57fd3.avif" srcSet="/site-assets/fd91457c75a57fd3.avif 1x, /site-assets/f280f1661bc4422b.avif 2x" alt="Recipe For Disaster" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Recipe For Disaster</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Recipe For Disaster to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="tears-of-hope-2003">
-              <a className="cl [perspective:900px]" href="/product-page/tears-of-hope-2003">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/32cda388306eb8f9.avif" srcSet="/site-assets/32cda388306eb8f9.avif 1x, /site-assets/4a88f433d10791f1.avif 2x" alt="Tears Of Hope (2003)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Tears Of Hope (2003)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Tears Of Hope (2003) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="changing-uganda">
-              <a className="cl [perspective:900px]" href="/product-page/changing-uganda">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/455255877bb1f9d0.avif" srcSet="/site-assets/455255877bb1f9d0.avif 1x, /site-assets/be71ea5ed7212daf.avif 2x" alt="Changing Uganda" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Changing Uganda</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Changing Uganda to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="uganda-at-a-glance">
-              <a className="cl [perspective:900px]" href="/product-page/uganda-at-a-glance">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/f7dbd2e9de5f1bd3.avif" srcSet="/site-assets/f7dbd2e9de5f1bd3.avif 1x, /site-assets/5f8762c326f88647.avif 2x" alt="Uganda at a Glance" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Uganda at a Glance</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4500">UGX 4,500</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Uganda at a Glance to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="informal-and-formal-social-protection-systems-in-sub-saharan-africa">
-              <a className="cl [perspective:900px]" href="/product-page/informal-and-formal-social-protection-systems-in-sub-saharan-africa">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/f6e0e7629a7ff49d.avif" srcSet="/site-assets/f6e0e7629a7ff49d.avif 1x, /site-assets/d66242eff7372221.avif 2x" alt="Informal and Formal Social Protection Systems in Sub-Saharan Africa" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Informal and Formal Social Protection Systems in Sub-Saharan Africa</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Informal and Formal Social Protection Systems in Sub-Saharan Africa to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="conversations-for-a-dreamer-of-the-dawn">
-              <a className="cl [perspective:900px]" href="/product-page/conversations-for-a-dreamer-of-the-dawn">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/88e96b21a5ac451c.avif" srcSet="/site-assets/88e96b21a5ac451c.avif 1x, /site-assets/b93f7fd1bf3f89e3.avif 2x" alt="Conversations for a Dreamer of the Dawn" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Conversations for a Dreamer of the Dawn</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Conversations for a Dreamer of the Dawn to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="governing-uganda-british-colonial-rule-and-its-legacy">
-              <a className="cl [perspective:900px]" href="/product-page/governing-uganda-british-colonial-rule-and-its-legacy">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/1d0e4da9a77402ab.avif" srcSet="/site-assets/1d0e4da9a77402ab.avif 1x, /site-assets/2bd7a1e6cf15172d.avif 2x" alt="Governing Uganda: British Colonial Rule and its Legacy" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Governing Uganda: British Colonial Rule and its Legacy</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Governing Uganda: British Colonial Rule and its Legacy to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="slavery-in-the-great-lakes-region-of-east-africa">
-              <a className="cl [perspective:900px]" href="/product-page/slavery-in-the-great-lakes-region-of-east-africa">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/721eadf81ac04ea5.avif" srcSet="/site-assets/721eadf81ac04ea5.avif 1x, /site-assets/6b8e296a968e5040.avif 2x" alt="Slavery in the Great Lakes Region of East Africa" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Slavery in the Great Lakes Region of East Africa</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="70000">UGX 70,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Slavery in the Great Lakes Region of East Africa to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-kind-gang">
-              <a className="cl [perspective:900px]" href="/product-page/the-kind-gang">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/87011be66a889e8e.avif" srcSet="/site-assets/87011be66a889e8e.avif 1x, /site-assets/97d68d662d7b564d.avif 2x" alt="The Kind Gang" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Kind Gang</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="9000">UGX 9,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Kind Gang to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="peoples-and-cultures-of-uganda">
-              <a className="cl [perspective:900px]" href="/product-page/peoples-and-cultures-of-uganda">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/48792af4ef045fbe.avif" srcSet="/site-assets/48792af4ef045fbe.avif 1x, /site-assets/41f7815ae478c794.avif 2x" alt="Peoples and Cultures of Uganda" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Peoples and Cultures of Uganda</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Peoples and Cultures of Uganda to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-first-daughter">
-              <a className="cl [perspective:900px]" href="/product-page/the-first-daughter">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/85894e8f4a9b53c7.avif" srcSet="/site-assets/85894e8f4a9b53c7.avif 1x, /site-assets/a7a48ef3aaf59208.avif 2x" alt="The First Daughter" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The First Daughter</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The First Daughter to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-invisible-weevil-1998">
-              <a className="cl [perspective:900px]" href="/product-page/the-invisible-weevil-1998">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/02a567718571b234.avif" srcSet="/site-assets/02a567718571b234.avif 1x, /site-assets/828168f1a5b1746c.avif 2x" alt="The Invisible Weevil (1998)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Invisible Weevil (1998)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Invisible Weevil (1998) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-defence-of-lawino">
-              <a className="cl [perspective:900px]" href="/product-page/the-defence-of-lawino">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/ac9df529828cda98.avif" srcSet="/site-assets/ac9df529828cda98.avif 1x, /site-assets/7925b1ac5bff7420.avif 2x" alt="The Defence of Lawino" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Defence of Lawino</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Defence of Lawino to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-alien-woman">
-              <a className="cl [perspective:900px]" href="/product-page/the-alien-woman">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/d16b0b568ccf8d29.avif" srcSet="/site-assets/d16b0b568ccf8d29.avif 1x, /site-assets/c67d6e167575ceee.avif 2x" alt="The Alien Woman" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Alien Woman</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="15000">UGX 15,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Alien Woman to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="footprints-of-the-outsider">
-              <a className="cl [perspective:900px]" href="/product-page/footprints-of-the-outsider">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/737328020b65834b.avif" srcSet="/site-assets/737328020b65834b.avif 1x, /site-assets/fd1460a4c0574407.avif 2x" alt="Footprints of The Outsider" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Footprints of The Outsider</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Footprints of The Outsider to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="remembering-the-future">
-              <a className="cl [perspective:900px]" href="/product-page/remembering-the-future">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/1e0527685c213686.avif" srcSet="/site-assets/1e0527685c213686.avif 1x, /site-assets/e36c9f442cc790a8.avif 2x" alt="Remembering The Future" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Remembering The Future</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="15000">UGX 15,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Remembering The Future to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-official-wife">
-              <a className="cl [perspective:900px]" href="/product-page/the-official-wife">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/ee3f322be7ded9eb.avif" srcSet="/site-assets/ee3f322be7ded9eb.avif 1x, /site-assets/cdee522a91ab7d01.avif 2x" alt="The Official Wife" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Official Wife</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Official Wife to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="words-from-a-granary-2001">
-              <a className="cl [perspective:900px]" href="/product-page/words-from-a-granary-2001">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/04b8ed70425ca367.avif" srcSet="/site-assets/04b8ed70425ca367.avif 1x, /site-assets/16a3e4edcb406559.avif 2x" alt="Words From A Granary (2001)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Words From A Granary (2001)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Words From A Granary (2001) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-ankole-kingship-controversy">
-              <a className="cl [perspective:900px]" href="/product-page/the-ankole-kingship-controversy">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/4597d9ef7ef71e0e.avif" srcSet="/site-assets/4597d9ef7ef71e0e.avif 1x, /site-assets/0365d9a26c792814.avif 2x" alt="The Ankole Kingship Controversy" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Ankole Kingship Controversy</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Ankole Kingship Controversy to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-womens-movement-in-uganda-history-challenges-and-prospects">
-              <a className="cl [perspective:900px]" href="/product-page/the-womens-movement-in-uganda-history-challenges-and-prospects">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/33b10921376ba0d0.avif" srcSet="/site-assets/33b10921376ba0d0.avif 1x, /site-assets/0f5c86a57c03f9dd.avif 2x" alt="The Womens Movement in Uganda: History Challenges and Prospects" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Womens Movement in Uganda: History Challenges and Prospects</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="12000">UGX 12,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Womens Movement in Uganda: History Challenges and Prospects to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="psychiatry-for-primary-health-care-in-uganda">
-              <a className="cl [perspective:900px]" href="/product-page/psychiatry-for-primary-health-care-in-uganda">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/1f65cc72051f2b72.avif" srcSet="/site-assets/1f65cc72051f2b72.avif 1x, /site-assets/156e82f559cf0e96.avif 2x" alt="Psychiatry for Primary Health Care in Uganda" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Psychiatry for Primary Health Care in Uganda</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Psychiatry for Primary Health Care in Uganda to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="aida-hurray-for-somo-and-other-stories">
-              <a className="cl [perspective:900px]" href="/product-page/aida-hurray-for-somo-and-other-stories">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/0a2caf2e36562b1c.avif" srcSet="/site-assets/0a2caf2e36562b1c.avif 1x, /site-assets/9ffff720ef7ae245.avif 2x" alt="Aida, Hurray for Somo and other stories" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Aida, Hurray for Somo and other stories</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="12000">UGX 12,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Aida, Hurray for Somo and other stories to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="how-to-be-a-ugandan">
-              <a className="cl [perspective:900px]" href="/product-page/how-to-be-a-ugandan">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/b99c87f52e699a41.avif" srcSet="/site-assets/b99c87f52e699a41.avif 1x, /site-assets/1d7cdc8f54da6d1a.avif 2x" alt="How to be a Ugandan" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">How to be a Ugandan</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="12000">UGX 12,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add How to be a Ugandan to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="rs-common-english-similes-and-idioms-1">
-              <a className="cl [perspective:900px]" href="/product-page/rs-common-english-similes-and-idioms-1">
-                <span className="cv jk aspect-[3/4] [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="RS Common English Similes and Idioms, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">RS Common English Similes and Idioms</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">RS Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">RS Common English Similes and Idioms</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add RS Common English Similes and Idioms to bag">Add</button>
-              </div>
-            </article>
+          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-grid">
+            {catalog.items.map((book, index) => {
+              const jacket = jacketStyle(book.id);
+              return <article key={book.id} className="card flex-col">
+                <Link className="cl" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>
+                  <span className="cv ph flex items-center justify-center mx-auto overflow-hidden" style={{ aspectRatio: "3 / 4", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
+                    {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={240} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="max-h-full max-w-full object-contain" /> : <span className="p-[16px] text-[20px] font-extrabold text-center">{book.title}</span>}
+                  </span>
+                  <h3 className="line-clamp-3 text-[16px] font-medium">{book.title}</h3>
+                </Link>
+                <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+                  <span className="pr text-[17px] font-extrabold">{bookPrice(book)}</span>
+                  <Link className="add min-h-[44px] inline-flex items-center" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>{book.price === null ? "Enquire" : "View"}</Link>
+                </div>
+              </article>;
+            })}
           </div>
-          <nav className="pn items-center font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
-            <span>Page 1 of 88</span>
-            <a className="btn" href="?page=2" rel="next">Next</a>
+          {catalog.items.length === 0 && <p>No books match these filters. <Link from="/shop/stories" to="." search={{ page: 1 }}>Clear filters</Link></p>}
+          <nav className="pn items-center flex-wrap font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
+            {catalog.page > 1 && <Link className="btn" from="/shop/stories" to="." search={{ ...search, page: catalog.page - 1 }}>Previous</Link>}
+            <span>Page {catalog.page} of {catalog.totalPages}</span>
+            {catalog.page < catalog.totalPages && <Link className="btn" from="/shop/stories" to="." search={{ ...search, page: catalog.page + 1 }}>Next</Link>}
           </nav>
           <div style={{ height: "clamp(48px, 7vw, 96px)" }} />
         </div>

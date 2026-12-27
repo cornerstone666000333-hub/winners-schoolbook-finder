@@ -35,7 +35,7 @@ def main(source, output):
     for file in sorted(oldroot.glob('*.json')):
         p=json.loads(file.read_text());id='winners-'+p['slug']
         price=p.get('price');price=price if isinstance(price,(int,float)) and price>0 else None
-        item={'id':id,'slug':p['slug'],'title':p['name'],'author':p.get('brand',''),'price':price,'currency':'UGX','priceStatus':'priced' if price else 'ask','classIds':[p['class'].lower()] if p.get('class') else [],'departments':[p['department']],'subject':p.get('subject',''),'description':p.get('description',''),'images':p.get('images',[]),'thumbnail':next((i['url'] for i in p.get('images',[]) if i.get('url')),''),'options':p.get('options',[]),'stockStatus':'IN_STOCK' if p.get('inStock') else 'OUT_OF_STOCK','sources':[{'seller':'winners','sourceUrl':'https://www.winnersbookshop.com/product-page/'+p['slug']}],'legacy':True}
+        item={'id':id,'slug':p['slug'],'title':p['name'],'author':p.get('brand',''),'price':price,'currency':'UGX','priceStatus':'priced' if price else 'ask','classIds':[norm(p['class']).replace('.', '').replace(' ', '')] if p.get('class') else [],'departments':[p['department']],'subject':p.get('subject',''),'description':p.get('description',''),'images':p.get('images',[]),'thumbnail':next((i['url'] for i in p.get('images',[]) if i.get('url')),''),'options':p.get('options',[]),'stockStatus':'IN_STOCK' if p.get('inStock') else 'OUT_OF_STOCK','sources':[{'seller':'winners','sourceUrl':'https://www.winnersbookshop.com/product-page/'+p['slug']}],'legacy':True}
         products.append(item);existing[p['slug']]=item;by_identity.setdefault(identity(item),item)
     for seller,row in indexes:
         p=external[row[0]];title=p.get('title','').strip()
@@ -63,11 +63,11 @@ def main(source, output):
     groups=collections.defaultdict(list);details=collections.defaultdict(dict);lookup={};search=collections.defaultdict(list)
     for p in products:
         prefix=hashlib.sha256(p['id'].encode()).hexdigest()[:3];details[prefix][p['id']]=p;lookup[p['id']]=prefix
-        summary={k:p[k] for k in ['id','slug','title','thumbnail','price','priceStatus','currency','stockStatus','classIds','departments']}
+        summary={k:p[k] for k in ['id','slug','title','thumbnail','price','priceStatus','currency','stockStatus','classIds','departments','subject','legacy']}
         keys=['all']+['department/'+d for d in p['departments']]+['class/'+c for c in p['classIds']]
         if p.get('categoryId'):keys.append('category/'+p['categoryId'])
         for key in keys:groups[key].append(summary)
-        row=[p['id'],p['title'],p['author'],p['classIds'],p['departments'],p['price'],p['currency'],p['thumbnail']]
+        row={**summary,'author':p['author']}
         # One compact row per canonical item, split by department; fetched only for search.
         for d in p['departments']:search[d].append(row)
     for key,items in groups.items():
@@ -78,6 +78,8 @@ def main(source, output):
     # Two-level locator avoids downloading a huge global id/slug map on phones.
     locators=collections.defaultdict(dict)
     for id,prefix in lookup.items():locators[prefix][id]=[prefix,id]
+    for p in products:
+        if p['legacy']:locators[hashlib.sha256(p['slug'].encode()).hexdigest()[:3]][p['slug']]=[lookup[p['id']],p['id']]
     for alias,id in aliases.items():locators[hashlib.sha256(alias.encode()).hexdigest()[:3]][alias]=[lookup[id],id]
     for prefix,mapping in locators.items():write(output,'lookup/'+prefix+'.json',mapping)
     stats={'sourceRows':len(indexes),'sourceDetailRecords':len(external),'existingPreserved':len(existing),'mergedSourceRows':merges,'total':len(products),'added':len(products)-len(existing),'askForPrice':sum(p['price'] is None for p in products),'missingClass':sum(not p['classIds'] for p in products),'missingThumbnail':sum(not p['thumbnail'] for p in products),'pageSize':24,'collections':{k:len(v) for k,v in sorted(groups.items())},'detailShards':len(details),'deduplication':'Exact Winners source slug, or title + author + variant options. Title-only matches are not merged.','remoteImages':'URLs retained; no images fetched during catalog generation.','priceNote':'Third-party prices and stock are source observations, not verified Winners offers.'}

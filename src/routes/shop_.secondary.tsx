@@ -1,3 +1,6 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { bookPageQuery, catalogueSearch, jacketStyle } from "../lib/imported-catalogue";
+import { bookPrice } from "../lib/catalogue-shards";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -7,12 +10,20 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/shop.secondary.css?raw";
 
 export const Route = createFileRoute("/shop_/secondary")({
+  validateSearch: catalogueSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => { return context.queryClient.ensureQueryData(bookPageQuery("secondary", deps)); },
+  errorComponent: () => <main><h1>Unable to load the shop</h1><p>Please refresh to try again.</p></main>,
+  notFoundComponent: () => <main><h1>Shop not found</h1><Link to="/shop">Browse all books</Link></main>,
   head: () => ({ meta: [{ title: "Secondary, O level | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Secondary, O level | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
 function Index() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data: catalog } = useSuspenseQuery(bookPageQuery("secondary", search));
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -56,7 +67,7 @@ function Index() {
             <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
-            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
+            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue={search.q ?? ""} />
             <Link className="cam" to="/list" aria-label="Scan a school list with your camera"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M17 5h14l4 6h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3h8z" fill="currentColor"></path><circle cx="24" cy="23" r="8" fill="var(--y)"></circle></svg><span>Scan list</span></Link>
             <Link id="mk" className={monkeyPaused ? "paused" : ""} to="/list" aria-label="Snap your school list, no typing"><svg viewBox="0 0 104 168" aria-hidden="true"><g className="mky"><path d="M52 58C40 48 42 30 52 24s14-20 2-22-15 10-6 13" fill="none" stroke="#9A5A33" strokeWidth="5.500" strokeLinecap="round"></path><path d="M44 58q-13-6-14 6M60 58q13-6 14 6" fill="none" stroke="#9A5A33" strokeWidth="7" strokeLinecap="round"></path><circle cx="30" cy="66" r="4.500" fill="#FFD9B0"></circle><circle cx="74" cy="66" r="4.500" fill="#FFD9B0"></circle><rect x="38" y="52" width="28" height="33" rx="13" fill="#9A5A33"></rect><path d="M38 62h28v12a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#5148E0"></path><path d="M40 78Q20 92 24 122M64 78q20 14 16 44" fill="none" stroke="#9A5A33" strokeWidth="6.500" strokeLinecap="round"></path><g transform="translate(52 98) rotate(180)"><g className="hdm"><circle cx="-17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="-17" cy="0" r="3.6" fill="#FFD9B0"></circle><circle cx="17" cy="0" r="3.6" fill="#FFD9B0"></circle><path d="M0-18c11 0 18 8 18 18S11 18 0 18-18 10-18 0-11-18 0-18z" fill="#9A5A33"></path><path d="M0-7c3-5 13-4 13 4 0 3-1.500 5-2.500 6C12 12 6 16 0 16S-12 12-10.500 3C-11.500 2-13 0-13-3c0-8 10-9 13-4z" fill="#FFD9B0"></path><g className="ey" fill="#0B1F4B"><circle cx="-5.500" cy="-2" r="2.500"></circle><circle cx="5.500" cy="-2" r="2.500"></circle></g><path d="M-6.500 6.500q6.500 7.500 13 0z" fill="#E3173E" stroke="#0B1F4B" strokeWidth="1.300" strokeLinejoin="round"></path><path d="M-1.500 3h3" stroke="#6E3B1F" strokeWidth="1.800" strokeLinecap="round"></path><path d="M-3-17q1-7 5-6-2 2 0 6" fill="#9A5A33"></path></g></g></g><path className="str" d="M52 46v76" stroke="#0B1F4B" strokeWidth="2"></path><g><rect x="3" y="120" width="98" height="44" rx="9" fill="#FFC629" stroke="#0B1F4B" strokeWidth="2.500"></rect><text x="52" y="139" textAnchor="middle">Snap your list</text><text x="52" y="155" textAnchor="middle" className="t2">No typing</text></g><g className="mky" fill="#FFD9B0"><circle cx="24" cy="122" r="5"></circle><circle cx="80" cy="122" r="5"></circle></g></svg></Link>
             <button id="mk-pause" type="button" onClick={() => setMonkeyPaused(paused => !paused)} aria-label={monkeyPaused ? "Play monkey animation" : "Pause monkey animation"}>{monkeyPaused ? "▶" : "Ⅱ"}</button>
@@ -80,517 +91,42 @@ function Index() {
           </div>
         </nav>
       </header>
-      <main id="main">
-        <ImportedSectionSecondaryOLevel />
+      <main id="main"><ImportedSectionSecondaryOLevel />
         <div className="in mx-auto max-w-[1320px] px-(--in)">
-          <div className="fl gap-[14px] [padding-block:24px_30px]">
-            <div className="chips gap-[8px] [@media(max-width:620px)]:mx-[calc(var(--in)*-1)] [@media(max-width:620px)]:overflow-x-auto [@media(max-width:620px)]:py-[4px] [@media(max-width:620px)]:px-(--in) [@media(max-width:620px)]:[scrollbar-width:none]" aria-label="Class">
-              <a className="[@media(max-width:620px)]:flex-none" aria-current="true" href="#">All classes</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?class=S1">S1</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?class=S2">S2</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?class=S3">S3</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?class=S4">S4</a>
+          <div className="fl gap-[14px] py-[24px]">
+            <div className="chips gap-[8px] flex-wrap" aria-label="Class">
+              {["", "Baby", "Middle", "Top", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "S1", "S2", "S3", "S4", "S5", "S6", "Tertiary"].map(value => <Link key={value} from="/shop/secondary" to="." search={{ ...search, class: value || undefined, page: 1 }} aria-current={(search.class ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All classes"}</Link>)}
             </div>
-            <div className="chips s gap-[8px] [@media(max-width:620px)]:mx-[calc(var(--in)*-1)] [@media(max-width:620px)]:overflow-x-auto [@media(max-width:620px)]:py-[4px] [@media(max-width:620px)]:px-(--in) [@media(max-width:620px)]:[scrollbar-width:none]" aria-label="Subject">
-              <a className="[@media(max-width:620px)]:flex-none" aria-current="true" href="#">All subjects</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=English">English (226)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Languages">Languages (194)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Entrepreneurship">Entrepreneurship (94)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Physics">Physics (90)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Mathematics">Mathematics (90)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Biology">Biology (81)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=History">History (81)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Geography">Geography (73)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Chemistry">Chemistry (71)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Agriculture">Agriculture (63)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Religious+Education">Religious Education (57)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Art">Art (21)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Computer+Studies">Computer Studies (16)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Literature">Literature (15)</a>
-              <a className="[@media(max-width:620px)]:flex-none" href="?subject=Science">Science (6)</a>
+            <div className="chips gap-[8px] flex-wrap" aria-label="Subject">
+              {["", "English", "Mathematics", "Science", "Social Studies", "Religious Education", "Languages", "Literature", "History", "Physics", "Biology", "Chemistry", "Geography"].map(value => <Link key={value} from="/shop/secondary" to="." search={{ ...search, subject: value || undefined, page: 1 }} aria-current={(search.subject ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All subjects"}</Link>)}
             </div>
           </div>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
-            <span>1,336 items</span>
-            <label id="bb-customSelect-BGKg1-label">Sort by <select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white min-h-[46px] py-0 px-[16px]" id="so" defaultValue=""><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
+            <span>{catalog.total.toLocaleString("en-US")} items</span>
+            <label>Sort by <select className="bg-white min-h-[46px] px-[16px]" value={search.sort ?? ""} onChange={event => void navigate({ to: ".", search: { ...search, sort: event.target.value || undefined, page: 1 } })}><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
           </div>
-          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]">
-            <article className="card flex-col" data-s="all-about-food">
-              <a className="cl [perspective:900px]" href="/product-page/all-about-food">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/1fba910583729b47.avif" srcSet="/site-assets/1fba910583729b47.avif 1x, /site-assets/f6fc654bf362cd7e.avif 2x" alt="All About Food" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">All About Food</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35900">UGX 35,900</span>
-                <button className="add" type="button" aria-label="Add All About Food to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-english-student-s-book-2-second-edition">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-english-student-s-book-2-second-edition">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/c9685010c85608d1.avif" srcSet="/site-assets/c9685010c85608d1.avif 1x, /site-assets/c9685010c85608d1.avif 2x" alt="MK Secondary English Student’s Book 2 (Second Edition)" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary English Student’s Book 2 (Second Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary English Student’s Book 2 (Second Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-geography-student-s-book-2-north-america">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-geography-student-s-book-2-north-america">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/bb4966cd4eed4213.avif" srcSet="/site-assets/bb4966cd4eed4213.avif 1x, /site-assets/1245d84bfb5289ca.avif 2x" alt="MK Secondary Geography Student’s Book 2: North America" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Geography Student’s Book 2: North America</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Geography Student’s Book 2: North America to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-biology-student-s-book-2-second-edition">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-biology-student-s-book-2-second-edition">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/0d40c7243f238f7a.avif" srcSet="/site-assets/0d40c7243f238f7a.avif 1x, /site-assets/610a056c21b21243.avif 2x" alt="MK Secondary Biology Student’s Book 2 (Second Edition)" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Biology Student’s Book 2 (Second Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Biology Student’s Book 2 (Second Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-english-student-s-book-4-second-edition">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-english-student-s-book-4-second-edition">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/289c472392007f19.avif" srcSet="/site-assets/289c472392007f19.avif 1x, /site-assets/289c472392007f19.avif 2x" alt="MK Secondary English Student’s Book 4 (Second Edition)" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary English Student’s Book 4 (Second Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary English Student’s Book 4 (Second Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-english-student-s-book-1-first-edition">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-english-student-s-book-1-first-edition">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/4bcd9407219ae68d.avif" srcSet="/site-assets/4bcd9407219ae68d.avif 1x, /site-assets/4bcd9407219ae68d.avif 2x" alt="MK Secondary English Student’s Book 1 (First Edition)" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary English Student’s Book 1 (First Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary English Student’s Book 1 (First Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-english-student-s-book-3-second-edition">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-english-student-s-book-3-second-edition">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/4597115d7db5e869.avif" srcSet="/site-assets/4597115d7db5e869.avif 1x, /site-assets/6fb05f0fc71d0839.avif 2x" alt="MK Secondary English Student’s Book 3 (Second Edition)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary English Student’s Book 3 (Second Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary English Student’s Book 3 (Second Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="passing-o-level-geography">
-              <a className="cl [perspective:900px]" href="/product-page/passing-o-level-geography">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/9fd92ac971af603c.avif" srcSet="/site-assets/9fd92ac971af603c.avif 1x, /site-assets/0d1dead38fbbea16.avif 2x" alt="Passing O’ Level Geography" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Passing O’ Level Geography</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add" type="button" aria-label="Add Passing O’ Level Geography to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-chinese-learner-s-book-2-competence-based">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-chinese-learner-s-book-2-competence-based">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/95e2993e40c6f71f.avif" srcSet="/site-assets/95e2993e40c6f71f.avif 1x, /site-assets/382e0dacffd6acf8.avif 2x" alt="MK Secondary Chinese Learner’s Book 2 (Competence Based)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Chinese Learner’s Book 2 (Competence Based)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="24000">UGX 24,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Chinese Learner’s Book 2 (Competence Based) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-geograph-student-s-book-1">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-geograph-student-s-book-1">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/222c001ac4c1aa93.avif" srcSet="/site-assets/222c001ac4c1aa93.avif 1x, /site-assets/971dc6a1ce8990a7.avif 2x" alt="MK Secondary Geograph Student’s Book 1" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Geograph Student’s Book 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Geograph Student’s Book 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="flys-never-take-chances-by-nicodemus-oketcho">
-              <a className="cl [perspective:900px]" href="/product-page/flys-never-take-chances-by-nicodemus-oketcho">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="FLYS: Never Take Chances by Nicodemus Oketcho, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">FLYS: Never Take Chances by Nicodemus Oketcho</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">FLYS: Never Take Chances by Nicodemus Oketcho</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="7000">UGX 7,000</span>
-                <button className="add" type="button" aria-label="Add FLYS: Never Take Chances by Nicodemus Oketcho to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fundamentals-of-economics-by-mwesigwa">
-              <a className="cl [perspective:900px]" href="/product-page/fundamentals-of-economics-by-mwesigwa">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Fundamentals of Economics by Mwesigwa, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fundamentals of Economics by Mwesigwa</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fundamentals of Economics by Mwesigwa</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="28000">UGX 28,000</span>
-                <button className="add" type="button" aria-label="Add Fundamentals of Economics by Mwesigwa to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-kind-gang-by-bob-kisiki">
-              <a className="cl [perspective:900px]" href="/product-page/the-kind-gang-by-bob-kisiki">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="The Kind Gang by Bob Kisiki, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">The Kind Gang by Bob Kisiki</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Kind Gang by Bob Kisiki</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="10000">UGX 10,000</span>
-                <button className="add" type="button" aria-label="Add The Kind Gang by Bob Kisiki to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="longhorn-secondary-islamic-religious-education-teacher-s-guide-senior-1-1">
-              <a className="cl [perspective:900px]" href="/product-page/longhorn-secondary-islamic-religious-education-teacher-s-guide-senior-1-1">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1, drawn jacket">
-                  <span className="jt s font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Longhorn Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add" type="button" aria-label="Add Longhorn Secondary Islamic Religious Education Teacher’s Guide Senior 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-1-1">
-              <a className="cl [perspective:900px]" href="/product-page/fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-1-1">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="emma">
-              <a className="cl [perspective:900px]" href="/product-page/emma">
-                <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0B1F4B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Emma, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Emma</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Vast Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Emma</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="17000">UGX 17,000</span>
-                <button className="add" type="button" aria-label="Add Emma to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="ebitontome-ebisenekerevu">
-              <a className="cl [perspective:900px]" href="/product-page/ebitontome-ebisenekerevu">
-                <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Ebitontome ebisenekerevu, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Ebitontome ebisenekerevu</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Ebitontome ebisenekerevu</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="22000">UGX 22,000</span>
-                <button className="add" type="button" aria-label="Add Ebitontome ebisenekerevu to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-commerce-student-s-book-2-by-mukasa">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-commerce-student-s-book-2-by-mukasa">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="MK Secondary Commerce Student’s Book 2 by Mukasa, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">MK Secondary Commerce Student’s Book 2 by Mukasa</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">2</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">MK Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Commerce Student’s Book 2 by Mukasa</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Commerce Student’s Book 2 by Mukasa to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="active-physics-s-1-1">
-              <a className="cl [perspective:900px]" href="/product-page/active-physics-s-1-1">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Active Physics S.1, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Active Physics S.1</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Oxford University Press</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Active Physics S.1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add Active Physics S.1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="ordinary-level-chemistry-by-okwee-david">
-              <a className="cl [perspective:900px]" href="/product-page/ordinary-level-chemistry-by-okwee-david">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="Ordinary Level Chemistry by Okwee David, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Ordinary Level Chemistry by Okwee David</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Jescho Publishers Limited</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Ordinary Level Chemistry by Okwee David</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="28000">UGX 28,000</span>
-                <button className="add" type="button" aria-label="Add Ordinary Level Chemistry by Okwee David to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="longhorn-secondary-physics-book-3">
-              <a className="cl [perspective:900px]" href="/product-page/longhorn-secondary-physics-book-3">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Longhorn Secondary Physics Book 3, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Longhorn Secondary Physics Book 3</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">3</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Longhorn Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Longhorn Secondary Physics Book 3</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add Longhorn Secondary Physics Book 3 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="longhorn-secondary-history-and-political-education-tg-senior-4-by-ismail-ddumba">
-              <a className="cl [perspective:900px]" href="/product-page/longhorn-secondary-history-and-political-education-tg-senior-4-by-ismail-ddumba">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba, drawn jacket">
-                  <span className="jt s font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">4</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Longhorn Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add Longhorn Secondary History and Political Education TG Senior 4 by Ismail Ddumba to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mine-boy-2">
-              <a className="cl [perspective:900px]" href="/product-page/mine-boy-2">
-                <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Mine Boy, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Mine Boy</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Vast Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Mine Boy</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="15000">UGX 15,000</span>
-                <button className="add" type="button" aria-label="Add Mine Boy to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="st-bernard-history-learners-book-4">
-              <a className="cl [perspective:900px]" href="/product-page/st-bernard-history-learners-book-4">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="St Bernard History Learners book 4, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">St Bernard History Learners book 4</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">4</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">St. Bernard Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">St Bernard History Learners book 4</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add" type="button" aria-label="Add St Bernard History Learners book 4 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="madulo-co">
-              <a className="cl [perspective:900px]" href="/product-page/madulo-co">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label={"Madulo & Co, drawn jacket"}>
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Madulo &amp; Co</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Vast Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Madulo &amp; Co</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="14000">UGX 14,000</span>
-                <button className="add" type="button" aria-label={"Add Madulo & Co to bag"}>Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-physics-teacher-s-guide-book-2-second-edition-by-wabwire">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-physics-teacher-s-guide-book-2-second-edition-by-wabwire">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire, drawn jacket">
-                  <span className="jt s font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">2</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">MK Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary Physics Teacher’s Guide Book 2 (Second Edition) by Wabwire to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fountain-islamic-religious-education-for-uganda-sec-sch-learner-s-book-1-1">
-              <a className="cl [perspective:900px]" href="/product-page/fountain-islamic-religious-education-for-uganda-sec-sch-learner-s-book-1-1">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1, drawn jacket">
-                  <span className="jt s font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add" type="button" aria-label="Add Fountain Islamic Religious Education for Uganda Sec Sch Learner’s Book 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="kiu">
-              <a className="cl [perspective:900px]" href="/product-page/kiu">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Kiu, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Kiu</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Oxford University Press</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Kiu</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="12800">UGX 12,800</span>
-                <button className="add" type="button" aria-label="Add Kiu to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="robinson-crusoe-1">
-              <a className="cl [perspective:900px]" href="/product-page/robinson-crusoe-1">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Robinson Crusoe, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Robinson Crusoe</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Vast Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Robinson Crusoe</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="17000">UGX 17,000</span>
-                <button className="add" type="button" aria-label="Add Robinson Crusoe to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="nzembimazze">
-              <a className="cl [perspective:900px]" href="/product-page/nzembimazze">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Nzembimazze, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Nzembimazze</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Nzembimazze</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="22000">UGX 22,000</span>
-                <button className="add" type="button" aria-label="Add Nzembimazze to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-secondary-cre-learner-s-book-1-competence-based">
-              <a className="cl [perspective:900px]" href="/product-page/mk-secondary-cre-learner-s-book-1-competence-based">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="MK Secondary CRE Learner’s Book 1 (Competence Based), drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">MK Secondary CRE Learner’s Book 1 (Competence Based)</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK Secondary CRE Learner’s Book 1 (Competence Based)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="19000">UGX 19,000</span>
-                <button className="add" type="button" aria-label="Add MK Secondary CRE Learner’s Book 1 (Competence Based) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fountain-arabic-for-uganda-secondary-schools-learner-s-book-1-1">
-              <a className="cl [perspective:900px]" href="/product-page/fountain-arabic-for-uganda-secondary-schools-learner-s-book-1-1">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Fountain Arabic for Uganda Secondary Schools Learner’s Book 1, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fountain Arabic for Uganda Secondary Schools Learner’s Book 1</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fountain Arabic for Uganda Secondary Schools Learner’s Book 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add" type="button" aria-label="Add Fountain Arabic for Uganda Secondary Schools Learner’s Book 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="active-biology-s-3-1">
-              <a className="cl [perspective:900px]" href="/product-page/active-biology-s-3-1">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Active Biology S.3, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Active Biology S.3</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">3</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Oxford University Press</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Active Biology S.3</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="20000">UGX 20,000</span>
-                <button className="add" type="button" aria-label="Add Active Biology S.3 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="masomo-ya-msingi-wa-kiswahili-kitabu-cha-pili-by-m-rwabushaija">
-              <a className="cl [perspective:900px]" href="/product-page/masomo-ya-msingi-wa-kiswahili-kitabu-cha-pili-by-m-rwabushaija">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Brand</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="12300">UGX 12,300</span>
-                <button className="add" type="button" aria-label="Add Masomo ya Msingi wa Kiswahili Kitabu Cha Pili by M. Rwabushaija to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fountain-physics-for-uganda-secondary-schools-learner-s-book-4-by-richard-oriada">
-              <a className="cl [perspective:900px]" href="/product-page/fountain-physics-for-uganda-secondary-schools-learner-s-book-4-by-richard-oriada">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada, drawn jacket">
-                  <span className="jt s font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">4</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add" type="button" aria-label="Add Fountain Physics for Uganda Secondary Schools Learner’s Book 4 by Richard Oriada to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-4">
-              <a className="cl [perspective:900px]" href="/product-page/fountain-lugbarati-for-uganda-secondary-schools-learner-s-book-4">
-                <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4, drawn jacket">
-                  <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4</span>
-                  <span className="jn bottom-[13%] font-extrabold leading-[0.8] absolute right-[7%]">4</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Fountain Publishers Ltd</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add" type="button" aria-label="Add Fountain Lugbarati for Uganda Secondary Schools Learner’s Book 4 to bag">Add</button>
-              </div>
-            </article>
+          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-grid">
+            {catalog.items.map((book, index) => {
+              const jacket = jacketStyle(book.id);
+              return <article key={book.id} className="card flex-col">
+                <Link className="cl" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>
+                  <span className="cv ph flex items-center justify-center mx-auto overflow-hidden" style={{ aspectRatio: "3 / 4", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
+                    {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={240} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="max-h-full max-w-full object-contain" /> : <span className="p-[16px] text-[20px] font-extrabold text-center">{book.title}</span>}
+                  </span>
+                  <h3 className="line-clamp-3 text-[16px] font-medium">{book.title}</h3>
+                </Link>
+                <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+                  <span className="pr text-[17px] font-extrabold">{bookPrice(book)}</span>
+                  <Link className="add min-h-[44px] inline-flex items-center" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>{book.price === null ? "Enquire" : "View"}</Link>
+                </div>
+              </article>;
+            })}
           </div>
-          <nav className="pn items-center font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
-            <span>Page 1 of 38</span>
-            <a className="btn" href="?page=2" rel="next">Next</a>
+          {catalog.items.length === 0 && <p>No books match these filters. <Link from="/shop/secondary" to="." search={{ page: 1 }}>Clear filters</Link></p>}
+          <nav className="pn items-center flex-wrap font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
+            {catalog.page > 1 && <Link className="btn" from="/shop/secondary" to="." search={{ ...search, page: catalog.page - 1 }}>Previous</Link>}
+            <span>Page {catalog.page} of {catalog.totalPages}</span>
+            {catalog.page < catalog.totalPages && <Link className="btn" from="/shop/secondary" to="." search={{ ...search, page: catalog.page + 1 }}>Next</Link>}
           </nav>
           <div style={{ height: "clamp(48px, 7vw, 96px)" }} />
         </div>

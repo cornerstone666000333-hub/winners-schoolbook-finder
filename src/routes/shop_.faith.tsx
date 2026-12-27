@@ -1,3 +1,6 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { bookPageQuery, catalogueSearch, jacketStyle } from "../lib/imported-catalogue";
+import { bookPrice } from "../lib/catalogue-shards";
 import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useEffect } from "react";
@@ -7,12 +10,20 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/shop.faith.css?raw";
 
 export const Route = createFileRoute("/shop_/faith")({
+  validateSearch: catalogueSearch,
+  loaderDeps: ({ search }) => search,
+  loader: ({ context, deps }) => { return context.queryClient.ensureQueryData(bookPageQuery("faith", deps)); },
+  errorComponent: () => <main><h1>Unable to load the shop</h1><p>Please refresh to try again.</p></main>,
+  notFoundComponent: () => <main><h1>Shop not found</h1><Link to="/shop">Browse all books</Link></main>,
   head: () => ({ meta: [{ title: "Bibles and faith | Winners Bookshop, Kampala" }, { name: "description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:title", content: "Bibles and faith | Winners Bookshop, Kampala" }, { property: "og:description", content: "School books, novels and stationery from Winners Bookshop in Kampala." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   staticData: { importedDocument: { html: { "lang": "en" }, body: {  } } },
   component: Index,
 });
 
 function Index() {
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const { data: catalog } = useSuspenseQuery(bookPageQuery("faith", search));
   const [openMenu0, setOpenMenu0] = useState(null as string | null);
   const menuRoot0 = useRef<Element | null>(null);
   const menuRoot1 = useRef<Element | null>(null);
@@ -56,7 +67,7 @@ function Index() {
             <img src="/site-assets/77487c265a6a010d.png" alt="Winners Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
-            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
+            <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue={search.q ?? ""} />
             <Link className="cam" to="/list" aria-label="Scan a school list with your camera"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M17 5h14l4 6h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3h8z" fill="currentColor"></path><circle cx="24" cy="23" r="8" fill="var(--y)"></circle></svg><span>Scan list</span></Link>
             <Link id="mk" className={monkeyPaused ? "paused" : ""} to="/list" aria-label="Snap your school list, no typing"><svg viewBox="0 0 104 168" aria-hidden="true"><g className="mky"><path d="M52 58C40 48 42 30 52 24s14-20 2-22-15 10-6 13" fill="none" stroke="#9A5A33" strokeWidth="5.500" strokeLinecap="round"></path><path d="M44 58q-13-6-14 6M60 58q13-6 14 6" fill="none" stroke="#9A5A33" strokeWidth="7" strokeLinecap="round"></path><circle cx="30" cy="66" r="4.500" fill="#FFD9B0"></circle><circle cx="74" cy="66" r="4.500" fill="#FFD9B0"></circle><rect x="38" y="52" width="28" height="33" rx="13" fill="#9A5A33"></rect><path d="M38 62h28v12a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#5148E0"></path><path d="M40 78Q20 92 24 122M64 78q20 14 16 44" fill="none" stroke="#9A5A33" strokeWidth="6.500" strokeLinecap="round"></path><g transform="translate(52 98) rotate(180)"><g className="hdm"><circle cx="-17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="-17" cy="0" r="3.6" fill="#FFD9B0"></circle><circle cx="17" cy="0" r="3.6" fill="#FFD9B0"></circle><path d="M0-18c11 0 18 8 18 18S11 18 0 18-18 10-18 0-11-18 0-18z" fill="#9A5A33"></path><path d="M0-7c3-5 13-4 13 4 0 3-1.500 5-2.500 6C12 12 6 16 0 16S-12 12-10.500 3C-11.500 2-13 0-13-3c0-8 10-9 13-4z" fill="#FFD9B0"></path><g className="ey" fill="#0B1F4B"><circle cx="-5.500" cy="-2" r="2.500"></circle><circle cx="5.500" cy="-2" r="2.500"></circle></g><path d="M-6.500 6.500q6.500 7.500 13 0z" fill="#E3173E" stroke="#0B1F4B" strokeWidth="1.300" strokeLinejoin="round"></path><path d="M-1.500 3h3" stroke="#6E3B1F" strokeWidth="1.800" strokeLinecap="round"></path><path d="M-3-17q1-7 5-6-2 2 0 6" fill="#9A5A33"></path></g></g></g><path className="str" d="M52 46v76" stroke="#0B1F4B" strokeWidth="2"></path><g><rect x="3" y="120" width="98" height="44" rx="9" fill="#FFC629" stroke="#0B1F4B" strokeWidth="2.500"></rect><text x="52" y="139" textAnchor="middle">Snap your list</text><text x="52" y="155" textAnchor="middle" className="t2">No typing</text></g><g className="mky" fill="#FFD9B0"><circle cx="24" cy="122" r="5"></circle><circle cx="80" cy="122" r="5"></circle></g></svg></Link>
             <button id="mk-pause" type="button" onClick={() => setMonkeyPaused(paused => !paused)} aria-label={monkeyPaused ? "Play monkey animation" : "Pause monkey animation"}>{monkeyPaused ? "▶" : "Ⅱ"}</button>
@@ -80,480 +91,42 @@ function Index() {
           </div>
         </nav>
       </header>
-      <main id="main">
-        <ImportedSectionBiblesAndFaith />
+      <main id="main"><ImportedSectionBiblesAndFaith />
         <div className="in mx-auto max-w-[1320px] px-(--in)">
-          <div className="fl gap-[14px] [padding-block:24px_30px]" />
+          <div className="fl gap-[14px] py-[24px]">
+            <div className="chips gap-[8px] flex-wrap" aria-label="Class">
+              {["", "Baby", "Middle", "Top", "P1", "P2", "P3", "P4", "P5", "P6", "P7", "S1", "S2", "S3", "S4", "S5", "S6", "Tertiary"].map(value => <Link key={value} from="/shop/faith" to="." search={{ ...search, class: value || undefined, page: 1 }} aria-current={(search.class ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All classes"}</Link>)}
+            </div>
+            <div className="chips gap-[8px] flex-wrap" aria-label="Subject">
+              {["", "English", "Mathematics", "Science", "Social Studies", "Religious Education", "Languages", "Literature", "History", "Physics", "Biology", "Chemistry", "Geography"].map(value => <Link key={value} from="/shop/faith" to="." search={{ ...search, subject: value || undefined, page: 1 }} aria-current={(search.subject ?? "") === value ? "true" : undefined} className="min-h-[44px] inline-flex items-center">{value || "All subjects"}</Link>)}
+            </div>
+          </div>
           <div className="ct items-center flex-wrap font-semibold gap-[12px] justify-between mb-[26px]">
-            <span>45 items</span>
-            <label id="bb-customSelect-K1P85-label">Sort by <select className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white min-h-[46px] py-0 px-[16px]" id="so" defaultValue=""><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
+            <span>{catalog.total.toLocaleString("en-US")} items</span>
+            <label>Sort by <select className="bg-white min-h-[46px] px-[16px]" value={search.sort ?? ""} onChange={event => void navigate({ to: ".", search: { ...search, sort: event.target.value || undefined, page: 1 } })}><option value="">Our order</option><option value="low">Lowest price</option><option value="high">Highest price</option><option value="az">A to Z</option></select></label>
           </div>
-          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]">
-            <article className="card flex-col" data-s="luganda-bible-ekitabo-ekitukuvu">
-              <a className="cl [perspective:900px]" href="/product-page/luganda-bible-ekitabo-ekitukuvu">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/f6b6a450d728ac0a.avif" srcSet="/site-assets/f6b6a450d728ac0a.avif 1x, /site-assets/f6b6a450d728ac0a.avif 2x" alt="Luganda Bible (Ekitabo Ekitukuvu)" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Luganda Bible (Ekitabo Ekitukuvu)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="50000">UGX 50,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Luganda Bible (Ekitabo Ekitukuvu) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="english-bible-kjv">
-              <a className="cl [perspective:900px]" href="/product-page/english-bible-kjv">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/b64bc955c8e41eff.avif" srcSet="/site-assets/b64bc955c8e41eff.avif 1x, /site-assets/b64bc955c8e41eff.avif 2x" alt="English Bible KJV" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">English Bible KJV</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add English Bible KJV to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="good-news-bible-with-deuterocanonical-books">
-              <a className="cl [perspective:900px]" href="/product-page/good-news-bible-with-deuterocanonical-books">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/2a58be9ed65328ba.avif" srcSet="/site-assets/2a58be9ed65328ba.avif 1x, /site-assets/2a58be9ed65328ba.avif 2x" alt="Good News Bible with Deuterocanonical Books" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Good News Bible with Deuterocanonical Books</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="40000">UGX 40,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Good News Bible with Deuterocanonical Books to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="good-news-bible">
-              <a className="cl [perspective:900px]" href="/product-page/good-news-bible">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/4ca4605e5846fc53.avif" srcSet="/site-assets/4ca4605e5846fc53.avif 1x, /site-assets/4ca4605e5846fc53.avif 2x" alt="Good News Bible" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Good News Bible</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Good News Bible to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="runyankore-rukiga-bible">
-              <a className="cl [perspective:900px]" href="/product-page/runyankore-rukiga-bible">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/21e81138fdd6506d.avif" srcSet="/site-assets/21e81138fdd6506d.avif 1x, /site-assets/21e81138fdd6506d.avif 2x" alt="Runyankore-Rukiga Bible" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Runyankore-Rukiga Bible</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="50000">UGX 50,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Runyankore-Rukiga Bible to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="english-bible-nkjv">
-              <a className="cl [perspective:900px]" href="/product-page/english-bible-nkjv">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/2c3bcafad9ca7f10.avif" srcSet="/site-assets/2c3bcafad9ca7f10.avif 1x, /site-assets/2c3bcafad9ca7f10.avif 2x" alt="English Bible- NKJV" fetchPriority="high" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">English Bible- NKJV</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="40000">UGX 40,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add English Bible- NKJV to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="luganda-bible-big">
-              <a className="cl [perspective:900px]" href="/product-page/luganda-bible-big">
-                <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center my-0 mx-auto overflow-visible">
-                  <img className="[box-shadow:rgba(11,31,75,0.5)_0px_14px_22px_-10px] max-h-full max-w-full" src="/site-assets/1dd34e2178b40fdf.avif" srcSet="/site-assets/1dd34e2178b40fdf.avif 1x, /site-assets/1dd34e2178b40fdf.avif 2x" alt="Luganda Bible (Big)" loading="lazy" decoding="async" />
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Luganda Bible (Big)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="60000">UGX 60,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Luganda Bible (Big) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="prayer-mat-velvet-1">
-              <a className="cl [perspective:900px]" href="/product-page/prayer-mat-velvet-1">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Prayer Mat (Velvet), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Prayer Mat (Velvet)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Prayer Mat (Velvet)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Prayer Mat (Velvet) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="acoli-bible">
-              <a className="cl [perspective:900px]" href="/product-page/acoli-bible">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="Acoli Bible, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Acoli Bible</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Acoli Bible</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Acoli Bible to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="good-news-bible-1">
-              <a className="cl [perspective:900px]" href="/product-page/good-news-bible-1">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Good News Bible, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Good News Bible</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Good News Bible</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Good News Bible to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="book-of-common-prayer">
-              <a className="cl [perspective:900px]" href="/product-page/book-of-common-prayer">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Book of Common Prayer, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Book of Common Prayer</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Anglican</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Book of Common Prayer</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Book of Common Prayer to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="luganda-bible-bayibuli">
-              <a className="cl [perspective:900px]" href="/product-page/luganda-bible-bayibuli">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Luganda Bible (Bayibuli), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Luganda Bible (Bayibuli)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Luganda Bible (Bayibuli)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Luganda Bible (Bayibuli) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="king-james-version">
-              <a className="cl [perspective:900px]" href="/product-page/king-james-version">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="King James Version, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">King James Version</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">King James Version</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add King James Version to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-holy-quran-pocket-size">
-              <a className="cl [perspective:900px]" href="/product-page/the-holy-quran-pocket-size">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="The Holy Quran (Pocket Size), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">The Holy Quran (Pocket Size)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Holy Quran (Pocket Size)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="15000">UGX 15,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Holy Quran (Pocket Size) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="niv-study-bible">
-              <a className="cl [perspective:900px]" href="/product-page/niv-study-bible">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="NIV Study Bible, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">NIV Study Bible</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">NIV Study Bible</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="80000">UGX 80,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add NIV Study Bible to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="st-bernard-cre-book-1">
-              <a className="cl [perspective:900px]" href="/product-page/st-bernard-cre-book-1">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="St. Bernard CRE Book 1, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">St. Bernard CRE Book 1</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">St. Bernard</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">St. Bernard CRE Book 1</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="18000">UGX 18,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add St. Bernard CRE Book 1 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="good-news-bible-sunrise-edition">
-              <a className="cl [perspective:900px]" href="/product-page/good-news-bible-sunrise-edition">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Good News Bible (Sunrise Edition), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Good News Bible (Sunrise Edition)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Good News</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Good News Bible (Sunrise Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="40000">UGX 40,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Good News Bible (Sunrise Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="the-holy-quran-english-arabic">
-              <a className="cl [perspective:900px]" href="/product-page/the-holy-quran-english-arabic">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="The Holy Quran (English/Arabic), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">The Holy Quran (English/Arabic)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">The Holy Quran (English/Arabic)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="30000">UGX 30,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add The Holy Quran (English/Arabic) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="christ-in-song-hymn-book">
-              <a className="cl [perspective:900px]" href="/product-page/christ-in-song-hymn-book">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0B1F4B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Christ in Song Hymn Book, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Christ in Song Hymn Book</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Christ in Song Hymn Book</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Christ in Song Hymn Book to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="good-news-bible-catholic-edition">
-              <a className="cl [perspective:900px]" href="/product-page/good-news-bible-catholic-edition">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Good News Bible (Catholic Edition), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Good News Bible (Catholic Edition)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Good News</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Good News Bible (Catholic Edition)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="45000">UGX 45,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Good News Bible (Catholic Edition) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="quran-english-arabic">
-              <a className="cl [perspective:900px]" href="/product-page/quran-english-arabic">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label={"Quran (English & Arabic), drawn jacket"}>
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Quran (English &amp; Arabic)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Quran (English &amp; Arabic)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="45000">UGX 45,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label={"Add Quran (English & Arabic) to bag"}>Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="kjv-holy-bible-standard-black">
-              <a className="cl [perspective:900px]" href="/product-page/kjv-holy-bible-standard-black">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="KJV Holy Bible (Standard Black), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">KJV Holy Bible (Standard Black)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">King James</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">KJV Holy Bible (Standard Black)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add KJV Holy Bible (Standard Black) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="mk-cre-for-a-level-new-testament">
-              <a className="cl [perspective:900px]" href="/product-page/mk-cre-for-a-level-new-testament">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="MK CRE for A-Level (New Testament), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">MK CRE for A-Level (New Testament)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">MK Publishers</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">MK CRE for A-Level (New Testament)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add MK CRE for A-Level (New Testament) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="st-bernard-cre-book-2">
-              <a className="cl [perspective:900px]" href="/product-page/st-bernard-cre-book-2">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0B1F4B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="St. Bernard CRE Book 2, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">St. Bernard CRE Book 2</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">St. Bernard</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">St. Bernard CRE Book 2</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="18000">UGX 18,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add St. Bernard CRE Book 2 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="niv-thinline-bible-leather-like">
-              <a className="cl [perspective:900px]" href="/product-page/niv-thinline-bible-leather-like">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0B1F4B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="NIV Thinline Bible (Leather-Like), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">NIV Thinline Bible (Leather-Like)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Biblica</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">NIV Thinline Bible (Leather-Like)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="60000">UGX 60,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add NIV Thinline Bible (Leather-Like) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="st-bernard-cre-book-3">
-              <a className="cl [perspective:900px]" href="/product-page/st-bernard-cre-book-3">
-                <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="St. Bernard CRE Book 3, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">St. Bernard CRE Book 3</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">St. Bernard</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">St. Bernard CRE Book 3</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="18000">UGX 18,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add St. Bernard CRE Book 3 to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="tasbih-prayer-beads">
-              <a className="cl [perspective:900px]" href="/product-page/tasbih-prayer-beads">
-                <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="Tasbih (Prayer Beads), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Tasbih (Prayer Beads)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Tasbih (Prayer Beads)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Tasbih (Prayer Beads) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="golden-bells-hymn-book-1">
-              <a className="cl [perspective:900px]" href="/product-page/golden-bells-hymn-book-1">
-                <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Golden Bells Hymn Book, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Golden Bells Hymn Book</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Golden Bells Hymn Book</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Golden Bells Hymn Book to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="qaida-noorani">
-              <a className="cl [perspective:900px]" href="/product-page/qaida-noorani">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="Qaida Noorani, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Qaida Noorani</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Qaida Noorani</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="3000">UGX 3,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Qaida Noorani to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="baibuli-entukuvu-luganda-bible">
-              <a className="cl [perspective:900px]" href="/product-page/baibuli-entukuvu-luganda-bible">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Baibuli Entukuvu (Luganda Bible), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Baibuli Entukuvu (Luganda Bible)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Baibuli Entukuvu (Luganda Bible)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Baibuli Entukuvu (Luganda Bible) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="revised-standard-version-rsv">
-              <a className="cl [perspective:900px]" href="/product-page/revised-standard-version-rsv">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FFC629", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Revised Standard Version (RSV), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Revised Standard Version (RSV)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Bible Society</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Revised Standard Version (RSV)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="40000">UGX 40,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Revised Standard Version (RSV) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="an-introduction-to-the-holy-quran-1">
-              <a className="cl [perspective:900px]" href="/product-page/an-introduction-to-the-holy-quran-1">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#E3173E", "--t": "#fff", "--a": "#FFB8D2" } as CSSProperties} role="img" aria-label="An Introduction to the Holy Quran, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">An Introduction to the Holy Quran</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">An Introduction to the Holy Quran</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="27000">UGX 27,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add An Introduction to the Holy Quran to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="niv-study-bible-hardcover">
-              <a className="cl [perspective:900px]" href="/product-page/niv-study-bible-hardcover">
-                <span className="cv jk j2 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="NIV Study Bible (Hardcover), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">NIV Study Bible (Hardcover)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Biblica</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">NIV Study Bible (Hardcover)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="85000">UGX 85,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add NIV Study Bible (Hardcover) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="prayer-mat-velvet">
-              <a className="cl [perspective:900px]" href="/product-page/prayer-mat-velvet">
-                <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Prayer Mat (Velvet), drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Prayer Mat (Velvet)</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Prayer Mat (Velvet)</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="35000">UGX 35,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Prayer Mat (Velvet) to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="yassarnal-quran">
-              <a className="cl [perspective:900px]" href="/product-page/yassarnal-quran">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Yassarnal Quran, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Yassarnal Quran</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Yassarnal Quran</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4000">UGX 4,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Yassarnal Quran to bag">Add</button>
-              </div>
-            </article>
-            <article className="card flex-col" data-s="songs-of-praise-hymn-book">
-              <a className="cl [perspective:900px]" href="/product-page/songs-of-praise-hymn-book">
-                <span className="cv jk [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col my-0 mx-auto max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0B1F4B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Songs of Praise Hymn Book, drawn jacket">
-                  <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere relative z-1 [hyphens:auto]">Songs of Praise Hymn Book</span>
-                  <span className="jb font-medium leading-[1.2] mt-auto relative z-1">Winners’ Bookshop</span>
-                </span>
-                <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Songs of Praise Hymn Book</h3>
-              </a>
-              <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-                <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="25000">UGX 25,000</span>
-                <button className="add items-center min-h-[44px] no-underline" type="button" aria-label="Add Songs of Praise Hymn Book to bag">Add</button>
-              </div>
-            </article>
+          <div className="grid gap-y-[clamp(22px,3vw,38px)] gap-x-[clamp(14px,2vw,28px)] grid-cols-[repeat(auto-fill,minmax(min(200px,45%),1fr))]" data-testid="catalog-grid">
+            {catalog.items.map((book, index) => {
+              const jacket = jacketStyle(book.id);
+              return <article key={book.id} className="card flex-col">
+                <Link className="cl" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>
+                  <span className="cv ph flex items-center justify-center mx-auto overflow-hidden" style={{ aspectRatio: "3 / 4", background: book.thumbnail ? "white" : jacket.background, color: jacket.text }}>
+                    {book.thumbnail ? <img src={book.thumbnail} alt={book.title} width={240} height={320} loading={index < 2 ? "eager" : "lazy"} decoding="async" className="max-h-full max-w-full object-contain" /> : <span className="p-[16px] text-[20px] font-extrabold text-center">{book.title}</span>}
+                  </span>
+                  <h3 className="line-clamp-3 text-[16px] font-medium">{book.title}</h3>
+                </Link>
+                <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
+                  <span className="pr text-[17px] font-extrabold">{bookPrice(book)}</span>
+                  <Link className="add min-h-[44px] inline-flex items-center" to="/product-page/$bookId" params={{ bookId: book.legacy ? book.slug : book.id }}>{book.price === null ? "Enquire" : "View"}</Link>
+                </div>
+              </article>;
+            })}
           </div>
-          <nav className="pn items-center font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
-            <span>Page 1 of 2</span>
-            <a className="btn" href="?page=2" rel="next">Next</a>
+          {catalog.items.length === 0 && <p>No books match these filters. <Link from="/shop/faith" to="." search={{ page: 1 }}>Clear filters</Link></p>}
+          <nav className="pn items-center flex-wrap font-semibold gap-[12px] justify-center mt-[54px]" aria-label="Pages">
+            {catalog.page > 1 && <Link className="btn" from="/shop/faith" to="." search={{ ...search, page: catalog.page - 1 }}>Previous</Link>}
+            <span>Page {catalog.page} of {catalog.totalPages}</span>
+            {catalog.page < catalog.totalPages && <Link className="btn" from="/shop/faith" to="." search={{ ...search, page: catalog.page + 1 }}>Next</Link>}
           </nav>
           <div style={{ height: "clamp(48px, 7vw, 96px)" }} />
         </div>

@@ -28,6 +28,7 @@ import { Route as PostTopBookshopsInKampalaYourGuideToLocalLiteraryTreasuresRout
 import { Route as PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRouteImport } from './routes/post_.top-tips-for-school-stationery-purchasing-tips-in-uganda'
 import { Route as PostWhyAcademicBookshopsInKampalaStandOutRouteImport } from './routes/post_.why-academic-bookshops-in-kampala-stand-out'
 import { Route as PostWinnersBookshopIsNowOnlineAndHereToStayRouteImport } from './routes/post_.winners-bookshop-is-now-online-and-here-to-stay'
+import { Route as ProductPageBookIdRouteImport } from './routes/product-page.$bookId'
 import { Route as ProductPageArrowRegisterRouteImport } from './routes/product-page_.arrow-register'
 import { Route as ShopAlevelRouteImport } from './routes/shop_.alevel'
 import { Route as ShopFaithRouteImport } from './routes/shop_.faith'
@@ -147,6 +148,11 @@ const PostWinnersBookshopIsNowOnlineAndHereToStayRoute =
     path: '/post/winners-bookshop-is-now-online-and-here-to-stay',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProductPageBookIdRoute = ProductPageBookIdRouteImport.update({
+  id: '/product-page/$bookId',
+  path: '/product-page/$bookId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductPageArrowRegisterRoute =
   ProductPageArrowRegisterRouteImport.update({
     id: '/product-page_/arrow-register',
@@ -224,6 +230,7 @@ export interface FileRoutesByFullPath {
   '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
   '/post/why-academic-bookshops-in-kampala-stand-out': typeof PostWhyAcademicBookshopsInKampalaStandOutRoute
   '/post/winners-bookshop-is-now-online-and-here-to-stay': typeof PostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/product-page/$bookId': typeof ProductPageBookIdRoute
   '/product-page/arrow-register': typeof ProductPageArrowRegisterRoute
   '/shop/alevel': typeof ShopAlevelRoute
   '/shop/faith': typeof ShopFaithRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
   '/post/why-academic-bookshops-in-kampala-stand-out': typeof PostWhyAcademicBookshopsInKampalaStandOutRoute
   '/post/winners-bookshop-is-now-online-and-here-to-stay': typeof PostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/product-page/$bookId': typeof ProductPageBookIdRoute
   '/product-page/arrow-register': typeof ProductPageArrowRegisterRoute
   '/shop/alevel': typeof ShopAlevelRoute
   '/shop/faith': typeof ShopFaithRoute
@@ -289,6 +297,7 @@ export interface FileRoutesById {
   '/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda': typeof PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
   '/post_/why-academic-bookshops-in-kampala-stand-out': typeof PostWhyAcademicBookshopsInKampalaStandOutRoute
   '/post_/winners-bookshop-is-now-online-and-here-to-stay': typeof PostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  '/product-page/$bookId': typeof ProductPageBookIdRoute
   '/product-page_/arrow-register': typeof ProductPageArrowRegisterRoute
   '/shop_/alevel': typeof ShopAlevelRoute
   '/shop_/faith': typeof ShopFaithRoute
@@ -323,6 +332,7 @@ export interface FileRouteTypes {
     | '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
     | '/post/why-academic-bookshops-in-kampala-stand-out'
     | '/post/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/product-page/$bookId'
     | '/product-page/arrow-register'
     | '/shop/alevel'
     | '/shop/faith'
@@ -355,6 +365,7 @@ export interface FileRouteTypes {
     | '/post/top-tips-for-school-stationery-purchasing-tips-in-uganda'
     | '/post/why-academic-bookshops-in-kampala-stand-out'
     | '/post/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/product-page/$bookId'
     | '/product-page/arrow-register'
     | '/shop/alevel'
     | '/shop/faith'
@@ -387,6 +398,7 @@ export interface FileRouteTypes {
     | '/post_/top-tips-for-school-stationery-purchasing-tips-in-uganda'
     | '/post_/why-academic-bookshops-in-kampala-stand-out'
     | '/post_/winners-bookshop-is-now-online-and-here-to-stay'
+    | '/product-page/$bookId'
     | '/product-page_/arrow-register'
     | '/shop_/alevel'
     | '/shop_/faith'
@@ -420,6 +432,7 @@ export interface RootRouteChildren {
   PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute: typeof PostTopTipsForSchoolStationeryPurchasingTipsInUgandaRoute
   PostWhyAcademicBookshopsInKampalaStandOutRoute: typeof PostWhyAcademicBookshopsInKampalaStandOutRoute
   PostWinnersBookshopIsNowOnlineAndHereToStayRoute: typeof PostWinnersBookshopIsNowOnlineAndHereToStayRoute
+  ProductPageBookIdRoute: typeof ProductPageBookIdRoute
   ProductPageArrowRegisterRoute: typeof ProductPageArrowRegisterRoute
   ShopAlevelRoute: typeof ShopAlevelRoute
   ShopFaithRoute: typeof ShopFaithRoute
@@ -568,6 +581,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostWinnersBookshopIsNowOnlineAndHereToStayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/product-page/$bookId': {
+      id: '/product-page/$bookId'
+      path: '/product-page/$bookId'
+      fullPath: '/product-page/$bookId'
+      preLoaderRoute: typeof ProductPageBookIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/product-page_/arrow-register': {
       id: '/product-page_/arrow-register'
       path: '/product-page/arrow-register'
@@ -678,6 +698,7 @@ const rootRouteChildren: RootRouteChildren = {
     PostWhyAcademicBookshopsInKampalaStandOutRoute,
   PostWinnersBookshopIsNowOnlineAndHereToStayRoute:
     PostWinnersBookshopIsNowOnlineAndHereToStayRoute,
+  ProductPageBookIdRoute: ProductPageBookIdRoute,
   ProductPageArrowRegisterRoute: ProductPageArrowRegisterRoute,
   ShopAlevelRoute: ShopAlevelRoute,
   ShopFaithRoute: ShopFaithRoute,
