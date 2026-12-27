@@ -21,3 +21,7 @@
 - [x] Forward the preview access cookie to same-origin catalog requests and log failures without exposing credentials.
 - [x] Archive the legacy snapshot outside public/ and remove unused browse shards; public/ is now 11,942 files.
 - [x] Verify all 29,450 records, every department, book details, production build and phone browsing.
+
+## Direct browser catalog loading (current request)
+- [x] Replace catalog server calls with cached browser reads of existing JSON shards.
+- [x] Verify all departments, pagination, filters, search, details, missing books, and direct network requests on desktop and phone.

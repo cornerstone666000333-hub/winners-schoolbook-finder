@@ -10,6 +10,9 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/shop.css?raw";
 
 export const Route = createFileRoute("/shop")({
+  // Public JSON shards are loaded directly by the browser, including first visits.
+  ssr: false,
+  pendingComponent: () => <main aria-busy="true"><p role="status">Loading books…</p></main>,
   validateSearch: catalogueSearch,
   loaderDeps: ({ search }) => search,
   loader: ({ context, deps }) => { return context.queryClient.ensureQueryData(bookPageQuery("all", deps)); },

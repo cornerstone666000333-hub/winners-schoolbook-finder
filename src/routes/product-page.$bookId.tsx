@@ -11,6 +11,9 @@ import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/product-page.arrow-register.css?raw";
 
 export const Route = createFileRoute("/product-page/$bookId")({
+  // Public JSON shards are loaded directly by the browser, including first visits.
+  ssr: false,
+  pendingComponent: () => <main aria-busy="true"><p role="status">Loading books…</p></main>,
   loader: async ({ context, params }) => {
     const book = await context.queryClient.ensureQueryData(bookDetailQuery(params.bookId));
     if (!book) throw notFound();

@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
-import { readBookPage, readBookDetail } from "./imported-catalogue.functions";
+import { createCatalogueReader } from "./catalogue-reader";
 
 export interface ImportedProduct {
   slug: string;
@@ -60,8 +60,8 @@ export function selectCatalogue(products: ImportedProduct[], search: CatalogueSe
 }
 
 export function bookPageQuery(department: "all" | "nursery" | "primary" | "secondary" | "alevel" | "university" | "stories" | "reference" | "stationery" | "faith" | "more", search: CatalogueSearch) {
-  return queryOptions({ queryKey: ["book-page", department, search], queryFn: () => readBookPage({ data: { department, filter: search } }), staleTime: Infinity });
+  return queryOptions({ queryKey: ["book-page", department, search], queryFn: ({ client }) => createCatalogueReader(client).browseBooks(department, search), staleTime: Infinity });
 }
 export function bookDetailQuery(key: string) {
-  return queryOptions({ queryKey: ["book-detail", key], queryFn: () => readBookDetail({ data: { key } }), staleTime: Infinity });
+  return queryOptions({ queryKey: ["book-detail", key], queryFn: ({ client }) => createCatalogueReader(client).findBook(key), staleTime: Infinity });
 }
