@@ -30,7 +30,7 @@ def main(source, output):
     for file in sorted((source/'books').glob('*.json')):external.update(json.loads(file.read_text()))
     indexes=[(f.stem,row) for f in sorted((source/'search').glob('*.json')) for row in json.loads(f.read_text())]
     if any(row[0] not in external for _,row in indexes):raise ValueError('Missing detail records')
-    oldroot=pathlib.Path('public/site-data/products')
+    oldroot=pathlib.Path('legacy-catalog/site-data/products')
     products=[];existing={};by_identity={};aliases={};merges=0
     for file in sorted(oldroot.glob('*.json')):
         p=json.loads(file.read_text());id='winners-'+p['slug']
@@ -64,8 +64,9 @@ def main(source, output):
     for p in products:
         prefix=hashlib.sha256(p['id'].encode()).hexdigest()[:3];details[prefix][p['id']]=p;lookup[p['id']]=prefix
         summary={k:p[k] for k in ['id','slug','title','thumbnail','price','priceStatus','currency','stockStatus','classIds','departments','subject','legacy']}
-        keys=['all']+['department/'+d for d in p['departments']]+['class/'+c for c in p['classIds']]
-        if p.get('categoryId'):keys.append('category/'+p['categoryId'])
+        # Only the all/department collections are read by the shop routes.
+        # Class and category filters use the compact search shards instead.
+        keys=['all']+['department/'+d for d in p['departments']]
         for key in keys:groups[key].append(summary)
         row={**summary,'author':p['author']}
         # One compact row per canonical item, split by department; fetched only for search.

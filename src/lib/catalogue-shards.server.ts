@@ -1,12 +1,30 @@
-import { getRequestUrl } from "@tanstack/react-start/server";
+import { getRequestHeader, getRequestUrl } from "@tanstack/react-start/server";
 import { compareBooks, departments, matchesBook } from "./catalogue-shards";
 import type { BookDetail, BookFilter, BookPage, BookSummary } from "./catalogue-shards";
 
 async function asset<T>(path: string): Promise<T | null> {
-  const response = await fetch(new URL(`/catalogue-data/${path}.json`, getRequestUrl()));
+  const url = new URL(`/catalogue-data/${path}.json`, getRequestUrl());
+  // The private preview requires its access cookie on same-origin asset requests.
+  // Forward only that cookie; never send it to a third-party host.
+  const cookie = getRequestHeader("cookie");
+  let response: Response;
+  try {
+    response = await fetch(url, cookie ? { headers: { cookie } } : {});
+  } catch (error) {
+    console.error(`[catalogue] ${path}: request failed`, error);
+    throw new Error("The catalog could not be loaded. Please try again.", { cause: error });
+  }
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error("The catalog could not be loaded. Please try again.");
-  return await response.json() as T;
+  if (!response.ok) {
+    console.error(`[catalogue] ${path}: HTTP ${response.status}`);
+    throw new Error("The catalog could not be loaded. Please try again.");
+  }
+  try {
+    return await response.json() as T;
+  } catch (error) {
+    console.error(`[catalogue] ${path}: invalid JSON`, error);
+    throw new Error("The catalog could not be loaded. Please try again.", { cause: error });
+  }
 }
 export async function browseBooks(department: string, filter: BookFilter): Promise<BookPage> {
   const manifest = await asset<{ collections: Record<string, number> }>("manifest");

@@ -34,7 +34,7 @@ class CatalogRules(unittest.TestCase):
     self.assertEqual({b['id'] for b in search},expected)
  def test_snapshot_preserves_existing_prices_and_missing_prices(self):
   root=pathlib.Path('public/catalogue-data');books={k:v for f in (root/'books').glob('*.json') for k,v in json.loads(f.read_text()).items()}
-  old=list(pathlib.Path('public/site-data/products').glob('*.json'))
+  old=list(pathlib.Path('legacy-catalog/site-data/products').glob('*.json'))
   for f in old:
    p=json.loads(f.read_text());b=books['winners-'+p['slug']]
    self.assertEqual((b['title'],b['price'],b['images'],b['options']),(p['name'],p['price'],p['images'],p['options']))

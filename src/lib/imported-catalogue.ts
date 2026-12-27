@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
-import { readImportedSnapshot, readBookPage, readBookDetail } from "./imported-catalogue.functions";
+import { readBookPage, readBookDetail } from "./imported-catalogue.functions";
 
 export interface ImportedProduct {
   slug: string;
@@ -57,19 +57,6 @@ export function selectCatalogue(products: ImportedProduct[], search: CatalogueSe
   const pages = Math.max(1, Math.ceil(items.length / 36));
   const page = Math.max(1, Math.min(pages, Math.floor(search.page) || 1));
   return { total: items.length, pages, page, products: items.slice((page - 1) * 36, page * 36) };
-}
-
-export function productQuery(slug: string) {
-  return queryOptions({ queryKey: ["imported-product", slug], queryFn: async () => {
-    const product = await readImportedSnapshot({ data: { kind: "products", key: slug } });
-    return product as ImportedProduct | null;
-  }, staleTime: Infinity });
-}
-export function catalogueQuery(department: string, search: CatalogueSearch) {
-  return queryOptions({ queryKey: ["imported-catalogue", department, search], queryFn: async () => {
-    const products = await readImportedSnapshot({ data: { kind: "departments", key: department } });
-    return selectCatalogue((products ?? []) as ImportedProduct[], search);
-  }, staleTime: Infinity });
 }
 
 export function bookPageQuery(department: "all" | "nursery" | "primary" | "secondary" | "alevel" | "university" | "stories" | "reference" | "stationery" | "faith" | "more", search: CatalogueSearch) {
