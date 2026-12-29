@@ -5,7 +5,7 @@
 - [ ] Provide every product page with original styling, options and quantity controls.
 - Currency display and the header bag have been removed at the owner’s request.
 - [ ] Verify animations, browsing, prices and bag on desktop and phone.
-- [ ] Live payment checkout and school-list matching are outside this request and require separate integration.
+- [ ] Live payment checkout is outside this request and requires separate integration. School-list matching has been removed at the owner’s request.
 
 ## Catalog enrichment (current request)
 - [x] Extract and validate all public source book details.
@@ -42,3 +42,8 @@
 - [x] Remove the delivery/currency bar and header bag with its empty panel from every imported page.
 - [x] Remove the School list monkey and imported status, phone-number buttons, address/map and opening hours.
 - [x] Verify all 31 page headers and the School list layout on desktop and phone; all 17 existing tests pass.
+
+## Homepage and school-list removal
+- [x] Remove Just in and all school-list fields, links, camera shortcuts, monkeys and promotions; redirect old bookmarks to the shop.
+- [x] Remove the visible book animation pause/play control and change the cover to Fresh Readers, preserving safeguards.
+- [x] Verify all page headers, homepage, old-link redirect, desktop/phone layouts and animation.

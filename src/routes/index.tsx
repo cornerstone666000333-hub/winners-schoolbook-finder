@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import scanListCSS from "../styles/imported-scan-list.css?raw";
 import capturedCSS from "../styles/pages/index.css?raw";
 import flightCSS from "../styles/imported-flight.css?raw";
 import atlas from "../assets/winners-book-cover-atlas.asset.json";
@@ -17,17 +16,6 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const menuRoot0 = useRef<Element | null>(null);
-  const [monkeyPaused, setMonkeyPaused] = useState(false);
-  useEffect(() => {
-    const monkey = menuRoot0.current?.querySelector<HTMLElement>("#mk");
-    if (!monkey) return;
-    // Match the original threshold; no animation timer or per-frame React renders.
-    const update = () => { monkey.classList.toggle("up", window.scrollY > 40); };
-    window.addEventListener("scroll", update, { passive: true });
-    update();
-    return () => window.removeEventListener("scroll", update);
-  }, []);
 
   const coversRef = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
@@ -78,25 +66,20 @@ function Index() {
   return (
     <>
       <style>{capturedCSS}</style>
-      <style>{scanListCSS}</style>
     <style>{"@layer imported-inline{@media(max-width:767px){[data-import-mobile-style=\"0\"]{transform:none!important;}}}"}</style>
       <a className="sr overflow-hidden w-px [clip-path:inset(50%)]" href="#main">Skip to the shop</a>
-      <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]" ref={node => { menuRoot0.current = node; }}>
+      <header className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.1)_0px_1px] sticky top-0 z-30 [view-transition-name:hd]">
         <div className="in top items-center gap-[clamp(10px,2vw,28px)] mx-auto max-w-[1320px]">
           <a className="min-h-[44px]" aria-label="Fresh Teacher’s Bookshop, home" href="/">
             <img src="/fresh-teacher-bookshop.svg" alt="Fresh Teacher’s Bookshop" width="140" height="44" />
           </a>
           <form className="sf flex-1 mx-auto max-w-[640px] relative" role="search" action="/shop" method="get">
             <input className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white h-[48px] w-full" id="q" name="q" type="search" placeholder="Search" aria-label="Search the shop" autoComplete="off" defaultValue="" />
-            <Link className="cam" to="/list" aria-label="Scan a school list with your camera"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M17 5h14l4 6h8a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3h8z" fill="currentColor"></path><circle cx="24" cy="23" r="8" fill="var(--y)"></circle></svg><span>Scan list</span></Link>
-            <Link id="mk" className={monkeyPaused ? "paused" : ""} to="/list" aria-label="Snap your school list, no typing"><svg viewBox="0 0 104 168" aria-hidden="true"><g className="mky"><path d="M52 58C40 48 42 30 52 24s14-20 2-22-15 10-6 13" fill="none" stroke="#9A5A33" strokeWidth="5.500" strokeLinecap="round"></path><path d="M44 58q-13-6-14 6M60 58q13-6 14 6" fill="none" stroke="#9A5A33" strokeWidth="7" strokeLinecap="round"></path><circle cx="30" cy="66" r="4.500" fill="#FFD9B0"></circle><circle cx="74" cy="66" r="4.500" fill="#FFD9B0"></circle><rect x="38" y="52" width="28" height="33" rx="13" fill="#9A5A33"></rect><path d="M38 62h28v12a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11z" fill="#5148E0"></path><path d="M40 78Q20 92 24 122M64 78q20 14 16 44" fill="none" stroke="#9A5A33" strokeWidth="6.500" strokeLinecap="round"></path><g transform="translate(52 98) rotate(180)"><g className="hdm"><circle cx="-17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="17" cy="0" r="7" fill="#9A5A33"></circle><circle cx="-17" cy="0" r="3.6" fill="#FFD9B0"></circle><circle cx="17" cy="0" r="3.6" fill="#FFD9B0"></circle><path d="M0-18c11 0 18 8 18 18S11 18 0 18-18 10-18 0-11-18 0-18z" fill="#9A5A33"></path><path d="M0-7c3-5 13-4 13 4 0 3-1.500 5-2.500 6C12 12 6 16 0 16S-12 12-10.500 3C-11.500 2-13 0-13-3c0-8 10-9 13-4z" fill="#FFD9B0"></path><g className="ey" fill="#0B1F4B"><circle cx="-5.500" cy="-2" r="2.500"></circle><circle cx="5.500" cy="-2" r="2.500"></circle></g><path d="M-6.500 6.500q6.500 7.500 13 0z" fill="#E3173E" stroke="#0B1F4B" strokeWidth="1.300" strokeLinejoin="round"></path><path d="M-1.500 3h3" stroke="#6E3B1F" strokeWidth="1.800" strokeLinecap="round"></path><path d="M-3-17q1-7 5-6-2 2 0 6" fill="#9A5A33"></path></g></g></g><path className="str" d="M52 46v76" stroke="#0B1F4B" strokeWidth="2"></path><g><rect x="3" y="120" width="98" height="44" rx="9" fill="#FFC629" stroke="#0B1F4B" strokeWidth="2.500"></rect><text x="52" y="139" textAnchor="middle">Snap your list</text><text x="52" y="155" textAnchor="middle" className="t2">No typing</text></g><g className="mky" fill="#FFD9B0"><circle cx="24" cy="122" r="5"></circle><circle cx="80" cy="122" r="5"></circle></g></svg></Link>
-            <button id="mk-pause" type="button" onClick={() => setMonkeyPaused(paused => !paused)} aria-label={monkeyPaused ? "Play monkey animation" : "Pause monkey animation"}>{monkeyPaused ? "▶" : "Ⅱ"}</button>
             <div className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white [box-shadow:rgba(11,31,75,0.5)_0px_24px_60px_-16px] max-h-[70vh] overflow-x-hidden overflow-y-auto z-5" id="sug" hidden />
           </form>
         </div>
         <nav className="dp" aria-label="Departments">
           <div className="in gap-[4px] mx-auto max-w-[1320px] overflow-x-auto [scrollbar-width:none]">
-            <a className="flex-none font-medium" href="/list">School list</a>
             <Link className="flex-none font-medium" to="/shop/nursery" search={{ page: 1 }}>Nursery</Link>
             <Link className="flex-none font-medium" to="/shop/primary" search={{ page: 1 }}>Primary</Link>
             <Link className="flex-none font-medium" to="/shop/secondary" search={{ page: 1 }}>Secondary, O level</Link>
@@ -113,8 +96,6 @@ function Index() {
       <main id="main">
         <ImportedSectionWINNERSstartHere />
         <ImportedSectionWhichClassAreYou />
-        <ImportedSectionJustIn />
-        <ImportedSectionOneBagTheWhole />
         <ImportedSectionWalkTheShelves />
         <div ref={coversRef} data-testid="book-cover-band" className="dr bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) gap-[18px] overflow-clip py-[34px]" aria-hidden="true">
           <div className="gap-[18px] w-max will-change-transform" id="d0">
@@ -231,7 +212,6 @@ function ImportedHeroHeading({ flying }: { flying: boolean }) {
         <p className="text-[clamp(16px,1.5vw,19px)] mt-[14px] mr-auto mb-0 ml-auto max-w-[72ch] text-balance">East Africa’s school bookshop. {catalogueManifest.total.toLocaleString("en-UG")} books and supplies, delivered to your door.</p>
         <div className="go gap-[12px] justify-center mt-[22px]">
           <a className="btn [@media(max-width:680px)]:flex-auto [@media(max-width:680px)]:whitespace-nowrap" href="#class">Pick your class</a>
-          <a className="btn w [@media(max-width:680px)]:flex-auto [@media(max-width:680px)]:whitespace-nowrap" href="/list">Snap your school list</a>
         </div>
         <div className="tip mt-[14px] mr-0 mb-[-22px] ml-0 relative z-3">
           <span className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--r) text-[18px] font-semibold py-[9px] px-[20px]">{flying ? "Scroll, and watch it open" : "Tap a book to see its price"}</span>
@@ -243,7 +223,6 @@ function ImportedHeroHeading({ flying }: { flying: boolean }) {
 function ImportedSectionWINNERSstartHere() {
   const [openBook, setOpenBook] = useState<string | null>(null);
   const [active, setActive] = useState(false);
-  const [paused, setPaused] = useState(false);
   const heroRef = useRef<HTMLElement | null>(null);
   const flightRef = useRef<HTMLElement | null>(null);
   const controller = useRef<{ start(): void; setPaused(value: boolean): void; dispose(): void } | null>(null);
@@ -307,7 +286,6 @@ function ImportedSectionWINNERSstartHere() {
     };
   }, []);
   useEffect(() => { if (active) controller.current?.start(); }, [active]);
-  useEffect(() => { controller.current?.setPaused(paused); }, [paused]);
   return (
     <>
     <style>{flightCSS}</style>
@@ -364,9 +342,8 @@ function ImportedSectionWINNERSstartHere() {
         <div className="fc fc1" id="fc1"><div className="in mx-auto max-w-[1320px] text-center"><ImportedHeroHeading flying /></div></div>
         <canvas aria-hidden="true" />
         <div className="fc fc2"><h2>and the whole shop flies out</h2></div>
-        <div className="fc fc3"><div className="fcb"><h2>Tap any cover to buy it</h2><div><Link className="btn" to="/shop">See all books</Link><Link className="btn l" to="/list">Snap your school list</Link></div></div></div>
+        <div className="fc fc3"><div className="fcb"><h2>Tap any cover to buy it</h2><div><Link className="btn" to="/shop">See all books</Link></div></div></div>
         <span className="ft" hidden />
-        {active && <button className="flight-control" type="button" onClick={() => setPaused(value => !value)}>{paused ? "Play animation" : "Pause animation"}</button>}
       </div>
     </section>
     </>
@@ -402,302 +379,6 @@ function ImportedSectionWhichClassAreYou() {
         <Link to="/shop/primary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#5148E0" } as CSSProperties} />Primary</Link>
         <Link to="/shop/secondary" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#E3173E" } as CSSProperties} />Secondary, O level</Link>
         <Link to="/shop/alevel" search={{ page: 1 }}><i className="mr-[8px] [vertical-align:-1px]" style={{ "--c": "#0B1F4B" } as CSSProperties} />A level</Link>
-      </div>
-    </section>
-  );
-}
-
-function ImportedSectionJustIn() {
-  return (
-    <section className="in mx-auto max-w-[1320px]" style={{ paddingBottom: "clamp(40px, 6vw, 80px)", overflow: "clip" }}>
-      <div className="hd2 items-end flex-wrap gap-y-[10px] gap-x-[24px] justify-between" style={{ marginBottom: "0px" }}>
-        <h2>Just in</h2>
-        <Link className="font-semibold min-h-[44px]" to="/shop/stationery" search={{ page: 1 }}>More stationery</Link>
-      </div>
-      <div className="rail gap-[26px] grid-flow-col mx-[calc(var(--in)*-1)] overflow-x-auto pt-[18px] pr-(--in) pb-[24px] pl-(--in) [grid-auto-columns:minmax(168px,210px)] [scroll-snap-type:x_mandatory] [scrollbar-width:thin]" tabIndex={0} aria-label="New arrivals">
-        <article className="card flex-col" data-s="arrow-register">
-          <a className="cl [perspective:900px]" href="/product-page/arrow-register">
-            <span className="cv ph items-center bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white justify-center overflow-visible">
-              <img className="shadow-none max-h-full max-w-full" src="/site-assets/27210b16b34c0190.avif" srcSet="/site-assets/27210b16b34c0190.avif 1x, /site-assets/7728f90452cb1c55.avif 2x" alt="Arrow Register" loading="lazy" decoding="async" />
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Arrow Register</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4000">UGX 4,000</span>
-            <a className="add min-h-[44px]" href="/product-page/arrow-register">Choose</a>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-a128-dough-with-squzer-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-a128-dough-with-squzer-1">
-            <span className="cv jk j0 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati A128 Dough with Squzer, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati A128 Dough with Squzer</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati A128 Dough with Squzer</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="28000">UGX 28,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati A128 Dough with Squzer to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="nataraj-621-pen-pkt-50pcs-black">
-          <a className="cl [perspective:900px]" href="/product-page/nataraj-621-pen-pkt-50pcs-black">
-            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Nataraj 621 Pen - PKT (50pcs) - Black, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Nataraj 621 Pen - PKT (50pcs) - Black</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Nataraj</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Nataraj 621 Pen - PKT (50pcs) - Black</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="22000">UGX 22,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Nataraj 621 Pen - PKT (50pcs) - Black to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s655-dusbin-metal-11-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s655-dusbin-metal-11-1">
-            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#087A5B", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S655 Dusbin Metal 11”, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S655 Dusbin Metal 11”</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S655 Dusbin Metal 11”</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="13000">UGX 13,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S655 Dusbin Metal 11” to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="laser-manuscript-counter-book-a5-pc-4q-1">
-          <a className="cl [perspective:900px]" href="/product-page/laser-manuscript-counter-book-a5-pc-4q-1">
-            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Laser Manuscript Counter Book A5 – Pc – 4Q, drawn jacket">
-              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Laser Manuscript Counter Book A5 – Pc – 4Q</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Laser</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Laser Manuscript Counter Book A5 – Pc – 4Q</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="7000">UGX 7,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Laser Manuscript Counter Book A5 – Pc – 4Q to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s655-dusbin-metal-13-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s655-dusbin-metal-13-1">
-            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S655 Dusbin Metal 13”, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S655 Dusbin Metal 13”</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S655 Dusbin Metal 13”</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="16000">UGX 16,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S655 Dusbin Metal 13” to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="laser-manuscript-counter-book-a5-pc-2q-1">
-          <a className="cl [perspective:900px]" href="/product-page/laser-manuscript-counter-book-a5-pc-2q-1">
-            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Laser Manuscript Counter Book A5 – Pc – 2Q, drawn jacket">
-              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Laser Manuscript Counter Book A5 – Pc – 2Q</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Laser</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Laser Manuscript Counter Book A5 – Pc – 2Q</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="4000">UGX 4,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Laser Manuscript Counter Book A5 – Pc – 2Q to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="linc-zip-1-mm-ball-pen-red-1x50pcs">
-          <a className="cl [perspective:900px]" href="/product-page/linc-zip-1-mm-ball-pen-red-1x50pcs">
-            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Linc Zip 1 mm Ball pen Red (1x50pcs), drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Linc Zip 1 mm Ball pen Red (1x50pcs)</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Linc</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Linc Zip 1 mm Ball pen Red (1x50pcs)</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="13000">UGX 13,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Linc Zip 1 mm Ball pen Red (1x50pcs) to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s658-pen-stand-metal-mesh-square-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s658-pen-stand-metal-mesh-square-1">
-            <span className="cv jk j0 tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#FFB8D2", "--t": "#0B1F4B", "--a": "#E3173E" } as CSSProperties} role="img" aria-label="Khyati S658 Pen Stand Metal Mesh Square, drawn jacket">
-              <span className="jt m font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S658 Pen Stand Metal Mesh Square</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S658 Pen Stand Metal Mesh Square</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="5000">UGX 5,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S658 Pen Stand Metal Mesh Square to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s646-master-s-storke-duster-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s646-master-s-storke-duster-1">
-            <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S646 Master’s Storke Duster, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S646 Master’s Storke Duster</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S646 Master’s Storke Duster</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2800">UGX 2,800</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S646 Master’s Storke Duster to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s280-clip-board-laminated-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s280-clip-board-laminated-1">
-            <span className="cv jk tag [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[24%] pr-[10%] pb-[10%] pl-[10%] text-left [container-type:inline-size]" style={{ "--k": "#5148E0", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S280 Clip Board Laminated, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S280 Clip Board Laminated</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S280 Clip Board Laminated</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="6000">UGX 6,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S280 Clip Board Laminated to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s620-duster-supreme-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s620-duster-supreme-1">
-            <span className="cv jk j4 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="Khyati S620 Duster Supreme, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S620 Duster Supreme</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S620 Duster Supreme</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2000">UGX 2,000</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S620 Duster Supreme to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="khyati-s619-duster-white-board-1">
-          <a className="cl [perspective:900px]" href="/product-page/khyati-s619-duster-white-board-1">
-            <span className="cv jk j3 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#0E7FA8", "--t": "#fff", "--a": "#FFC629" } as CSSProperties} role="img" aria-label="Khyati S619 Duster White Board, drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">Khyati S619 Duster White Board</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Khyati</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">Khyati S619 Duster White Board</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="2500">UGX 2,500</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add Khyati S619 Duster White Board to bag">Add</button>
-          </div>
-        </article>
-        <article className="card flex-col" data-s="nataraj-tidy-up-sharpner-1x20pcs">
-          <a className="cl [perspective:900px]" href="/product-page/nataraj-tidy-up-sharpner-1x20pcs">
-            <span className="cv jk j1 [box-shadow:rgba(0,0,0,0.533)_10px_0px_12px_-9px_inset,rgba(11,31,75,0.5)_0px_14px_22px_-10px] flex-col max-w-full overflow-hidden pt-[13%] pr-[9%] pb-[8%] pl-[15%] text-left [container-type:inline-size]" style={{ "--k": "#FF7A3D", "--t": "#0B1F4B", "--a": "#fff" } as CSSProperties} role="img" aria-label="NATARAJ Tidy UP SHARPNER (1x20pcs), drawn jacket">
-              <span className="jt font-extrabold tracking-[-0.02em] leading-[1.08] wrap-anywhere z-1 [hyphens:auto]">NATARAJ Tidy UP SHARPNER (1x20pcs)</span>
-              <span className="jb font-medium leading-[1.2] mt-auto z-1">Nataraj</span>
-            </span>
-            <h3 className="line-clamp-3 text-[16px] font-medium overflow-hidden">NATARAJ Tidy UP SHARPNER (1x20pcs)</h3>
-          </a>
-          <div className="cb items-center flex-wrap gap-[8px] justify-between mt-auto">
-            <span className="pr text-[17px] font-extrabold whitespace-nowrap" data-p="1500">UGX 1,500</span>
-            <button className="add min-h-[44px]" type="button" aria-label="Add NATARAJ Tidy UP SHARPNER (1x20pcs) to bag">Add</button>
-          </div>
-        </article>
-      </div>
-    </section>
-  );
-}
-
-function ImportedSectionOneBagTheWhole() {
-  const sectionRef = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const books = [...section.querySelectorAll<HTMLImageElement>(".sack img")];
-    const items = [...section.querySelectorAll<HTMLElement>("ol li")];
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const clamp = (value: number) => Math.max(0, Math.min(1, value));
-    const offsets = [0.03, -0.01, 0, 0.02];
-    const angles = [-9, 6, 12, -5];
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = section.getBoundingClientRect();
-      const progress = clamp((64 - rect.top) / (rect.height - window.innerHeight + 64));
-      books.forEach((book, index) => {
-        const drop = reducedMotion.matches ? 1 : clamp((progress - 0.02 - index * 0.2) / 0.3);
-        const eased = drop * drop * (3 - 2 * drop);
-        const height = book.parentElement?.clientHeight ?? 0;
-        const y = (-(1 - eased) * 0.92 + eased * (offsets[index] ?? 0)) * height + (index % 2 ? 14 : 0);
-        const angle = (1 - eased) * (index % 2 ? 38 : -34) + (angles[index] ?? 0);
-        book.style.transform = `translate(-50%,${y}px) rotate(${angle}deg)`;
-        book.style.opacity = drop > 0 ? "1" : "0";
-        items[index]?.style.setProperty("--o", String(clamp((drop - 0.75) / 0.25)));
-      });
-    };
-    const onScroll = () => {
-      if (!reducedMotion.matches && !frame) frame = window.requestAnimationFrame(update);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update);
-    reducedMotion.addEventListener("change", update);
-    update();
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", update);
-      reducedMotion.removeEventListener("change", update);
-    };
-  }, []);
-  return (
-    <section ref={sectionRef} className="pk bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-(--p) relative" id="pk">
-      <div className="st items-center h-[calc(-64px_+_100vh)] min-h-[520px] overflow-clip">
-        <div className="in items-center mx-auto max-w-[1320px] w-full">
-          <div>
-            <h2>One bag. The whole list.</h2>
-            <ol className="font-semibold list-none p-0 [@media(max-width:760px)]:gap-y-0 [@media(max-width:760px)]:gap-x-[10px] [@media(max-width:760px)]:grid-cols-[1fr_1fr]">
-              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p0">
-                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
-                  <path className="fill-none" d="M5 16l7 7L25 7" />
-                </svg>
-                <span>The maths book</span>
-              </li>
-              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p1">
-                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
-                  <path className="fill-none" d="M5 16l7 7L25 7" />
-                </svg>
-                <span>The atlas</span>
-              </li>
-              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p2">
-                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
-                  <path className="fill-none" d="M5 16l7 7L25 7" />
-                </svg>
-                <span>The calculator</span>
-              </li>
-              <li className="items-center gap-[14px] py-[7px] px-0" style={{ "--o": "0" } as CSSProperties} id="p3">
-                <svg className="bg-none [background-position:0%_0%] [background-size:auto_auto] [background-repeat:repeat] [background-origin:padding-box] [background-clip:border-box] [background-attachment:scroll] bg-white flex-none" viewBox="0 0 30 30" aria-hidden="true">
-                  <path className="fill-none" d="M5 16l7 7L25 7" />
-                </svg>
-                <span>The colours</span>
-              </li>
-            </ol>
-            <p style={{ maxWidth: "40ch", margin: "0px 0px 22px" }}>No walking shop to shop. Tick the list once, pay once, and it comes to you together.</p>
-            <a className="btn r" style={{ marginTop: "14px" }} href="/list">Start with your list</a>
-          </div>
-          <div className="sack relative [place-items:end_center]" aria-hidden="true">
-            <svg className="bottom-0 h-[72%] max-w-full absolute w-auto" viewBox="0 0 400 420">
-              <path d="M140 70C140 10 260 10 260 70" fill="none" stroke="#0B1F4B" strokeWidth="18" strokeLinecap="round" />
-              <rect x="52" y="64" width="296" height="340" rx="86" fill="#3a32b4" />
-              <ellipse cx="200" cy="128" rx="128" ry="42" fill="#221d7a" />
-            </svg>
-            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "36%", transform: "translate(-50%, -552px) rotate(-43deg)", opacity: "0" }} src="/site-assets/6128b83da6752bc1.avif" alt="" loading="lazy" data-site-import-responsive="587" />
-            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "48%", transform: "translate(-50%, -538px) rotate(44deg)", opacity: "0" }} src="/site-assets/7bbbbaa3a6875ef0.avif" alt="" loading="lazy" data-site-import-responsive="588" />
-            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "58%", transform: "translate(-50%, -552px) rotate(-22deg)", opacity: "0" }} src="/site-assets/86353d912c0abdde.avif" alt="" loading="lazy" data-site-import-responsive="589" />
-            <img className="bottom-[34%] max-h-[210px] object-contain absolute will-change-transform z-2 [filter:drop-shadow(rgba(11,31,75,0.333)_0px_14px_12px)]" style={{ left: "67%", transform: "translate(-50%, -538px) rotate(33deg)", opacity: "0" }} src="/site-assets/5b5c87e76e79cd01.avif" alt="" loading="lazy" data-site-import-responsive="590" />
-            <svg className="f bottom-0 h-[72%] max-w-full absolute w-auto z-3" viewBox="0 0 400 420">
-              <path d="M52 150c0-14 6-20 20-18 70 16 186 16 256 0 14-2 20 4 20 18v168c0 52-36 86-86 86H138c-50 0-86-34-86-86z" fill="#5148E0" />
-              <path d="M52 196c90 26 206 26 296 0" fill="none" stroke="#3a32b4" strokeWidth="7" />
-              <rect x="102" y="232" width="196" height="132" rx="34" fill="#FFC629" />
-              <path d="M118 270h164" stroke="#0B1F4B" strokeWidth="7" strokeLinecap="round" />
-              <rect x="190" y="262" width="20" height="34" rx="8" fill="#E3173E" />
-              <rect x="18" y="236" width="42" height="120" rx="20" fill="#E3173E" />
-              <rect x="340" y="236" width="42" height="120" rx="20" fill="#E3173E" />
-            </svg>
-          </div>
-        </div>
       </div>
     </section>
   );

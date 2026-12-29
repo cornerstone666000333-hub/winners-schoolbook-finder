@@ -9,6 +9,4 @@
 /* Keep the hidden renderer measurable while its texture loads. */
 .fl3:not(.go3){height:0;overflow:hidden}
 .fl3:not(.go3) .fp{display:block;position:absolute;top:0;width:100%;height:calc(100svh - var(--hh,116px));visibility:hidden;pointer-events:none}
-.flight-control{position:absolute;bottom:12px;left:var(--in);z-index:4;background:var(--n);color:#fff;border-radius:99px;padding:10px 16px;min-height:44px;font:600 14px Lexend,sans-serif}
-.flight-fallback-control{margin:12px auto;display:block;background:var(--n);color:#fff;border-radius:99px;padding:10px 16px;min-height:44px}
 @media(prefers-reduced-motion:reduce){.wn i,.tip span{animation:none!important}.bk{transition:none!important}}
